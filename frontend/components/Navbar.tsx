@@ -1,10 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useLanguage, Language } from '@/context/LanguageContext';
 import { useProgress } from '@/context/ProgressContext';
-import { Scroll, Globe, Gift } from 'lucide-react';
+import { Scroll, Globe, Gift, LogIn, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import AuthForm, { type AuthPayload } from '@/components/auth/AuthForm';
 
 interface NavbarProps {
   currentPage?: 'landing' | 'home' | 'map' | 'rewards';
@@ -31,6 +33,9 @@ const LANG_OPTIONS = [
 export default function Navbar({ currentPage }: NavbarProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [userName, setUserName] = useState<string | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const { language, setLanguage } = useLanguage();
   const { unlockedRewards, getCompletedVillagesCount } = useProgress();
@@ -55,7 +60,45 @@ export default function Navbar({ currentPage }: NavbarProps) {
 
   const completedCount = getCompletedVillagesCount();
 
+  async function handleMockAuth(payload: AuthPayload) {
+    if (payload.mode === 'register') {
+      throw new Error('Đăng ký tài khoản sẽ hoạt động khi kết nối backend.');
+    }
+
+    const validSampleAccount =
+      payload.identifier.toLowerCase() === 'trvtan503@gmail.com' &&
+      payload.password === '12345678@';
+
+    if (!validSampleAccount) {
+      throw new Error('Email hoặc mật khẩu không chính xác.');
+    }
+
+    setUserName('Tan');
+    setIsAuthOpen(false);
+  }
+
+  useEffect(() => {
+    if (!isAuthOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsAuthOpen(false);
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+    };
+  }, [isAuthOpen]);
+
   return (
+    <>
     <header className="fixed top-0 inset-x-0 z-50 w-full px-4 sm:px-8 lg:px-12 pt-4 pb-2 transition-all pointer-events-none">
       <div className="max-w-7xl mx-auto rounded-2xl bg-[#120703]/95 backdrop-blur-2xl border border-amber-500/30 shadow-[0_10px_35px_rgba(0,0,0,0.85)] px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 pointer-events-auto">
 
@@ -71,14 +114,10 @@ export default function Navbar({ currentPage }: NavbarProps) {
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               <span
-                className="font-extrabold text-base sm:text-lg tracking-wider text-amber-100 group-hover:text-amber-300 transition-colors"
-                style={{ fontFamily: "'Playfair Display', serif" }}
+                className="font-bold text-base sm:text-lg tracking-wider text-amber-100 group-hover:text-amber-300 transition-colors"
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
-                TOUR HUẾ
-              </span>
-
-              <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 tracking-wider uppercase">
-                AR
+                HueCraft
               </span>
             </div>
 
@@ -152,6 +191,24 @@ export default function Navbar({ currentPage }: NavbarProps) {
 
         {/* RIGHT ACTIONS - LANGUAGE SWITCHER */}
         <div className="flex items-center gap-2.5">
+          {userName ? (
+            <div className="flex items-center gap-2 rounded-xl border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold text-[#493326] shadow-sm sm:px-3" aria-label={`Đã đăng nhập với tài khoản ${userName}`}>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-800 text-xs font-bold text-amber-50">{userName.charAt(0)}</span>
+              <span>{userName}</span>
+            </div>
+          ) : (
+            <button
+              onClick={() => setIsAuthOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={isAuthOpen}
+              className="flex items-center gap-1.5 rounded-xl border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold tracking-wide text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] sm:px-3"
+              aria-label={currentLang === 'en' ? 'Sign in' : 'Đăng nhập'}
+            >
+              <LogIn className="h-4 w-4 text-amber-800" />
+              <span className="hidden sm:inline">{currentLang === 'en' ? 'Sign in' : 'Đăng nhập'}</span>
+            </button>
+          )}
+
           <div className="flex items-center p-1 rounded-xl bg-stone-950/90 border border-white/15 shadow-inner gap-0.5">
 
             <div className="px-1 text-stone-400">
@@ -176,5 +233,42 @@ export default function Navbar({ currentPage }: NavbarProps) {
         </div>
       </div>
     </header>
+    <AnimatePresence>
+      {isAuthOpen && (
+        <motion.div
+          key="auth-overlay"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#241911]/65 px-3 py-5 backdrop-blur-sm sm:px-6"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsAuthOpen(false);
+          }}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Đăng nhập hoặc đăng ký"
+            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="relative my-auto w-full max-w-4xl"
+          >
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={() => setIsAuthOpen(false)}
+              aria-label="Đóng cửa sổ đăng nhập"
+              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white/95 text-stone-600 shadow-sm transition hover:bg-amber-50 hover:text-amber-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-200"
+            >
+              <X size={18} />
+            </button>
+            <AuthForm presentation="modal" onSubmit={handleMockAuth} />
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </>
   );
 }

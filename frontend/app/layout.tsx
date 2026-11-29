@@ -4,6 +4,16 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { ProgressProvider } from "@/context/ProgressContext";
 import { Toaster } from "sonner";
 import ChatBox from "@/components/AITourGuide/ChatBox";
+import { Cormorant_Garamond } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistSerif } from "geist/font/serif/variable";
+
+const cormorantGaramond = Cormorant_Garamond({
+    subsets: ["latin"],
+    weight: ["400", "600", "700"],
+    variable: "--font-cormorant-garamond",
+    display: "swap",
+});
 
 export const metadata: Metadata = {
     title: "Tour Huế 360° - Di Sản & Làng Nghề Cố Đô",
@@ -17,7 +27,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="vi">
-        <body className="bg-[#0E0602] text-white antialiased">
+        <body className={`${cormorantGaramond.variable} ${GeistSans.variable} ${GeistSerif.variable} bg-[#0E0602] text-white antialiased`}>
         <LanguageProvider>
             <ProgressProvider>
                 {/* Nội dung các trang */}

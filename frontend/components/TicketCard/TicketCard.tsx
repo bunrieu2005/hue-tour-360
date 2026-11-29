@@ -71,7 +71,7 @@ export default function TicketCard({ booking }: TicketCardProps) {
                     </div>
                 </div>
 
-                <h3 className="text-2xl font-bold text-amber-950 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <h3 className="text-2xl font-bold text-amber-950 mb-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                     {booking.villageName}
                 </h3>
                 

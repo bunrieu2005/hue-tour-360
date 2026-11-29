@@ -37,7 +37,7 @@ export default function ExperienceTab({
 
             {/* CỘT TRÁI: Danh sách Quy trình (Chiếm 1/3) */}
             <div className="w-full lg:w-1/3 space-y-4">
-                <h3 className="text-xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <h3 className="text-xl font-bold mb-4" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                     {village.process.title[lang]}
                 </h3>
                 <div className="space-y-3">
@@ -61,7 +61,7 @@ export default function ExperienceTab({
                                     {isPassed ? <CheckCircle2 className="w-4 h-4" /> : i + 1}
                                 </div>
                                 <p className={`text-sm pt-0.5 leading-snug ${isActive ? "font-semibold text-gray-900" : "text-gray-600"}`}
-                                   style={{ fontFamily: "'Lora', serif" }}>
+                                   style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     {step}
                                 </p>
                             </motion.div>

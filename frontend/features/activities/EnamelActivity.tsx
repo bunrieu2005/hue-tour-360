@@ -196,7 +196,7 @@ export default function EnamelActivity({ onComplete }: EnamelActivityProps) {
       </div>
 
       {/* Tip */}
-      <p className="text-xs italic text-center" style={{ color: "var(--muted-foreground)" }}>
+      <p className="text-xs text-center" style={{ color: "var(--muted-foreground)" }}>
         💡 Click vào từng ô hoa văn để tô màu men / Click each section to apply enamel color
       </p>
 

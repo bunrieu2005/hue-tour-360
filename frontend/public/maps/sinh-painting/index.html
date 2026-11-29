@@ -6,7 +6,7 @@
   <title>Bản Đồ 3D Làng Sình – Tranh Dân Gian & Hội Vật Huế</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #fbf4e2;
@@ -23,7 +23,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body, #app {
       width: 100%; height: 100%; overflow: hidden;
-      font-family: 'Be Vietnam Pro', 'Nunito', sans-serif;
+      font-family: 'Cormorant Garamond', serif;
       background: #232c1d; color: var(--brown);
     }
 
@@ -35,7 +35,7 @@
       color: var(--cream); transition: opacity 0.5s ease, visibility 0.5s ease;
     }
     #loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .loader-title { font-family: 'Nunito', sans-serif; font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 800; margin-bottom: 6px; text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+    .loader-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 700; margin-bottom: 6px; text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
     .loader-sub { font-size: 0.92rem; opacity: 0.9; margin-bottom: 22px; }
     .progress-wrap { width: min(340px, 80vw); height: 12px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden; border: 2px solid var(--gold); }
     .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), #ffae34); transition: width 0.25s ease; }
@@ -49,8 +49,8 @@
       box-shadow: 0 0 0 2px var(--gold-deep), 0 6px 14px rgba(0,0,0,0.25);
       padding: 4px 10px;
       border-radius: 999px;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
       font-size: 12px;
       white-space: nowrap;
       cursor: pointer;
@@ -88,8 +88,8 @@
     }
     .hotspot-bubble span {
       transform: rotate(45deg);
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
       font-size: 16px;
       color: var(--brown);
     }
@@ -145,7 +145,7 @@
       background: linear-gradient(180deg, #ffe58f, var(--gold));
       color: var(--brown); border: 2.5px solid var(--gold-deep);
       border-radius: 999px; padding: 10px 18px;
-      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 13.5px;
+      font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 13.5px;
       box-shadow: 0 8px 22px rgba(31, 78, 102, 0.4);
       cursor: pointer; display: none; align-items: center; gap: 8px;
     }
@@ -183,8 +183,8 @@
     }
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
     .modal-tag { display: inline-block; background: var(--gold); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
-    .modal-title { font-family: 'Nunito', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--brown); }
-    .btn-close { background: var(--cream-dark); border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer; color: var(--brown); }
+    .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--brown); }
+    .btn-close { background: var(--cream-dark); border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; cursor: pointer; color: var(--brown); }
     .modal-story { font-size: 0.92rem; line-height: 1.58; color: var(--brown-soft); margin-bottom: 14px; }
 
     .quiz-q { font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; }
@@ -203,7 +203,7 @@
       background: #fff9ea; border: 2px dashed var(--gold-deep);
       border-radius: 16px; padding: 14px; margin-top: 12px;
     }
-    .minigame-title { font-weight: 800; font-size: 0.92rem; margin-bottom: 6px; }
+    .minigame-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; }
     .print-canvas-wrap { position: relative; width: 100%; height: 170px; border-radius: 12px; overflow: hidden; background: #e8dec5; touch-action: none; }
     .print-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
 
@@ -1543,7 +1543,7 @@ function setupPrintMinigame(id) {
   ctx.strokeStyle = '#6b4423';
   ctx.lineWidth = 3;
   ctx.strokeRect(24, 18, canvas.width - 48, canvas.height - 36);
-  ctx.font = 'bold 22px Nunito, sans-serif';
+  ctx.font = 'bold 22px "Cormorant Garamond", serif';
   ctx.fillStyle = '#b59469';
   ctx.fillText('TRANH DÂN GIAN LÀNG SÌNH', 88, 92);
 

@@ -116,7 +116,6 @@ export default function CraftingActivity({ onComplete }: CraftingActivityProps) 
                       textAnchor="middle"
                       fill="#8B4513"
                       fontSize="10"
-                      fontStyle="italic"
                     >
                       ~~~
                     </text>
@@ -214,7 +213,7 @@ export default function CraftingActivity({ onComplete }: CraftingActivityProps) 
                   className="p-3 bg-amber-50 rounded-lg border border-amber-200 flex items-center gap-2"
                 >
                   <span className="text-amber-700">📜</span>
-                  <span className="italic text-gray-700">{poem}</span>
+                  <span className="text-gray-700">{poem}</span>
                 </motion.div>
               ))}
             </div>

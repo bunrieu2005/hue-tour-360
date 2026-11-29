@@ -211,7 +211,7 @@ export default function VillageVRTour() {
                 className="w-full h-auto max-h-[70vh] object-contain bg-black"
               />
               <div className="px-5 py-4 bg-gradient-to-t from-stone-900 to-stone-900/80">
-                <p id="detail-modal-title" className="text-amber-300 text-lg font-semibold" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <p id="detail-modal-title" className="text-amber-300 text-lg font-semibold" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                   {activeDetail.title}
                 </p>
               </div>
@@ -281,7 +281,7 @@ export default function VillageVRTour() {
                 <div className="px-5 py-4 bg-gradient-to-t from-stone-900 to-stone-900/80 flex items-center justify-between gap-4 flex-wrap">
                   <div>
                     <p className="text-xs uppercase tracking-wide text-amber-500/80">{activeGalleryImage.tag}</p>
-                    <p id="gallery-image-title" className="text-amber-300 text-lg font-semibold" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <p id="gallery-image-title" className="text-amber-300 text-lg font-semibold" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                       {activeGalleryImage.title}
                     </p>
                   </div>

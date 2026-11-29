@@ -144,7 +144,7 @@ export default function Rewards() {
     });
 
     return (
-        <div className="relative min-h-screen bg-[#0E0602] text-white selection:bg-amber-500 selection:text-stone-950 overflow-x-hidden" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
+        <div className="relative min-h-screen bg-[#0E0602] text-white selection:bg-amber-500 selection:text-stone-950 overflow-x-hidden" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             <Navbar currentPage="rewards" />
 
             <div className="fixed inset-0 pointer-events-none z-0">
@@ -164,10 +164,10 @@ export default function Rewards() {
                                 <PartyPopper className="w-3.5 h-3.5 text-amber-400" />
                                 <span>{copy.eyebrow}</span>
                             </div>
-                            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4 tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-4 tracking-tight" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                 {copy.title}
                             </h1>
-                            <p className="text-purple-200/90 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl" style={{ fontFamily: "'Lora', serif" }}>
+                            <p className="text-purple-200/90 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                 {copy.subtitle}
                             </p>
                             <div className="flex items-center gap-3.5 flex-wrap">
@@ -181,14 +181,14 @@ export default function Rewards() {
                         {/* STATS CARDS */}
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.2 }} className="lg:col-span-6 grid grid-cols-3 gap-3 sm:gap-4">
                             <div className="rounded-2xl bg-stone-950/85 border border-amber-500/30 p-3 sm:p-4 text-center shadow-xl backdrop-blur-md flex flex-col justify-center">
-                                <div className="text-2xl sm:text-3xl font-black text-amber-400 mb-1 tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                                <div className="text-2xl sm:text-3xl font-black text-amber-400 mb-1 tracking-tight" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     <span>{completedCount}</span><span className="text-base sm:text-lg text-amber-400/60 font-semibold">/8</span>
                                 </div>
                                 <div className="text-[10px] sm:text-[11px] text-stone-300 font-medium leading-tight">{copy.stat_completed}</div>
                             </div>
 
                             <div className="rounded-2xl bg-stone-950/85 border border-emerald-500/30 p-3 sm:p-4 text-center shadow-xl backdrop-blur-md flex flex-col justify-center">
-                                <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-1 tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                                <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-1 tracking-tight" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     <span>{unlockedCount}</span><span className="text-base sm:text-lg text-emerald-400/60 font-semibold">/8</span>
                                 </div>
                                 <div className="text-[10px] sm:text-[11px] text-stone-300 font-medium leading-tight">{copy.stat_unlocked}</div>
@@ -196,7 +196,7 @@ export default function Rewards() {
 
                             {/* Ô TỔNG XU */}
                             <div className="rounded-2xl bg-stone-950/85 border border-amber-500/50 p-3 sm:p-4 text-center shadow-xl shadow-amber-500/10 backdrop-blur-md flex flex-col justify-center overflow-hidden">
-                                <div className="text-xl sm:text-2xl font-black text-amber-400 mb-1 tracking-tight truncate flex items-center justify-center gap-1.5" style={{ fontFamily: "'Playfair Display', serif" }}>
+                                <div className="text-xl sm:text-2xl font-black text-amber-400 mb-1 tracking-tight truncate flex items-center justify-center gap-1.5" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     <Coins className="w-5 h-5 sm:w-6 sm:h-6" />
                                     {coins || 0}
                                 </div>
@@ -235,7 +235,7 @@ export default function Rewards() {
                     (!bookings || bookings.length === 0) ? (
                         <div className="rounded-3xl border border-white/10 bg-stone-950/60 p-12 text-center my-8">
                             <Ticket className="w-12 h-12 text-stone-500 mx-auto mb-4 opacity-50" />
-                            <h3 className="text-white text-xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Bạn chưa có vé trải nghiệm nào.</h3>
+                            <h3 className="text-white text-xl font-bold mb-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Bạn chưa có vé trải nghiệm nào.</h3>
                             <p className="text-stone-300 text-sm max-w-md mx-auto mb-6">Hãy vào trang làng nghề và đặt lịch Workshop để nhận vé!</p>
                             <button onClick={() => router.push('/home')} className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold transition-all">Đi tới trang Làng Nghề</button>
                         </div>
@@ -250,7 +250,7 @@ export default function Rewards() {
                     filteredList.length === 0 ? (
                         <div className="rounded-3xl border border-white/10 bg-stone-950/60 p-12 text-center my-8">
                             <Gift className="w-12 h-12 text-stone-500 mx-auto mb-4" />
-                            <h3 className="text-white text-xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{copy.empty_unlocked}</h3>
+                            <h3 className="text-white text-xl font-bold mb-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{copy.empty_unlocked}</h3>
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
@@ -295,14 +295,14 @@ export default function Rewards() {
                                             <div className="absolute bottom-3 inset-x-3 flex items-end justify-between gap-2">
                                                 <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-black/80 backdrop-blur-md border border-amber-400/60 shadow-lg">
                                                     <div className="w-7 h-7 rounded-xl flex items-center justify-center text-stone-950 font-bold shadow-sm" style={{ background: `linear-gradient(135deg, #F59E0B, #D97706)` }}><Icon className="w-4 h-4 text-stone-950" /></div>
-                                                    <span className="text-xl font-black text-amber-300 tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>{reward.discount}</span>
+                                                    <span className="text-xl font-black text-amber-300 tracking-tight" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{reward.discount}</span>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div className="flex-1 p-5 flex flex-col justify-between">
                                             <div>
-                                                <h3 className="text-lg font-bold text-white mb-2 leading-snug group-hover:text-amber-200" style={{ fontFamily: "'Playfair Display', serif" }}>{reward.title[langKey]}</h3>
+                                                <h3 className="text-lg font-bold text-white mb-2 leading-snug group-hover:text-amber-200" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{reward.title[langKey]}</h3>
                                             </div>
                                             <div className="pt-3 border-t border-white/10 mt-auto">
                                                 {unlocked ? (

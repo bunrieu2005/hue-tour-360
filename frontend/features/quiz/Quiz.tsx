@@ -94,7 +94,7 @@ export default function Quiz() {
                         >
                             {passed ? <Trophy className="w-20 h-20 text-yellow-300" /> : <XCircle className="w-20 h-20 text-white/80" />}
                         </motion.div>
-                        <h2 className="text-3xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
+                        <h2 className="text-3xl font-bold text-white" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                             {passed ? copy.pass : copy.fail}
                         </h2>
                     </div>
@@ -102,13 +102,13 @@ export default function Quiz() {
                     {/* Body */}
                     <div className="px-8 py-8 space-y-6">
                         <div className="text-center">
-                            <p className="text-7xl font-black mb-1" style={{ color: passed ? "#22c55e" : "#f97316", fontFamily: "'Playfair Display', serif" }}>
+                            <p className="text-7xl font-black mb-1" style={{ color: passed ? "#22c55e" : "#f97316", fontFamily: "'Cormorant Garamond', serif" }}>
                                 {score}/5
                             </p>
                             <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>{copy.score}</p>
                         </div>
 
-                        <p className="text-center text-base leading-relaxed" style={{ fontFamily: "'Lora', serif", color: "var(--foreground)" }}>
+                        <p className="text-center text-base leading-relaxed" style={{ fontFamily: "'Cormorant Garamond', serif", color: "var(--foreground)" }}>
                             {passed ? copy.passDesc : copy.failDesc}
                         </p>
 
@@ -166,7 +166,7 @@ export default function Quiz() {
 
     /* ── Quiz Screen ─────────────────────────────────────────── */
     return (
-        <div className="min-h-screen" style={{ background: "var(--background)", fontFamily: "'Be Vietnam Pro', sans-serif" }}>
+        <div className="min-h-screen" style={{ background: "var(--background)", fontFamily: "'Cormorant Garamond', serif" }}>
             {/* Header */}
             <header style={{ background: "linear-gradient(135deg, #1A0800 0%, #5A1A00 60%, #8B3010 100%)" }} className="py-6 px-4 shadow-lg">
                 <div className="max-w-3xl mx-auto">
@@ -175,7 +175,7 @@ export default function Quiz() {
                         <ArrowLeft className="w-5 h-5" />
                         {copy.back}
                     </Button>
-                    <h1 className="text-2xl font-bold text-white mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <h1 className="text-2xl font-bold text-white mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                         {copy.title}
                     </h1>
                     <p className="text-amber-300/70 text-sm">{village.name[lang]}</p>
@@ -222,7 +222,7 @@ export default function Quiz() {
                     style={{ background: "var(--card)", borderColor: "var(--border)" }}
                 >
                     <div className="p-6 border-b" style={{ borderColor: "var(--border)" }}>
-                        <p className="text-lg font-semibold leading-snug" style={{ fontFamily: "'Lora', serif" }}>
+                        <p className="text-lg leading-snug" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                             {q.question[lang]}
                         </p>
                     </div>

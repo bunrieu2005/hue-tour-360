@@ -165,7 +165,7 @@ export default function Home() {
     return (
         <div
             className="relative min-h-screen bg-[#0E0602] text-white selection:bg-amber-500 selection:text-stone-950 overflow-x-hidden"
-            style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
             <Navbar currentPage="home" />
 
@@ -188,10 +188,10 @@ export default function Home() {
                                 <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-amber-400" />
                                 <span>{copy.eyebrow}</span>
                             </div>
-                            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4 tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-4 tracking-tight" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                 {copy.title}
                             </h1>
-                            <p className="text-stone-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl" style={{ fontFamily: "'Lora', serif" }}>
+                            <p className="text-stone-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                 {copy.subtitle}
                             </p>
                             <div className="flex items-center gap-3.5 flex-wrap">
@@ -225,7 +225,7 @@ export default function Home() {
                                         </div>
                                         <div>
                                             <div className="text-[11px] text-amber-300 uppercase tracking-widest font-semibold">Cấp Độ Người Chơi</div>
-                                            <div className="text-lg font-bold text-white tracking-wide" style={{ fontFamily: "'Playfair Display', serif" }}>{rank.title[langKey]}</div>
+                                            <div className="text-lg font-bold text-white tracking-wide" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{rank.title[langKey]}</div>
                                         </div>
                                     </div>
                                     <div className="text-right">
@@ -308,12 +308,12 @@ export default function Home() {
                                     </div>
 
                                     <div className="flex-1 flex flex-col p-6">
-                                        <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-amber-200 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{village.name[langKey]}</h2>
+                                        <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-amber-200 mb-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{village.name[langKey]}</h2>
                                         <div className="flex items-center gap-2 text-xs text-amber-300/90 mb-3 bg-amber-500/10 px-2.5 py-1.5 rounded-xl border border-amber-500/20 w-fit">
                                             <User aria-hidden="true" className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                                             <span className="font-semibold truncate">Nghệ nhân: {village.artisan.name}</span>
                                         </div>
-                                        <p className="text-stone-300 text-sm leading-relaxed mb-5 line-clamp-3 flex-1" style={{ fontFamily: "'Lora', serif" }}>
+                                        <p className="text-stone-300 text-sm leading-relaxed mb-5 line-clamp-3 flex-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                             {village.description[langKey]}
                                         </p>
 
@@ -377,7 +377,7 @@ export default function Home() {
                                 <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-amber-400" />
                                 <span>{copy.quote_title}</span>
                             </div>
-                            <p className="text-stone-200 text-base sm:text-lg italic leading-relaxed mb-4" style={{ fontFamily: "'Lora', serif" }}>{copy.quote_content}</p>
+                            <p className="text-stone-200 text-base sm:text-lg leading-relaxed mb-4" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{copy.quote_content}</p>
                             <div className="text-amber-400 font-bold text-sm tracking-wide">{copy.quote_artisan}</div>
                         </div>
                     </div>

@@ -4,10 +4,10 @@
 
 :root {
   --font-size: 16px;
-  --font-sans: "Be Vietnam Pro", "Segoe UI", -apple-system, sans-serif;
-  --font-display: "Playfair Display", "Times New Roman", serif;
-  --font-serif: "Lora", "Georgia", serif;
-  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-sans: var(--font-cormorant-garamond), serif;
+  --font-display: var(--font-cormorant-garamond), serif;
+  --font-serif: var(--font-cormorant-garamond), serif;
+  --font-mono: var(--font-cormorant-garamond), serif;
   --background: #f2e6ca;
   --foreground: #1c1208;
   --card: #fbf5e8;
@@ -150,19 +150,19 @@ a {
 
 h1 {
   font-size: 1.5rem;
-  font-weight: var(--font-weight-medium);
+  font-weight: 600;
   line-height: 1.5;
 }
 
 h2 {
   font-size: 1.25rem;
-  font-weight: var(--font-weight-medium);
+  font-weight: 600;
   line-height: 1.5;
 }
 
 h3 {
   font-size: 1.125rem;
-  font-weight: var(--font-weight-medium);
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -193,12 +193,67 @@ h3,
 h4,
 h5,
 h6,
-[style*="Playfair Display"],
-[style*="Lora"],
-[style*="Be Vietnam Pro"],
+[style*="Cormorant Garamond"],
 [fontFamily="serif"],
 [fontFamily="sans-serif"] {
   font-family: var(--font-sans) !important;
+}
+
+.villages-section-title {
+  font-family: var(--font-cormorant-garamond), Georgia, serif !important;
+}
+
+.font-geist-serif {
+  font-family: var(--font-geist-serif), Georgia, serif !important;
+}
+
+.font-cormorant-copy {
+  font-family: var(--font-cormorant-garamond), Georgia, serif !important;
+}
+
+button,
+[role="button"],
+a[href] {
+  font-family: var(--font-geist-sans), Arial, sans-serif !important;
+}
+
+.auth-ui,
+.auth-ui :not(svg):not(svg *) {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+.auth-ui .font-serif {
+  font-family: var(--font-cormorant-garamond), Georgia, serif !important;
+}
+
+.auth-ui .auth-input {
+  width: 100%;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 0.75rem 2.75rem 0.75rem 2.75rem;
+  color: #1c1917;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.auth-ui .auth-input::placeholder {
+  color: #a8a29e;
+}
+
+.auth-ui .auth-input:focus {
+  border-color: #d97706;
+  box-shadow: 0 0 0 4px #fef3c7;
+}
+
+.auth-ui input.auth-input {
+  padding-left: 2.75rem;
+}
+
+.auth-ui input.auth-input.pr-11 {
+  padding-right: 2.75rem;
 }
 /* CSS cho điểm chạm VR to và có chữ */
 /* ------------------------------------------- */

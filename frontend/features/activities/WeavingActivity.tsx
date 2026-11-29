@@ -208,7 +208,7 @@ export default function WeavingActivity({ onComplete }: WeavingActivityProps) {
         </button>
       </div>
 
-      <p className="text-xs italic text-center" style={{ color: "var(--muted-foreground)" }}>
+      <p className="text-xs text-center" style={{ color: "var(--muted-foreground)" }}>
         💡 Click vào ô để dệt sợi màu / Click cells to weave thread color
       </p>
 

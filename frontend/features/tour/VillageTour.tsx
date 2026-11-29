@@ -213,7 +213,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
     const copy = t[currentLang];
 
     return (
-        <div className="relative min-h-screen bg-gradient-to-b from-[#FDF8F0] to-[#F7ECD9] text-stone-900" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
+        <div className="relative min-h-screen bg-gradient-to-b from-[#FDF8F0] to-[#F7ECD9] text-stone-900" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[500px] bg-gradient-to-b from-amber-300/25 via-orange-200/10 to-transparent blur-3xl" />
             </div>
@@ -243,7 +243,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                         {copy.back}
                     </Button>
                     <div className="text-center">
-                        <h1 className="text-xl md:text-2xl font-bold text-white leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                        <h1 className="text-xl md:text-2xl font-bold text-white leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                             {village.name[lang]}
                         </h1>
                         <p className="text-amber-300/70 text-xs mt-0.5">{village.artisan.name} • {village.artisan.age} tuổi</p>
@@ -276,7 +276,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.25 }}
                             className="px-6 md:px-10 text-white text-lg md:text-2xl leading-relaxed"
-                            style={{ fontFamily: "'Lora', serif", textShadow: "0 2px 12px rgba(0,0,0,0.85)" }}
+                            style={{ fontFamily: "'Cormorant Garamond', serif", textShadow: "0 2px 12px rgba(0,0,0,0.85)" }}
                         >
                             {currentCaptionText}
                         </motion.p>
@@ -310,7 +310,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                                 {isSign ? (
                                     <pre className="text-sm leading-relaxed whitespace-pre-wrap font-sans text-green-300">{scene.signGreeting}</pre>
                                 ) : (
-                                    <p className="text-sm leading-relaxed text-stone-700" style={{ fontFamily: "'Lora', serif" }}>{scene.greeting[lang]}</p>
+                                    <p className="text-sm leading-relaxed text-stone-700" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{scene.greeting[lang]}</p>
                                 )}
                             </div>
                         </motion.div>
@@ -382,28 +382,28 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                                     {village.artisan.name.split(" ").pop()?.[0]}
                                 </div>
                                 <div>
-                                    <p className="font-bold text-lg text-stone-900" style={{ fontFamily: "'Playfair Display', serif" }}>{village.artisan.name}</p>
+                                    <p className="font-bold text-lg text-stone-900" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{village.artisan.name}</p>
                                     <p className="text-sm text-stone-500">{lang === "vi" ? `Nghệ nhân ưu tú • ${village.artisan.age} tuổi` : `Master Artisan • Age ${village.artisan.age}`}</p>
                                 </div>
                             </div>
                             <div className="px-6 py-5">
-                                <p className="text-base leading-relaxed italic border-l-4 pl-4 text-stone-700" style={{ fontFamily: "'Lora', serif", borderColor: scene.clothingColor }}>
+                                <p className="text-base leading-relaxed border-l-4 pl-4 text-stone-700" style={{ fontFamily: "'Cormorant Garamond', serif", borderColor: scene.clothingColor }}>
                                     "{village.artisan.story[lang]}"
                                 </p>
                             </div>
                         </div>
                         <div className="rounded-3xl p-6 border border-stone-200 bg-white shadow-sm">
-                            <h3 className="text-xl font-bold mb-4 text-amber-800" style={{ fontFamily: "'Playfair Display', serif" }}>
+                            <h3 className="text-xl font-bold mb-4 text-amber-800" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                 {lang === "vi" ? "Lịch sử làng nghề" : "Village History"}
                             </h3>
                             {village.historyHtml?.[lang] ? (
                                 <div
                                     className="text-stone-700 leading-relaxed space-y-4 article-body [&_h3]:text-amber-800 [&_h3]:font-bold [&_p]:text-stone-700 [&_img]:rounded-xl [&_figure]:my-6"
-                                    style={{ fontFamily: "'Lora', serif" }}
+                                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                     dangerouslySetInnerHTML={{ __html: village.historyHtml[lang] as string }}
                                 />
                             ) : (
-                                <p className="text-base leading-relaxed whitespace-pre-line text-stone-700" style={{ fontFamily: "'Lora', serif" }}>
+                                <p className="text-base leading-relaxed whitespace-pre-line text-stone-700" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     {village.history[lang]}
                                 </p>
                             )}
@@ -429,7 +429,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                         
                         <div className="text-center mb-10 relative z-10">
                             <h3 className="text-2xl md:text-3xl font-bold text-emerald-300 inline-block px-8 py-2 rounded-full bg-emerald-500/10 border-2 border-emerald-500/40" 
-                                style={{ fontFamily: "'Playfair Display', serif" }}>
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                 LỘ TRÌNH CHI TIẾT
                             </h3>
                             <p className="mt-3 text-amber-300 font-medium">🕒 7h30 - 11h30 | Hành trình 4 tiếng trải nghiệm</p>
@@ -481,7 +481,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
 
                         <div className="text-center mb-8 relative z-10">
                             <h3 className="text-3xl md:text-4xl font-bold text-emerald-300 inline-block px-10 py-3 rounded-full bg-emerald-500/10 border-2 border-emerald-500/40" 
-                                style={{ fontFamily: "'Playfair Display', serif" }}>
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                 LỘ TRÌNH CHI TIẾT
                             </h3>
                             <p className="mt-4 text-amber-300/90 font-bold text-lg">🕒 7h30 - 11h30 | Hành trình 4 tiếng trải nghiệm</p>
@@ -511,7 +511,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                                         <div className={`${step.color} p-6 flex-1 flex flex-col gap-3 rounded-b-2xl`}>
                                             <h4 className={`text-xl font-bold text-center text-stone-900`}>{step.title}</h4>
                                             <div className="w-12 h-1 bg-black/10 mx-auto rounded-full"></div>
-                                            <p className={`text-base leading-relaxed text-justify text-stone-700 mt-2 font-medium`}>
+                                            <p className={`text-base leading-relaxed text-justify text-stone-700 mt-2`}>
                                                 • {step.desc}
                                             </p>
                                         </div>
@@ -541,7 +541,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                         {/* HEADER */}
                         <div className="flex items-start justify-between gap-4 border-b border-amber-100 bg-gradient-to-r from-amber-50 to-orange-50 px-8 py-6 relative overflow-hidden">
                             <div className="relative z-10">
-                                <h3 className="text-2xl font-bold text-stone-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                                <h3 className="text-2xl font-bold text-stone-900" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     Liên hệ đặt lịch trải nghiệm
                                 </h3>
                                 <p className="mt-1 text-sm text-stone-600">
@@ -626,7 +626,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                                     <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="w-20 h-20 bg-emerald-50 border border-emerald-200 rounded-full flex items-center justify-center mb-6">
                                         <CheckCircle2 className="w-10 h-10 text-emerald-600" />
                                     </motion.div>
-                                    <h4 className="text-2xl font-bold text-stone-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                                    <h4 className="text-2xl font-bold text-stone-900 mb-3" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                         Đã gửi yêu cầu thành công!
                                     </h4>
                                     <p className="text-stone-600 max-w-md leading-relaxed">

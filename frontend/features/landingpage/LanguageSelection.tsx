@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { useProgress } from '@/context/ProgressContext';
@@ -26,7 +26,6 @@ import {
     Gift,
     PlayCircle,
     CheckCircle2,
-    Search,
     User,
     ExternalLink,
     HeartHandshake,
@@ -46,26 +45,12 @@ export default function LanguageSelection() {
 
     const {
         completedVillages,
-        getCompletedVillagesCount,
-        unlockedRewards,
     } = useProgress();
 
     const [activeVR, setActiveVR] = useState<string | null>(null);
-    const [searchQuery, setSearchQuery] = useState('');
 
     const currentLang = language || 'vi';
     const langKey = currentLang === 'sign' ? 'vi' : currentLang;
-
-    const completedCount = getCompletedVillagesCount();
-
-    const unlockedCount = Object.keys(unlockedRewards).filter(
-        (k) => unlockedRewards[k]
-    ).length;
-
-    const pct =
-        villages.length > 0
-            ? Math.round((completedCount / villages.length) * 100)
-            : 0;
 
     /**
      * ==========================================
@@ -110,18 +95,6 @@ export default function LanguageSelection() {
 
             section_villages_title:
                 'Khám Phá 8 Làng Nghề Truyền Thống',
-
-            section_villages_subtitle:
-                'Tìm hiểu lịch sử, gặp gỡ nghệ nhân và trực tiếp trải nghiệm những nghề thủ công truyền thống của Cố đô Huế.',
-
-            view_all_villages:
-                'Xem bản đồ làng nghề',
-
-            search_placeholder:
-                'Tìm tên làng nghề, nghệ nhân hoặc sản phẩm...',
-
-            search_empty:
-                'Không tìm thấy làng nghề phù hợp.',
 
             btn_start:
                 'Tìm hiểu làng nghề',
@@ -224,18 +197,6 @@ export default function LanguageSelection() {
             section_villages_title:
                 'Explore 8 Traditional Craft Villages',
 
-            section_villages_subtitle:
-                'Meet master artisans, discover heritage stories and experience traditional crafts from Hue.',
-
-            view_all_villages:
-                'Explore Village Map',
-
-            search_placeholder:
-                'Search village, master artisan, or craft...',
-
-            search_empty:
-                'No craft villages found.',
-
             btn_start:
                 'Begin Craft Experience',
 
@@ -337,18 +298,6 @@ export default function LanguageSelection() {
             section_villages_title:
                 'Khám Phá 8 Làng Nghề Huế',
 
-            section_villages_subtitle:
-                'Tìm hiểu những làng nghề truyền thống nổi tiếng của Cố đô Huế.',
-
-            view_all_villages:
-                'Xem bản đồ',
-
-            search_placeholder:
-                'Tìm kiếm làng nghề...',
-
-            search_empty:
-                'Không tìm thấy làng nghề.',
-
             btn_start:
                 'Bắt đầu làm nghề',
 
@@ -395,42 +344,11 @@ export default function LanguageSelection() {
 
     const copy = t[currentLang];
 
-    /**
-     * ==========================================
-     * FILTER 8 VILLAGES
-     * ==========================================
-     */
-
-    const filteredVillages = useMemo(() => {
-        const q = searchQuery.toLowerCase().trim();
-
-        if (!q) {
-            return villages;
-        }
-
-        return villages.filter((village) => {
-            const name =
-                village.name[langKey]?.toLowerCase() || '';
-
-            const description =
-                village.description[langKey]?.toLowerCase() || '';
-
-            const artisan =
-                village.artisan.name?.toLowerCase() || '';
-
-            return (
-                name.includes(q) ||
-                description.includes(q) ||
-                artisan.includes(q)
-            );
-        });
-    }, [searchQuery, langKey]);
-
     return (
         <div
             className="relative min-h-screen bg-[#0E0602] text-white selection:bg-amber-500 selection:text-stone-950 overflow-x-hidden"
             style={{
-                fontFamily: "'Be Vietnam Pro', sans-serif",
+                fontFamily: "'Cormorant Garamond', serif",
             }}
         >
 
@@ -508,11 +426,7 @@ export default function LanguageSelection() {
                         </div>
 
                         <h1
-                            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-6"
-                            style={{
-                                fontFamily:
-                                    "'Playfair Display', serif",
-                            }}
+                            className="font-geist-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.15] mb-6"
                         >
                             {copy.hero_title_1}
 
@@ -524,10 +438,7 @@ export default function LanguageSelection() {
                         </h1>
 
                         <p
-                            className="text-base sm:text-lg text-stone-300 leading-relaxed max-w-2xl mb-8"
-                            style={{
-                                fontFamily: "'Lora', serif",
-                            }}
+                            className="font-cormorant-copy text-base sm:text-lg text-stone-300 leading-relaxed max-w-2xl mb-8"
                         >
                             {copy.hero_subtitle}
                         </p>
@@ -774,168 +685,19 @@ export default function LanguageSelection() {
 
                 <section
                     id="villages"
-                    className="mt-28"
+                    className="mt-28 scroll-mt-24"
                 >
-
-                    {/* SECTION HEADER */}
-
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
-
-                        <div>
-
-                            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 tracking-wider uppercase mb-2">
-
-                                <Scroll
-                                    aria-hidden="true"
-                                    className="w-3.5 h-3.5"
-                                />
-
-                                <span>
-                                    Di Sản Bách Nghệ
-                                </span>
-
-                            </div>
-
+                    <header className="mb-7">
                             <h2
-                                className="text-2xl sm:text-3xl md:text-4xl font-bold text-white"
-                                style={{
-                                    fontFamily:
-                                        "'Playfair Display', serif",
-                                }}
+                                className="font-geist-serif text-2xl font-bold text-white sm:text-3xl md:text-4xl"
                             >
                                 {copy.section_villages_title}
                             </h2>
+                    </header>
 
-                            <p className="text-sm text-stone-400 mt-1 max-w-2xl">
-                                {copy.section_villages_subtitle}
-                            </p>
+                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
 
-                        </div>
-
-                        <button
-                            onClick={() =>
-                                router.push('/map')
-                            }
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 transition-colors shrink-0"
-                        >
-                            <span>
-                                {copy.view_all_villages}
-                            </span>
-
-                            <ArrowRight
-                                aria-hidden="true"
-                                className="w-3.5 h-3.5"
-                            />
-                        </button>
-
-                    </div>
-
-                    {/* SEARCH */}
-
-                    <div className="relative w-full md:w-96 mb-8">
-
-                        <Search
-                            aria-hidden="true"
-                            className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"
-                        />
-
-                        <label
-                            htmlFor="home-village-search"
-                            className="sr-only"
-                        >
-                            Tìm kiếm làng nghề
-                        </label>
-
-                        <input
-                            id="home-village-search"
-                            type="text"
-                            value={searchQuery}
-                            onChange={(e) =>
-                                setSearchQuery(e.target.value)
-                            }
-                            placeholder={
-                                copy.search_placeholder
-                            }
-                            className="w-full pl-10 pr-4 py-3 rounded-2xl bg-stone-950/90 border border-white/10 text-white placeholder:text-stone-500 text-xs focus:outline-none focus:border-amber-500/60 transition-all"
-                        />
-
-                    </div>
-
-                    {/* PROGRESS */}
-
-                    <div className="mb-8 rounded-2xl bg-stone-950/70 border border-white/10 p-4">
-
-                        <div className="flex items-center justify-between gap-4 mb-2">
-
-                            <div className="flex items-center gap-2">
-
-                                <CheckCircle2
-                                    className="w-4 h-4 text-emerald-400"
-                                />
-
-                                <span className="text-xs font-semibold text-stone-300">
-                                    Tiến độ khám phá
-                                </span>
-
-                            </div>
-
-                            <span className="text-xs font-bold text-amber-300">
-                                {completedCount}/{villages.length}
-                            </span>
-
-                        </div>
-
-                        <div className="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
-
-                            <motion.div
-                                initial={{
-                                    width: 0,
-                                }}
-                                animate={{
-                                    width: `${Math.max(
-                                        pct,
-                                        completedCount > 0
-                                            ? 3
-                                            : 0
-                                    )}%`,
-                                }}
-                                transition={{
-                                    duration: 1,
-                                }}
-                                className="h-full rounded-full bg-gradient-to-r from-amber-600 via-amber-400 to-amber-300"
-                            />
-
-                        </div>
-
-                    </div>
-
-                    {/* ==========================================
-                        VILLAGE GRID - 2 / ROW
-                    ========================================== */}
-
-                    {filteredVillages.length === 0 ? (
-
-                        <div
-                            role="status"
-                            className="rounded-3xl border border-white/10 bg-stone-950/60 p-12 text-center my-8"
-                        >
-
-                            <Compass
-                                aria-hidden="true"
-                                className="w-12 h-12 text-stone-500 mx-auto mb-4"
-                            />
-
-                            <p className="text-stone-300 text-lg">
-                                {copy.search_empty}
-                            </p>
-
-                        </div>
-
-                    ) : (
-
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-                            {filteredVillages.map(
+                            {villages.map(
                                 (village, index) => {
 
                                     const isCompleted =
@@ -1058,11 +820,7 @@ export default function LanguageSelection() {
                                             <div className="flex-1 flex flex-col p-6">
 
                                                 <h3
-                                                    className="text-xl sm:text-2xl font-bold text-white group-hover:text-amber-200 mb-2"
-                                                    style={{
-                                                        fontFamily:
-                                                            "'Playfair Display', serif",
-                                                    }}
+                                                    className="font-geist-serif text-xl sm:text-2xl font-bold text-white group-hover:text-amber-200 mb-2"
                                                 >
                                                     {
                                                         village
@@ -1095,11 +853,7 @@ export default function LanguageSelection() {
                                                 {/* DESCRIPTION */}
 
                                                 <p
-                                                    className="text-stone-300 text-sm leading-relaxed mb-5 line-clamp-3 flex-1"
-                                                    style={{
-                                                        fontFamily:
-                                                            "'Lora', serif",
-                                                    }}
+                                                    className="font-cormorant-copy text-stone-300 text-sm leading-relaxed mb-5 line-clamp-3 flex-1"
                                                 >
                                                     {
                                                         village
@@ -1226,8 +980,6 @@ export default function LanguageSelection() {
 
                         </div>
 
-                    )}
-
                 </section>
 
                 {/* ==========================================
@@ -1248,16 +1000,12 @@ export default function LanguageSelection() {
                     <div className="text-center max-w-2xl mx-auto mb-12">
 
                         <h2
-                            className="text-2xl sm:text-3xl font-bold text-white mb-3"
-                            style={{
-                                fontFamily:
-                                    "'Playfair Display', serif",
-                            }}
+                            className="font-geist-serif text-2xl sm:text-3xl font-bold text-white mb-3"
                         >
                             {copy.pillar_title}
                         </h2>
 
-                        <p className="text-xs sm:text-sm text-stone-400">
+                        <p className="font-cormorant-copy text-sm sm:text-base text-stone-400">
                             {copy.pillar_subtitle}
                         </p>
 
@@ -1282,7 +1030,7 @@ export default function LanguageSelection() {
                                 {copy.pillar_1_title}
                             </h3>
 
-                            <p className="text-xs text-stone-300 leading-relaxed">
+                            <p className="font-cormorant-copy text-sm text-stone-300 leading-relaxed">
                                 {copy.pillar_1_desc}
                             </p>
 
@@ -1305,7 +1053,7 @@ export default function LanguageSelection() {
                                 {copy.pillar_2_title}
                             </h3>
 
-                            <p className="text-xs text-stone-300 leading-relaxed">
+                            <p className="font-cormorant-copy text-sm text-stone-300 leading-relaxed">
                                 {copy.pillar_2_desc}
                             </p>
 
@@ -1328,7 +1076,7 @@ export default function LanguageSelection() {
                                 {copy.pillar_3_title}
                             </h3>
 
-                            <p className="text-xs text-stone-300 leading-relaxed">
+                            <p className="font-cormorant-copy text-sm text-stone-300 leading-relaxed">
                                 {copy.pillar_3_desc}
                             </p>
 
