@@ -11,8 +11,7 @@ import VillageMapButton from '@/components/VillageMapButton';
 
 import { villages } from '@/data/villages';
 import {
-    VILLAGE_IMAGES,
-    VILLAGE_METADATA,
+    VILLAGE_POSTERS,
 } from '@/data/villageDisplay';
 
 import {
@@ -24,10 +23,8 @@ import {
     Scroll,
     Palette,
     Gift,
-    PlayCircle,
     CheckCircle2,
-    User,
-    ExternalLink,
+    BookOpen,
     HeartHandshake,
 } from 'lucide-react';
 
@@ -66,7 +63,7 @@ export default function LanguageSelection() {
             hero_title_2: '& Khám Phá 360°',
 
             hero_subtitle:
-                'Cổng thông tin văn hóa số đưa bạn khám phá 8 làng nghề truyền thống hơn 400 năm lịch sử và dạo bước thực tế ảo sống động qua từng góc phố Cố đô Huế.',
+                `Cổng thông tin văn hóa số đưa bạn khám phá ${villages.length} làng nghề truyền thống hơn 400 năm lịch sử và dạo bước thực tế ảo sống động qua từng góc phố Cố đô Huế.`,
 
             cta_street_view: 'Khám Phá 360°',
             cta_explore_villages: 'Khám Phá Làng Nghề',
@@ -81,7 +78,7 @@ export default function LanguageSelection() {
 
             try_street_view: 'Khám phá ngay',
 
-            stat_villages: '8 Làng nghề',
+            stat_villages: `${villages.length} Làng nghề`,
             stat_villages_desc: 'Di sản 400+ năm',
 
             stat_street_view: 'Xem Phố 360°',
@@ -94,7 +91,7 @@ export default function LanguageSelection() {
             stat_rewards_desc: 'Đổi voucher du lịch',
 
             section_villages_title:
-                'Khám Phá 8 Làng Nghề Truyền Thống',
+                `Khám Phá ${villages.length} Làng Nghề Truyền Thống`,
 
             btn_start:
                 'Tìm hiểu làng nghề',
@@ -150,7 +147,7 @@ export default function LanguageSelection() {
                 '& 360° VR Journey',
 
             hero_subtitle:
-                'Digital cultural gateway exploring 8 traditional craft villages with 400+ years of history and immersive 360° Street View through the ancient streets of Hue.',
+                `Digital cultural gateway exploring ${villages.length} traditional craft villages with 400+ years of history and immersive 360° Street View through the ancient streets of Hue.`,
 
             cta_street_view:
                 'Explore 360° Street View',
@@ -171,7 +168,7 @@ export default function LanguageSelection() {
                 'Launch 360 View',
 
             stat_villages:
-                '8 Villages',
+                `${villages.length} Villages`,
 
             stat_villages_desc:
                 '400+ years history',
@@ -195,7 +192,7 @@ export default function LanguageSelection() {
                 'Real discounts & vouchers',
 
             section_villages_title:
-                'Explore 8 Traditional Craft Villages',
+                `Explore ${villages.length} Traditional Craft Villages`,
 
             btn_start:
                 'Begin Craft Experience',
@@ -251,7 +248,7 @@ export default function LanguageSelection() {
                 '& Bản Đồ 360°',
 
             hero_subtitle:
-                'Hành trình trực quan số qua 8 làng nghề truyền thống và chế độ xem phố 360 độ trực quan, sinh động.',
+                `Hành trình trực quan số qua ${villages.length} làng nghề truyền thống và chế độ xem phố 360 độ trực quan, sinh động.`,
 
             cta_street_view:
                 '🧭 Bản Đồ 360°',
@@ -272,7 +269,7 @@ export default function LanguageSelection() {
                 'Mở bản đồ',
 
             stat_villages:
-                '8 Làng Nghề',
+                `${villages.length} Làng Nghề`,
 
             stat_villages_desc:
                 'Nghề cổ truyền',
@@ -296,7 +293,7 @@ export default function LanguageSelection() {
                 'Quà lưu niệm',
 
             section_villages_title:
-                'Khám Phá 8 Làng Nghề Huế',
+                `Khám Phá ${villages.length} Làng Nghề Huế`,
 
             btn_start:
                 'Bắt đầu làm nghề',
@@ -479,7 +476,7 @@ export default function LanguageSelection() {
                                             behavior: 'smooth',
                                         })
                                 }
-                                aria-label="Khám phá 8 làng nghề truyền thống"
+                                aria-label={`Khám phá ${villages.length} làng nghề truyền thống`}
                                 className="px-6 py-3.5 rounded-2xl bg-stone-900/80 hover:bg-stone-800 text-white font-semibold text-sm border border-white/20 backdrop-blur-md transition-all hover:border-amber-400/60 shadow-lg flex items-center gap-2 cursor-pointer"
                             >
                                 <span>
@@ -680,306 +677,76 @@ export default function LanguageSelection() {
                 </div>
 
                 {/* ==========================================
-                    8 VILLAGES
+                    VILLAGE POSTERS
                 ========================================== */}
 
-                <section
-                    id="villages"
-                    className="mt-28 scroll-mt-24"
-                >
+                <section id="villages" className="mt-28 scroll-mt-24">
                     <header className="mb-7">
-                            <h2
-                                className="font-geist-serif text-2xl font-bold text-white sm:text-3xl md:text-4xl"
-                            >
-                                {copy.section_villages_title}
-                            </h2>
+                        <h2 className="font-geist-serif text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+                            {copy.section_villages_title}
+                        </h2>
                     </header>
 
-                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                    <div className="grid grid-cols-1 min-[640px]:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                        {villages.map((village, index) => {
+                            const isCompleted = (completedVillages || []).includes(village.id);
+                            const imgUrl = VILLAGE_POSTERS[village.id] || village.image;
 
-                            {villages.map(
-                                (village, index) => {
+                            return (
+                                <motion.article
+                                    key={village.id}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.2 }}
+                                    transition={{ duration: 0.45, delay: 0.04 * (index % 3) }}
+                                    className="overflow-hidden rounded-2xl border border-amber-900/15 bg-[#fbf5e8] shadow-lg"
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => router.push(`/village/${village.id}`)}
+                                        aria-label={`Open details for ${village.name[langKey]}`}
+                                        className="block w-full aspect-[3/4] overflow-hidden bg-[#eee1c5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-amber-500"
+                                    >
+                                        <img
+                                            src={imgUrl}
+                                            alt={village.name[langKey]}
+                                            className="h-full w-full object-cover object-center"
+                                        />
+                                    </button>
 
-                                    const isCompleted =
-                                        (
-                                            completedVillages ||
-                                            []
-                                        ).includes(
-                                            village.id
-                                        );
-
-                                    const meta =
-                                        VILLAGE_METADATA[
-                                            village.id
-                                        ] ||
-                                        VILLAGE_METADATA[
-                                            'sinh-painting'
-                                        ];
-
-                                    const imgUrl =
-                                        VILLAGE_IMAGES[
-                                            village.id
-                                        ] ||
-                                        village.image;
-
-                                    const fromLeft =
-                                        index % 2 === 0;
-
-                                    return (
-
-                                        <motion.div
-                                            key={village.id}
-                                            initial={{
-                                                opacity: 0,
-                                                x: fromLeft
-                                                    ? -35
-                                                    : 35,
-                                            }}
-                                            whileInView={{
-                                                opacity: 1,
-                                                x: 0,
-                                            }}
-                                            viewport={{
-                                                once: true,
-                                                amount: 0.2,
-                                            }}
-                                            transition={{
-                                                duration: 0.6,
-                                                delay:
-                                                    0.05 *
-                                                    (index % 2),
-                                                ease: 'easeOut',
-                                            }}
-                                            className="group relative flex flex-col sm:flex-row rounded-3xl overflow-hidden border border-white/10 hover:border-amber-500/40 bg-gradient-to-b from-stone-900/90 to-[#120703]/95 shadow-xl hover:-translate-y-1.5 transition-all duration-300"
+                                    <div className="flex h-16 items-center justify-center gap-3 border-t border-amber-900/15 px-3">
+                                        <button
+                                            type="button"
+                                            onClick={() => router.push(`/village/${village.id}`)}
+                                            title={copy.btn_detail}
+                                            aria-label={`View details for ${village.name[langKey]}`}
+                                            className="flex h-10 w-10 items-center justify-center rounded-xl text-amber-700 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                                         >
-
-                                            {/* IMAGE */}
-
-                                            <div className="relative w-full sm:w-2/5 h-64 sm:h-auto overflow-hidden bg-stone-950 shrink-0">
-
-                                                <img
-                                                    src={imgUrl}
-                                                    alt={`Hình ảnh minh họa cho ${village.name[langKey]}`}
-                                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                                />
-
-                                                <div
-                                                    aria-hidden="true"
-                                                    className="absolute inset-0"
-                                                    style={{
-                                                        background:
-                                                            `linear-gradient(to top, #120703 0%, ${meta.gradientFrom}70 50%, transparent 100%)`,
-                                                    }}
-                                                />
-
-                                                {/* CATEGORY */}
-
-                                                <div className="absolute top-3.5 left-3.5">
-
-                                                    <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-black/60 text-amber-200 border border-amber-500/40 backdrop-blur-md">
-
-                                                        {
-                                                            meta
-                                                                .heritageTag[
-                                                                langKey
-                                                            ]
-                                                        }
-
-                                                    </span>
-
-                                                </div>
-
-                                                {/* COMPLETED */}
-
-                                                {isCompleted && (
-
-                                                    <div
-                                                        aria-label="Đã hoàn thành làng nghề này"
-                                                        className="absolute top-3.5 right-3.5 flex items-center gap-1 bg-emerald-600/90 text-white text-[11px] font-bold px-3 py-1 rounded-full border border-emerald-400/50"
-                                                    >
-
-                                                        <CheckCircle2
-                                                            aria-hidden="true"
-                                                            className="w-3.5 h-3.5 text-emerald-200"
-                                                        />
-
-                                                        <span>
-                                                            {
-                                                                copy.completed_badge
-                                                            }
-                                                        </span>
-
-                                                    </div>
-
-                                                )}
-
-                                            </div>
-
-                                            {/* CONTENT */}
-
-                                            <div className="flex-1 flex flex-col p-6">
-
-                                                <h3
-                                                    className="font-geist-serif text-xl sm:text-2xl font-bold text-white group-hover:text-amber-200 mb-2"
-                                                >
-                                                    {
-                                                        village
-                                                            .name[
-                                                            langKey
-                                                        ]
-                                                    }
-                                                </h3>
-
-                                                {/* ARTISAN */}
-
-                                                <div className="flex items-center gap-2 text-xs text-amber-300/90 mb-3 bg-amber-500/10 px-2.5 py-1.5 rounded-xl border border-amber-500/20 w-fit max-w-full">
-
-                                                    <User
-                                                        aria-hidden="true"
-                                                        className="w-3.5 h-3.5 text-amber-400 shrink-0"
-                                                    />
-
-                                                    <span className="font-semibold truncate">
-                                                        Nghệ nhân:{' '}
-                                                        {
-                                                            village
-                                                                .artisan
-                                                                .name
-                                                        }
-                                                    </span>
-
-                                                </div>
-
-                                                {/* DESCRIPTION */}
-
-                                                <p
-                                                    className="font-cormorant-copy text-stone-300 text-sm leading-relaxed mb-5 line-clamp-3 flex-1"
-                                                >
-                                                    {
-                                                        village
-                                                            .description[
-                                                            langKey
-                                                        ]
-                                                    }
-                                                </p>
-
-                                                {/* BUTTONS */}
-
-                                                <div className="space-y-2 mt-auto">
-
-                                                    <div className="flex flex-wrap gap-2">
-
-                                                        {/* DETAIL */}
-
-                                                        <button
-                                                            onClick={() =>
-                                                                router.push(
-                                                                    `/village/${village.id}`
-                                                                )
-                                                            }
-                                                            aria-label={
-                                                                isCompleted
-                                                                    ? `Xem lại làng nghề ${village.name[langKey]}`
-                                                                    : `Bắt đầu tìm hiểu làng nghề ${village.name[langKey]}`
-                                                            }
-                                                            className="flex min-h-11 flex-1 min-w-[45%] xl:min-w-0 items-center justify-center gap-2 rounded-xl px-2 py-3 text-center font-bold text-xs text-white shadow-md cursor-pointer transition-all hover:brightness-110"
-                                                            style={{
-                                                                background:
-                                                                    `linear-gradient(135deg, ${meta.gradientFrom}, ${meta.gradientTo})`,
-                                                            }}
-                                                        >
-
-                                                            <PlayCircle
-                                                                aria-hidden="true"
-                                                                className="w-4 h-4"
-                                                            />
-
-                                                            <span>
-                                                                {isCompleted
-                                                                    ? copy.btn_revisit
-                                                                    : copy.btn_start}
-                                                            </span>
-
-                                                            <ChevronRight
-                                                                aria-hidden="true"
-                                                                className="w-4 h-4 text-white/70"
-                                                            />
-
-                                                        </button>
-
-                                                        {/* VR */}
-
-                                                        <button
-                                                            onClick={(
-                                                                e
-                                                            ) => {
-                                                                e.stopPropagation();
-
-                                                                setActiveVR(
-                                                                    village.id
-                                                                );
-                                                            }}
-                                                            aria-label={`Khám phá thực tế ảo 360 độ làng ${village.name[langKey]}`}
-                                                            className="flex min-h-11 flex-1 min-w-[45%] xl:min-w-0 items-center justify-center gap-2 rounded-xl border border-amber-500/50 bg-stone-900 px-2 py-2.5 text-center font-bold text-xs text-amber-400 shadow-lg transition-colors hover:bg-stone-800 cursor-pointer"
-                                                        >
-
-                                                            <Compass
-                                                                aria-hidden="true"
-                                                                className="w-4 h-4"
-                                                            />
-
-                                                            <span className="leading-tight">
-                                                                {
-                                                                    copy.btn_360
-                                                                }
-                                                            </span>
-
-                                                        </button>
-
-                                                        <VillageMapButton
-                                                            villageId={village.id}
-                                                            villageName={village.name[langKey]}
-                                                        />
-
-                                                    </div>
-
-                                                    {/* DETAIL LINK */}
-
-                                                    <button
-                                                        onClick={() =>
-                                                            router.push(
-                                                                `/village/${village.id}`
-                                                            )
-                                                        }
-                                                        aria-label={`Xem chi tiết lịch sử và nghệ nhân làng ${village.name[langKey]}`}
-                                                        className="w-full py-1.5 text-center text-[11px] text-stone-400 hover:text-amber-300 transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                                                    >
-
-                                                        <span>
-                                                            {
-                                                                copy.btn_detail
-                                                            }
-                                                        </span>
-
-                                                        <ExternalLink
-                                                            aria-hidden="true"
-                                                            className="w-3 h-3 text-stone-500"
-                                                        />
-
-                                                    </button>
-
-                                                </div>
-
-                                            </div>
-
-                                        </motion.div>
-
-                                    );
-                                }
-                            )}
-
-                        </div>
-
+                                            {isCompleted ? (
+                                                <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
+                                            ) : (
+                                                <BookOpen aria-hidden="true" className="h-5 w-5" />
+                                            )}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setActiveVR(village.id)}
+                                            title={copy.btn_360}
+                                            aria-label={`Explore the 360-degree VR tour for ${village.name[langKey]}`}
+                                            className="flex h-10 w-10 items-center justify-center rounded-xl text-amber-700 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                                        >
+                                            <Compass aria-hidden="true" className="h-5 w-5" />
+                                        </button>
+                                        <VillageMapButton
+                                            villageId={village.id}
+                                            villageName={village.name[langKey]}
+                                            iconOnly
+                                        />
+                                    </div>
+                                </motion.article>
+                            );
+                        })}
+                    </div>
                 </section>
 
                 {/* ==========================================
@@ -1187,10 +954,10 @@ export default function LanguageSelection() {
                                         behavior: 'smooth',
                                     })
                             }
-                            aria-label="Xem danh sách 8 làng nghề"
+                            aria-label={`Xem danh sách ${villages.length} làng nghề`}
                             className="hover:text-amber-300 transition-colors cursor-pointer"
                         >
-                            8 Làng Nghề
+                            {villages.length} Làng Nghề
                         </button>
 
                         <span>•</span>

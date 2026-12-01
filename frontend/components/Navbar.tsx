@@ -117,13 +117,9 @@ export default function Navbar({ currentPage }: NavbarProps) {
                 className="font-bold text-base sm:text-lg tracking-wider text-amber-100 group-hover:text-amber-300 transition-colors"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
-                HueCraft
+                HUECRAFT
               </span>
             </div>
-
-            <span className="text-[10px] sm:text-[11px] text-stone-400 tracking-wide font-medium">
-              Di Sản & Làng Nghề Cố Đô
-            </span>
           </div>
         </div>
 

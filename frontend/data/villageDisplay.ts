@@ -6,20 +6,25 @@ export const VILLAGE_IMAGES: Record<string, string> = {
         'https://images.unsplash.com/photo-1480742440191-ab4ea2aac8e7?w=800&h=500&fit=crop&auto=format',
     'non-la-conical-hat':
         'https://images.unsplash.com/photo-1472087982327-49192446ed6b?w=800&h=500&fit=crop&auto=format',
-    'phap-lam-enamel':
-        'https://images.unsplash.com/photo-1668184599395-14e6a15fadcb?w=800&h=500&fit=crop&auto=format',
     'phuoc-tich-pottery':
         'https://images.unsplash.com/photo-1760894192884-37a7037200ba?w=800&h=500&fit=crop&auto=format',
     'a-luoi-weaving':
         'https://images.unsplash.com/photo-1676294990266-f6283e77ee48?w=800&h=500&fit=crop&auto=format',
-    'kim-long-woodwork':
-        'https://images.unsplash.com/photo-1679108229360-8b6e996d9034?w=800&h=500&fit=crop&auto=format',
+};
+
+export const VILLAGE_POSTERS: Record<string, string> = {
+    'sinh-painting': '/poster-village-img/Làng Sình.png',
+    'thanh-tien-paper-flower': '/poster-village-img/Làng Hoa Giấy Thanh Tiên.png',
+    'thuy-xuan-incense': '/poster-village-img/Làng Hương Thủy Xuân.png',
+    'non-la-conical-hat': '/poster-village-img/Làng Nón Lá Huế.png',
+    'phuoc-tich-pottery': '/poster-village-img/Làng Gốm Phước Tích.png',
+    'a-luoi-weaving': '/poster-village-img/Làng Det Zeng A Luoi.png',
 };
 
 export const VILLAGE_METADATA: Record<
     string,
     {
-        category: 'unesco' | 'royal' | 'folk';
+        category: 'unesco' | 'folk';
         heritageTag: { vi: string; en: string; sign: string };
         gradientFrom: string;
         gradientTo: string;
@@ -54,13 +59,6 @@ export const VILLAGE_METADATA: Record<
         gradientTo: '#2563EB',
         badgeBorder: '#60A5FA',
     },
-    'phap-lam-enamel': {
-        category: 'royal',
-        heritageTag: { vi: 'Xưởng Hoàng Gia Triều Nguyễn', en: 'Nguyen Royal Workshop Art', sign: 'Pháp Lam Hoàng Gia 🏺' },
-        gradientFrom: '#0B2559',
-        gradientTo: '#1D4ED8',
-        badgeBorder: '#FBBF24',
-    },
     'phuoc-tich-pottery': {
         category: 'unesco',
         heritageTag: { vi: 'Làng Cổ 500 Năm Tuổi', en: '500-Year Ancient Village', sign: 'Làng Cổ 500 Năm 🏺' },
@@ -74,12 +72,5 @@ export const VILLAGE_METADATA: Record<
         gradientFrom: '#14532D',
         gradientTo: '#15803D',
         badgeBorder: '#4ADE80',
-    },
-    'kim-long-woodwork': {
-        category: 'royal',
-        heritageTag: { vi: 'Nội Thất Cung Đình Triều Nguyễn', en: 'Royal Court Woodcraft Heritage', sign: 'Mộc Cung Đình 🪵' },
-        gradientFrom: '#451A03',
-        gradientTo: '#92400E',
-        badgeBorder: '#F59E0B',
     },
 };

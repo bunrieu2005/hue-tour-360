@@ -35,7 +35,7 @@ export default function Home() {
     const { language } = useLanguage();
     const { completedVillages, getCompletedVillagesCount, unlockedRewards } = useProgress();
 
-    const [selectedCategory, setSelectedCategory] = useState<'all' | 'unesco' | 'royal' | 'folk'>('all');
+    const [selectedCategory, setSelectedCategory] = useState<'all' | 'unesco' | 'folk'>('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [activeVR, setActiveVR] = useState<string | null>(null);
 
@@ -45,24 +45,24 @@ export default function Home() {
     const pct = Math.round((completedCount / villages.length) * 100);
 
     const getRankInfo = () => {
-        if (completedCount === 8) {
+        if (completedCount === villages.length) {
             return {
                 title: { vi: 'Đại Sứ Di Sản Cố Đô', en: 'Hue Heritage Ambassador', sign: 'Đại Sứ Di Sản 👑' },
-                desc: { vi: 'Bạn đã hoàn thành trọn vẹn cả 8 làng nghề! Toàn bộ kho báu ưu đãi hoàng gia đã mở khóa.', en: 'You have completed all 8 craft villages! All royal rewards are unlocked.', sign: 'Đã hoàn thành 8 làng nghề! 👑' },
+                desc: { vi: `Bạn đã hoàn thành trọn vẹn cả ${villages.length} làng nghề! Toàn bộ kho báu ưu đãi hoàng gia đã mở khóa.`, en: `You have completed all ${villages.length} craft villages! All royal rewards are unlocked.`, sign: `Đã hoàn thành ${villages.length} làng nghề! 👑` },
                 icon: Crown,
             };
         }
         if (completedCount >= 5) {
             return {
                 title: { vi: 'Nghệ Nhân Tập Sự', en: 'Junior Craftsman', sign: 'Nghệ Nhân Tập Sự 📜' },
-                desc: { vi: `Đã thành thạo ${completedCount}/8 nghề truyền thống. Tiếp tục khám phá để đạt danh hiệu Đại Sứ!`, en: `Mastered ${completedCount}/8 crafts. Keep exploring to become an Ambassador!`, sign: `Đạt ${completedCount}/8 nghề 📜` },
+                desc: { vi: `Đã thành thạo ${completedCount}/${villages.length} nghề truyền thống. Tiếp tục khám phá để đạt danh hiệu Đại Sứ!`, en: `Mastered ${completedCount}/${villages.length} crafts. Keep exploring to become an Ambassador!`, sign: `Đạt ${completedCount}/${villages.length} nghề 📜` },
                 icon: Award,
             };
         }
         if (completedCount >= 3) {
             return {
                 title: { vi: 'Thợ Học Việc Cố Đô', en: 'Royal Apprentice', sign: 'Thợ Học Việc ⚒️' },
-                desc: { vi: `Đã hoàn thành ${completedCount}/8 làng nghề. Nhiều ưu đãi ẩm thực và homestay đã sẵn sàng.`, en: `Completed ${completedCount}/8 villages. Food and homestay rewards await.`, sign: `Hoàn thành ${completedCount}/8 ⚒️` },
+                desc: { vi: `Đã hoàn thành ${completedCount}/${villages.length} làng nghề. Nhiều ưu đãi ẩm thực và homestay đã sẵn sàng.`, en: `Completed ${completedCount}/${villages.length} villages. Food and homestay rewards await.`, sign: `Hoàn thành ${completedCount}/${villages.length} ⚒️` },
                 icon: Sparkles,
             };
         }
@@ -99,9 +99,8 @@ export default function Home() {
             btn_rewards: 'Voucher',
             progress_label: 'Tiến độ khám phá di sản',
             completed_count: 'đã hoàn thành',
-            tab_all: 'Tất cả (8)',
+            tab_all: `Tất cả (${villages.length})`,
             tab_unesco: 'Di sản UNESCO',
-            tab_royal: 'Xưởng Hoàng Cung',
             tab_folk: 'Dân Gian Xứ Huế',
             search_placeholder: 'Tìm tên làng nghề, nghệ nhân hoặc sản phẩm...',
             btn_start: 'Tìm hiểu làng nghề',
@@ -115,15 +114,14 @@ export default function Home() {
         },
         en: {
             eyebrow: 'Imperial Hue Heritage Journey Map',
-            title: 'Explore 8 Traditional Craft Villages',
+            title: `Explore ${villages.length} Traditional Craft Villages`,
             subtitle: 'A digital interactive voyage through 400 years of Hue craftmanship. Practice ancestral techniques, listen to master artisans, and unlock exclusive local rewards.',
             btn_map: 'Walk in 360° Street View',
             btn_rewards: 'Royal Voucher Treasury',
             progress_label: 'Heritage Exploration Progress',
             completed_count: 'completed',
-            tab_all: 'All (8)',
+            tab_all: `All (${villages.length})`,
             tab_unesco: 'UNESCO Heritage',
-            tab_royal: 'Royal Court Crafts',
             tab_folk: 'Folk Traditions',
             search_placeholder: 'Search village, master artisan, or craft...',
             btn_start: 'Begin Craft Experience',
@@ -136,16 +134,15 @@ export default function Home() {
             quote_content: '“Making paper flowers requires both heart and dedication. Each petal is a blessing for the household. When someone places our flowers on their altar for Tet, I feel our craft has a sacred purpose. We preserve this art so that the soul of Hue never fades away.”',
         },
         sign: {
-            eyebrow: 'Bản Đồ 8 Làng Nghề Cố Đô 🏘️',
-            title: 'Khám Phá 8 Làng Nghề Huế',
+            eyebrow: `Bản Đồ ${villages.length} Làng Nghề Cố Đô 🏘️`,
+            title: `Khám Phá ${villages.length} Làng Nghề Huế`,
             subtitle: 'Thực hành các nghề thủ công truyền thống qua thực tế ảo, học cùng nghệ nhân và nhận phần thưởng quà tặng!',
             btn_map: 'Xem 360° VR 🧭    ',
             btn_rewards: 'Xem Phần Thưởng 🎁',
             progress_label: 'Tiến độ hành trình 📊',
             completed_count: 'đã hoàn thành ✅',
-            tab_all: 'Tất cả (8)',
+            tab_all: `Tất cả (${villages.length})`,
             tab_unesco: 'UNESCO 🏆',
-            tab_royal: 'Hoàng Cung 👑',
             tab_folk: 'Dân Gian 🌸',
             search_placeholder: 'Tìm kiếm làng nghề...',
             btn_start: 'Bắt đầu làm nghề ▶️',
@@ -251,7 +248,7 @@ export default function Home() {
                 {/* TABS & SEARCH */}
                 <div role="region" aria-label="Bộ lọc làng nghề" className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
                     <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-stone-950/90 border border-white/10 overflow-x-auto max-w-full">
-                        {[{ key: 'all', label: copy.tab_all }, { key: 'unesco', label: copy.tab_unesco }, { key: 'royal', label: copy.tab_royal }, { key: 'folk', label: copy.tab_folk }].map((tab) => (
+                        {[{ key: 'all', label: copy.tab_all }, { key: 'unesco', label: copy.tab_unesco }, { key: 'folk', label: copy.tab_folk }].map((tab) => (
                             <button
                                 key={tab.key}
                                 onClick={() => setSelectedCategory(tab.key as any)}

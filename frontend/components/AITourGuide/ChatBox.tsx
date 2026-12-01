@@ -39,7 +39,7 @@ const MOCK_ANSWERS = [
   },
   {
     keywords: ["chào", "hello", "hi", "mai"],
-    answer: "Dạ Mai chào bạn! Mai là hướng dẫn viên AI độc quyền của Tour Huế 360 độ. Mai được lập trình để hiểu biết tường tận về lịch sử, văn hóa của 8 làng nghề truyền thống cũng như cách đổi voucher du lịch thực tế. Bạn cứ nhắn Mai nhé! 👋"
+    answer: "Dạ Mai chào bạn! Mai là hướng dẫn viên AI độc quyền của Tour Huế 360 độ. Mai được lập trình để hiểu biết tường tận về lịch sử, văn hóa của 6 làng nghề truyền thống cũng như cách đổi voucher du lịch thực tế. Bạn cứ nhắn Mai nhé! 👋"
   }
 ];
 

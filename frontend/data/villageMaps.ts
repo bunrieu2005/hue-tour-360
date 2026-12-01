@@ -32,22 +32,12 @@ export const villageMaps: Record<string, VillageMapConfiguration> = {
         canAccess: false,
         path: null,
     },
-    'phap-lam-enamel': {
-        available: false,
-        canAccess: false,
-        path: null,
-    },
     'phuoc-tich-pottery': {
         available: false,
         canAccess: false,
         path: null,
     },
     'a-luoi-weaving': {
-        available: false,
-        canAccess: false,
-        path: null,
-    },
-    'kim-long-woodwork': {
         available: false,
         canAccess: false,
         path: null,
