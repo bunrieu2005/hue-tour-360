@@ -8,6 +8,7 @@ import { motion } from 'motion/react';
 import Navbar from '@/components/Navbar';
 import dynamic from 'next/dynamic';
 import VillageMapButton from '@/components/VillageMapButton';
+import PosterCarousel from '@/components/PosterCarousel';
 
 import { villages } from '@/data/villages';
 import {
@@ -16,16 +17,13 @@ import {
 
 import {
     Compass,
-    Sparkles,
     ChevronRight,
     ArrowRight,
-    MapPin,
     Scroll,
     Palette,
     Gift,
     CheckCircle2,
     BookOpen,
-    HeartHandshake,
 } from 'lucide-react';
 
 const VillageVRTour = dynamic(
@@ -57,38 +55,15 @@ export default function LanguageSelection() {
 
     const t = {
         vi: {
-            eyebrow: 'Di sản Văn hóa Phi vật thể • Cố đô Huế',
-
-            hero_title_1: 'Hành Trình Di Sản',
-            hero_title_2: '& Khám Phá 360°',
-
+            hero_badge: 'Khám Phá Làng Nghề Truyền Thống Huế',
+            hero_title_top: 'Về Miền',
+            hero_title_script: 'Làng Nghề',
+            hero_title_bottom: 'Giữa Lòng Cố Đô',
             hero_subtitle:
-                `Cổng thông tin văn hóa số đưa bạn khám phá ${villages.length} làng nghề truyền thống hơn 400 năm lịch sử và dạo bước thực tế ảo sống động qua từng góc phố Cố đô Huế.`,
-
-            cta_street_view: 'Khám Phá 360°',
-            cta_explore_villages: 'Khám Phá Làng Nghề',
-
-            preview_badge: 'Trải Nghiệm Mới',
-
-            preview_title:
-                'Chế Độ Xem Phố 360° Độc Bản',
-
-            preview_desc:
-                'Di chuyển tới lui, xoay toàn cảnh 360 độ, khám phá hiện vật và bản đồ mini tương tác thời gian thực.',
-
-            try_street_view: 'Khám phá ngay',
-
-            stat_villages: `${villages.length} Làng nghề`,
-            stat_villages_desc: 'Di sản 400+ năm',
-
-            stat_street_view: 'Xem Phố 360°',
-            stat_street_view_desc: 'Hình ảnh sắc nét HD',
-
-            stat_interactive: '100% Tương tác',
-            stat_interactive_desc: 'Tự tay làm nghề ảo',
-
-            stat_rewards: 'Quà lưu niệm',
-            stat_rewards_desc: 'Đổi voucher du lịch',
+                'Mỗi làng nghề là một câu chuyện, một nếp sống được nghệ nhân gìn giữ qua bao thế hệ. HueCraft đưa bạn bước vào từng không gian ấy — qua trải nghiệm 360° sống động như đang có mặt tại xưởng nghề.',
+            cta_primary: 'Khám Phá Làng Nghề',
+            cta_heritage: 'Câu Chuyện Di Sản Huế',
+            hero_stats: `${villages.length} làng nghề · Hàng trăm năm lịch sử · Trải nghiệm 360° tại từng làng · Quà lưu niệm đổi voucher`,
 
             section_villages_title:
                 `Khám Phá ${villages.length} Làng Nghề Truyền Thống`,
@@ -137,59 +112,15 @@ export default function LanguageSelection() {
         },
 
         en: {
-            eyebrow:
-                'UNESCO Intangible Cultural Heritage • Hue Ancient Capital',
-
-            hero_title_1:
-                'Imperial Heritage',
-
-            hero_title_2:
-                '& 360° VR Journey',
-
+            hero_badge: 'Discover Hue’s Traditional Craft Villages',
+            hero_title_top: 'Into the',
+            hero_title_script: 'Craft Villages',
+            hero_title_bottom: 'of the Ancient Capital',
             hero_subtitle:
-                `Digital cultural gateway exploring ${villages.length} traditional craft villages with 400+ years of history and immersive 360° Street View through the ancient streets of Hue.`,
-
-            cta_street_view:
-                'Explore 360° Street View',
-
-            cta_explore_villages:
-                'Discover Craft Villages',
-
-            preview_badge:
-                'New Experience',
-
-            preview_title:
-                'Immersive 360° Street View',
-
-            preview_desc:
-                'Walk forward and backward, pan 360 degrees, inspect hotspots and real-time interactive mini-map.',
-
-            try_street_view:
-                'Launch 360 View',
-
-            stat_villages:
-                `${villages.length} Villages`,
-
-            stat_villages_desc:
-                '400+ years history',
-
-            stat_street_view:
-                '360° Street View',
-
-            stat_street_view_desc:
-                'Crystal HD panoramas',
-
-            stat_interactive:
-                '100% Interactive',
-
-            stat_interactive_desc:
-                'Virtual crafting tools',
-
-            stat_rewards:
-                'Travel Rewards',
-
-            stat_rewards_desc:
-                'Real discounts & vouchers',
+                'Every village holds a story and a way of life preserved by artisans across generations. HueCraft invites you into these spaces through vivid 360° experiences that bring you right into the workshop.',
+            cta_primary: 'Explore Craft Villages',
+            cta_heritage: 'Hue Heritage Stories',
+            hero_stats: `${villages.length} craft villages · Centuries of history · 360° experiences · Souvenirs for vouchers`,
 
             section_villages_title:
                 `Explore ${villages.length} Traditional Craft Villages`,
@@ -238,59 +169,15 @@ export default function LanguageSelection() {
         },
 
         sign: {
-            eyebrow:
-                '🤟 Di sản Văn hóa Huế • Trực quan hóa',
-
-            hero_title_1:
-                'Khám Phá Di Sản',
-
-            hero_title_2:
-                '& Bản Đồ 360°',
-
+            hero_badge: 'Khám Phá Làng Nghề Truyền Thống Huế',
+            hero_title_top: 'Về Miền',
+            hero_title_script: 'Làng Nghề',
+            hero_title_bottom: 'Giữa Lòng Cố Đô',
             hero_subtitle:
-                `Hành trình trực quan số qua ${villages.length} làng nghề truyền thống và chế độ xem phố 360 độ trực quan, sinh động.`,
-
-            cta_street_view:
-                '🧭 Bản Đồ 360°',
-
-            cta_explore_villages:
-                '🏮 Xem Các Làng Nghề',
-
-            preview_badge:
-                'Khám Phá Ngay',
-
-            preview_title:
-                'Xem Phố 360° Trực Quan',
-
-            preview_desc:
-                'Xem phố 360 độ, di chuyển tới lui và chạm vào các hiện vật làng nghề.',
-
-            try_street_view:
-                'Mở bản đồ',
-
-            stat_villages:
-                `${villages.length} Làng Nghề`,
-
-            stat_villages_desc:
-                'Nghề cổ truyền',
-
-            stat_street_view:
-                'Bản Đồ 360°',
-
-            stat_street_view_desc:
-                'Ảnh góc rộng',
-
-            stat_interactive:
-                'Thực Hành Ảo',
-
-            stat_interactive_desc:
-                'Tự tay làm thử',
-
-            stat_rewards:
-                'Phần Thưởng',
-
-            stat_rewards_desc:
-                'Quà lưu niệm',
+                'Mỗi làng nghề là một câu chuyện, một nếp sống được nghệ nhân gìn giữ qua bao thế hệ. HueCraft đưa bạn bước vào từng không gian ấy — qua trải nghiệm 360° sống động như đang có mặt tại xưởng nghề.',
+            cta_primary: 'Khám Phá Làng Nghề',
+            cta_heritage: 'Câu Chuyện Di Sản Huế',
+            hero_stats: `${villages.length} làng nghề · Hàng trăm năm lịch sử · Trải nghiệm 360° tại từng làng · Quà lưu niệm đổi voucher`,
 
             section_villages_title:
                 `Khám Phá ${villages.length} Làng Nghề Huế`,
@@ -406,10 +293,10 @@ export default function LanguageSelection() {
                         transition={{
                             duration: 0.8,
                         }}
-                        className="lg:col-span-7 flex flex-col items-start"
+                        className="font-lienxo-hero lg:col-span-7 flex flex-col items-start"
                     >
 
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold tracking-wide uppercase mb-6 backdrop-blur-sm shadow-lg">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold tracking-wide mb-6 backdrop-blur-sm shadow-lg">
 
                             <span
                                 aria-hidden="true"
@@ -417,52 +304,52 @@ export default function LanguageSelection() {
                             />
 
                             <span>
-                                {copy.eyebrow}
+                                {copy.hero_badge}
                             </span>
 
                         </div>
 
-                        <h1
-                            className="font-geist-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.15] mb-6"
-                        >
-                            {copy.hero_title_1}
-
-                            <br />
-
-                            <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 bg-clip-text text-transparent">
-                                {copy.hero_title_2}
+                        <h1 className="mb-6 flex w-full flex-col items-start font-hero-heading font-bold leading-[1.05] text-white">
+                            <span className="whitespace-nowrap text-[clamp(2rem,6.6vw,4rem)]">
+                                {copy.hero_title_top}
+                            </span>
+                            <span
+                                className="font-hero-script font-normal normal-case whitespace-nowrap bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-[clamp(3.2rem,10vw,6.1rem)] leading-[1.1] text-transparent"
+                                style={{ fontFamily: "var(--font-script)" }}
+                            >
+                                {copy.hero_title_script}
+                            </span>
+                            <span className="whitespace-nowrap text-[clamp(2rem,6.6vw,4rem)]">
+                                {copy.hero_title_bottom}
                             </span>
                         </h1>
 
                         <p
-                            className="font-cormorant-copy text-base sm:text-lg text-stone-300 leading-relaxed max-w-2xl mb-8"
+                            className="font-hero-body mb-8 max-w-2xl text-base leading-[1.65] text-stone-300 sm:text-lg"
                         >
                             {copy.hero_subtitle}
                         </p>
 
                         {/* CTA */}
 
-                        <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto mb-10">
+                        <div className="mb-10 flex w-full flex-wrap items-center gap-4 sm:w-auto">
 
                             <button
                                 onClick={() =>
-                                    router.push('/map')
+                                    document
+                                        .getElementById('villages')
+                                        ?.scrollIntoView({
+                                            behavior: 'smooth',
+                                        })
                                 }
-                                aria-label="Khám phá bản đồ Street View 360 độ"
-                                className="group relative px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-sm shadow-xl shadow-amber-500/25 border border-amber-300/60 transition-all hover:scale-105 active:scale-95 flex items-center gap-2.5 cursor-pointer"
+                                aria-label={`Khám phá ${villages.length} làng nghề truyền thống`}
+                                className="font-hero-ui group relative flex cursor-pointer items-center gap-2.5 rounded-2xl border border-amber-300/60 bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-3.5 text-sm font-semibold text-stone-950 shadow-xl shadow-amber-500/25 transition-all hover:from-amber-400 hover:to-amber-500 hover:scale-105 active:scale-95"
                             >
-                                <Compass
-                                    aria-hidden="true"
-                                    className="w-5 h-5 text-stone-950 group-hover:rotate-45 transition-transform duration-300"
-                                />
-
-                                <span>
-                                    {copy.cta_street_view}
-                                </span>
+                                <span>{copy.cta_primary}</span>
 
                                 <ArrowRight
                                     aria-hidden="true"
-                                    className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
                                 />
                             </button>
 
@@ -470,76 +357,30 @@ export default function LanguageSelection() {
                                 onClick={() =>
                                     document
                                         .getElementById(
-                                            'villages'
+                                            'heritage'
                                         )
                                         ?.scrollIntoView({
                                             behavior: 'smooth',
                                         })
                                 }
-                                aria-label={`Khám phá ${villages.length} làng nghề truyền thống`}
-                                className="px-6 py-3.5 rounded-2xl bg-stone-900/80 hover:bg-stone-800 text-white font-semibold text-sm border border-white/20 backdrop-blur-md transition-all hover:border-amber-400/60 shadow-lg flex items-center gap-2 cursor-pointer"
+                                aria-label={copy.cta_heritage}
+                                className="font-hero-ui flex cursor-pointer items-center gap-2 rounded-2xl border border-white/20 bg-stone-900/80 px-6 py-3.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-all hover:border-amber-400/60 hover:bg-stone-800"
                             >
-                                <span>
-                                    {copy.cta_explore_villages}
-                                </span>
-
-                                <ChevronRight
-                                    aria-hidden="true"
-                                    className="w-4 h-4 text-stone-400"
-                                />
+                                <span>{copy.cta_heritage}</span>
+                                <ChevronRight aria-hidden="true" className="h-4 w-4 text-stone-400" />
                             </button>
 
                         </div>
 
                         {/* STATS */}
 
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full pt-6 border-t border-white/10">
-
-                            <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                                <p className="text-sm font-bold text-amber-300">
-                                    {copy.stat_villages}
-                                </p>
-
-                                <p className="text-[11px] text-stone-400 mt-0.5">
-                                    {copy.stat_villages_desc}
-                                </p>
-                            </div>
-
-                            <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                                <p className="text-sm font-bold text-sky-300">
-                                    {copy.stat_street_view}
-                                </p>
-
-                                <p className="text-[11px] text-stone-400 mt-0.5">
-                                    {copy.stat_street_view_desc}
-                                </p>
-                            </div>
-
-                            <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                                <p className="text-sm font-bold text-emerald-300">
-                                    {copy.stat_interactive}
-                                </p>
-
-                                <p className="text-[11px] text-stone-400 mt-0.5">
-                                    {copy.stat_interactive_desc}
-                                </p>
-                            </div>
-
-                            <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                                <p className="text-sm font-bold text-rose-300">
-                                    {copy.stat_rewards}
-                                </p>
-
-                                <p className="text-[11px] text-stone-400 mt-0.5">
-                                    {copy.stat_rewards_desc}
-                                </p>
-                            </div>
-
+                        <div className="font-hero-ui w-full border-t border-white/10 pt-5 text-[13px] font-medium leading-relaxed text-amber-100/90 sm:text-sm">
+                            {copy.hero_stats}
                         </div>
 
                     </motion.div>
 
-                    {/* HERO RIGHT - 360 */}
+                    {/* HERO RIGHT - POSTER CAROUSEL */}
 
                     <motion.div
                         initial={{
@@ -562,116 +403,13 @@ export default function LanguageSelection() {
                             className="absolute -inset-1.5 rounded-3xl bg-gradient-to-r from-amber-500/40 via-red-600/30 to-amber-600/40 blur-xl opacity-70 animate-pulse"
                         />
 
-                        <div className="relative rounded-3xl overflow-hidden border border-amber-400/40 bg-stone-900/90 shadow-2xl backdrop-blur-xl group">
-
-                            <div
-                                className="relative h-64 sm:h-72 overflow-hidden cursor-pointer"
-                                onClick={() =>
-                                    router.push('/map')
-                                }
-                            >
-
-                                <img
-                                    src="/panoramas/hue_walking_street_day.jpg"
-                                    alt="Ảnh chụp toàn cảnh 360 độ phố đi bộ và di sản Huế"
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                />
-
-                                <div
-                                    aria-hidden="true"
-                                    className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/30 to-transparent"
-                                />
-
-                                <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-xs font-bold text-white flex items-center gap-2">
-                                    <Compass
-                                        aria-hidden="true"
-                                        className="w-4 h-4 text-amber-400 animate-spin"
-                                    />
-
-                                    <span>
-                                        360° PHOTO SPHERE
-                                    </span>
-                                </div>
-
-                                <div
-                                    aria-hidden="true"
-                                    className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/90 text-stone-950 text-[10px] font-bold shadow-lg animate-bounce"
-                                >
-                                    <Sparkles className="w-3 h-3" />
-
-                                    <span>
-                                        Gian Hàng Lồng Đèn
-                                    </span>
-                                </div>
-
-                                <div
-                                    aria-hidden="true"
-                                    className="absolute bottom-16 right-8 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-stone-900/90 border border-white/20 text-white text-[10px] font-bold shadow-lg"
-                                >
-                                    <MapPin className="w-3 h-3 text-sky-400" />
-
-                                    <span>
-                                        Cửa Ngõ Đại Nội
-                                    </span>
-                                </div>
-
-                                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-[2px]">
-                                    <div className="px-5 py-2.5 rounded-xl bg-amber-500 text-stone-950 font-bold text-xs shadow-2xl flex items-center gap-2 scale-90 group-hover:scale-100 transition-transform">
-                                        <Compass
-                                            aria-hidden="true"
-                                            className="w-4 h-4"
-                                        />
-
-                                        <span>
-                                            Vào Dạo Phố 360° Ngay
-                                        </span>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <div className="p-6">
-
-                                <div className="flex items-center justify-between gap-2 mb-2">
-
-                                    <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider border border-amber-500/30">
-                                        {copy.preview_badge}
-                                    </span>
-
-                                    <span className="text-xs text-stone-400">
-                                        Huế, Việt Nam
-                                    </span>
-
-                                </div>
-
-                                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">
-                                    {copy.preview_title}
-                                </h3>
-
-                                <p className="text-xs text-stone-300 leading-relaxed mb-5">
-                                    {copy.preview_desc}
-                                </p>
-
-                                <button
-                                    onClick={() =>
-                                        router.push('/map')
-                                    }
-                                    aria-label="Khởi chạy trải nghiệm xem phố 360 độ"
-                                    className="w-full py-3 rounded-xl bg-stone-800 hover:bg-amber-600 text-white hover:text-stone-950 font-bold text-xs transition-all flex items-center justify-center gap-2 border border-white/10 hover:border-amber-400 cursor-pointer"
-                                >
-                                    <Compass
-                                        aria-hidden="true"
-                                        className="w-4 h-4"
-                                    />
-
-                                    <span>
-                                        {copy.try_street_view} →
-                                    </span>
-                                </button>
-
-                            </div>
-
-                        </div>
+                        <PosterCarousel
+                            images={[
+                                '/poster-home/poster1.png',
+                                '/poster-home/poster2.png',
+                                '/poster-home/poster3.png',
+                            ]}
+                        />
                     </motion.div>
 
                 </div>
@@ -754,6 +492,7 @@ export default function LanguageSelection() {
                 ========================================== */}
 
                 <section
+                    id="heritage"
                     role="region"
                     aria-label="Các trụ cột trải nghiệm cốt lõi"
                     className="mt-28 py-12 px-6 sm:px-10 rounded-3xl bg-gradient-to-b from-stone-900/90 to-stone-950 border border-white/10 shadow-2xl relative overflow-hidden"

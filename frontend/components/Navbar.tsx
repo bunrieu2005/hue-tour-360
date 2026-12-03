@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
 import { useLanguage, Language } from '@/context/LanguageContext';
 import { useProgress } from '@/context/ProgressContext';
-import { Scroll, Globe, Gift, LogIn, X } from 'lucide-react';
+import { Globe, LogIn, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import AuthForm, { type AuthPayload } from '@/components/auth/AuthForm';
 
@@ -22,11 +23,6 @@ const LANG_OPTIONS = [
     code: 'en' as Language,
     shortLabel: 'EN',
     label: 'English',
-  },
-  {
-    code: 'sign' as Language,
-    shortLabel: 'Ký hiệu',
-    label: 'Ngôn ngữ ký hiệu',
   },
 ];
 
@@ -99,32 +95,37 @@ export default function Navbar({ currentPage }: NavbarProps) {
 
   return (
     <>
-    <header className="fixed top-0 inset-x-0 z-50 w-full px-4 sm:px-8 lg:px-12 pt-4 pb-2 transition-all pointer-events-none">
-      <div className="max-w-7xl mx-auto rounded-2xl bg-[#120703]/95 backdrop-blur-2xl border border-amber-500/30 shadow-[0_10px_35px_rgba(0,0,0,0.85)] px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 pointer-events-auto">
+    <header className="fixed top-0 inset-x-0 z-50 w-full px-3 sm:px-6 lg:px-8 pt-3 transition-all pointer-events-none">
+      <div className="max-w-7xl mx-auto rounded-full bg-[#140A04]/65 backdrop-blur-xl border border-amber-500/20 shadow-lg shadow-black/20 px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 sm:gap-4 pointer-events-auto">
 
         {/* LOGO */}
         <div
           onClick={() => router.push('/home')}
           className="flex items-center gap-3 cursor-pointer group shrink-0"
         >
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-600 to-amber-800 flex items-center justify-center text-stone-950 font-bold shadow-lg shadow-amber-500/20 border border-amber-300/50 group-hover:scale-105 transition-all">
-            <Scroll className="w-5 h-5 text-stone-950" />
+          <div className="relative h-9 w-9 shrink-0 transition-transform group-hover:scale-105 sm:h-11 sm:w-11">
+            <Image
+              src="/icon/icon-page.png"
+              alt=""
+              fill
+              sizes="44px"
+              className="object-contain"
+            />
           </div>
 
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               <span
-                className="font-bold text-base sm:text-lg tracking-wider text-amber-100 group-hover:text-amber-300 transition-colors"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="font-alex-brush text-[1.7rem] leading-none text-amber-300 group-hover:text-amber-200 transition-colors sm:text-[2rem]"
               >
-                HUECRAFT
+                HueCraft
               </span>
             </div>
           </div>
         </div>
 
         {/* CENTER NAV LINKS - DESKTOP */}
-        <nav className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-stone-950/80 border border-white/10 backdrop-blur-md shadow-inner">
+        <nav className="hidden md:flex items-center gap-1 px-2 py-1 rounded-full bg-[#100803]/55 border border-amber-500/10 backdrop-blur-md shadow-inner">
 
           {/* TRANG CHỦ */}
           <button
@@ -135,7 +136,14 @@ export default function Navbar({ currentPage }: NavbarProps) {
                 : 'text-stone-300 hover:text-white hover:bg-white/5'
             }`}
           >
-            <span>
+            <Image
+              src="/icon/icon-home.png"
+              alt=""
+              width={18}
+              height={18}
+              className="shrink-0 object-contain"
+            />
+            <span className="font-navbar-script">
               {currentLang === 'en' ? 'Home' : 'Trang chủ'}
             </span>
           </button>
@@ -149,7 +157,14 @@ export default function Navbar({ currentPage }: NavbarProps) {
                 : 'text-stone-300 hover:text-white hover:bg-white/5'
             }`}
           >
-            <span>
+            <Image
+              src="/icon/icon-discover.png"
+              alt=""
+              width={18}
+              height={18}
+              className="shrink-0 object-contain"
+            />
+            <span className="font-navbar-script">
               {currentLang === 'en'
                 ? 'Explore Villages'
                 : 'Khám phá Làng nghề'}
@@ -171,9 +186,15 @@ export default function Navbar({ currentPage }: NavbarProps) {
                 : 'text-stone-300 hover:text-white hover:bg-white/5'
             }`}
           >
-            <Gift className="w-4 h-4 text-amber-400" />
+            <Image
+              src="/icon/icon-voucher.png"
+              alt=""
+              width={18}
+              height={18}
+              className="shrink-0 object-contain"
+            />
 
-            <span>
+            <span className="font-navbar-script">
               {currentLang === 'en' ? 'Voucher' : 'Vé Của Tôi'}
             </span>
 
@@ -188,7 +209,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
         {/* RIGHT ACTIONS - LANGUAGE SWITCHER */}
         <div className="flex items-center gap-2.5">
           {userName ? (
-            <div className="flex items-center gap-2 rounded-xl border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold text-[#493326] shadow-sm sm:px-3" aria-label={`Đã đăng nhập với tài khoản ${userName}`}>
+            <div className="flex items-center gap-2 rounded-full border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold text-[#493326] shadow-sm sm:px-3" aria-label={`Đã đăng nhập với tài khoản ${userName}`}>
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-800 text-xs font-bold text-amber-50">{userName.charAt(0)}</span>
               <span>{userName}</span>
             </div>
@@ -197,7 +218,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
               onClick={() => setIsAuthOpen(true)}
               aria-haspopup="dialog"
               aria-expanded={isAuthOpen}
-              className="flex items-center gap-1.5 rounded-xl border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold tracking-wide text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] sm:px-3"
+              className="flex items-center gap-1.5 rounded-full border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold tracking-wide text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] sm:px-3"
               aria-label={currentLang === 'en' ? 'Sign in' : 'Đăng nhập'}
             >
               <LogIn className="h-4 w-4 text-amber-800" />
@@ -205,9 +226,26 @@ export default function Navbar({ currentPage }: NavbarProps) {
             </button>
           )}
 
-          <div className="flex items-center p-1 rounded-xl bg-stone-950/90 border border-white/15 shadow-inner gap-0.5">
+          <a
+            href="https://www.facebook.com/profile.php?id=61555166211945"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Mở trang Facebook"
+            title="Facebook"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-[#100803]/60 transition-colors hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            <Image
+              src="/icon/fb.png"
+              alt=""
+              width={20}
+              height={20}
+              className="invert"
+            />
+          </a>
 
-            <div className="px-1 text-stone-400">
+          <div className="flex items-center p-1 rounded-full bg-[#100803]/60 border border-amber-500/15 shadow-inner gap-0.5">
+
+            <div className="px-1 text-amber-200/70">
               <Globe className="w-3.5 h-3.5" />
             </div>
 

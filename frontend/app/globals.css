@@ -7,6 +7,9 @@
   --font-sans: var(--font-cormorant-garamond), serif;
   --font-display: var(--font-cormorant-garamond), serif;
   --font-serif: var(--font-cormorant-garamond), serif;
+  --font-heading: var(--font-playfair-display), serif;
+  --font-copy: var(--font-lora), serif;
+  --font-ui: var(--font-be-vietnam-pro), sans-serif;
   --font-mono: var(--font-cormorant-garamond), serif;
   --background: #f2e6ca;
   --foreground: #1c1208;
@@ -209,6 +212,38 @@ h6,
 
 .font-cormorant-copy {
   font-family: var(--font-cormorant-garamond), Georgia, serif !important;
+}
+
+.font-alex-brush {
+  font-family: var(--font-alex-brush), cursive !important;
+}
+
+.font-hero-heading {
+  font-family: var(--font-heading) !important;
+}
+
+.font-lienxo-hero,
+.font-lienxo-hero :not(.font-hero-script) {
+  font-family: var(--font-lienxo), sans-serif !important;
+}
+
+h1 .font-hero-script {
+  font-family: var(--font-script), cursive !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+}
+
+.font-navbar-script {
+  font-family: var(--font-script), cursive !important;
+  font-weight: 400 !important;
+}
+
+.font-hero-body {
+  font-family: var(--font-copy) !important;
+}
+
+.font-hero-ui {
+  font-family: var(--font-ui) !important;
 }
 
 button,
