@@ -120,7 +120,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
 
     const village = villages.find((v) => v.id === villageId);
     const scene = SCENES[villageId] ?? SCENES["sinh-painting"];
-    const lang: LangKey = language === "sign" ? "vi" : (language as LangKey);
+    const lang: LangKey = language === "vi" || language === "sign" ? "vi" : "en";
     const isSign = language === "sign";
     const canUseRealAudio = Boolean(scene.audioUrl) && lang === "vi" && !isSign;
     const { addBooking } = useProgress(); // Kéo hàm addBooking từ Context ra
@@ -209,7 +209,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
     };
 
     // Ép kiểu language đảm bảo lấy đúng từ khóa
-    const currentLang = (language === "vi" || language === "en" || language === "sign") ? language : "vi";
+    const currentLang = language === "sign" ? "sign" : language === "vi" ? "vi" : "en";
     const copy = t[currentLang];
 
     return (

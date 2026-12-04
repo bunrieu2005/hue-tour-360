@@ -65,8 +65,8 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-    title: "Tour Huế 360° - Di Sản & Làng Nghề Cố Đô",
-    description: "Trải nghiệm thực tế ảo và khám phá văn hóa làng nghề xứ Huế",
+    title: "HueCraft",
+    description: "HueCraft đưa bạn khám phá các làng nghề truyền thống hơn 400 năm lịch sử tại Cố đô Huế qua trải nghiệm thực tế ảo 360° sống động.",
 };
 
 export default function RootLayout({

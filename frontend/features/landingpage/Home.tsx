@@ -39,7 +39,7 @@ export default function Home() {
     const [searchQuery, setSearchQuery] = useState('');
     const [activeVR, setActiveVR] = useState<string | null>(null);
 
-    const currentLang = language || 'vi';
+    const currentLang = language === 'ja' ? 'en' : language || 'vi';
     const completedCount = getCompletedVillagesCount();
     const unlockedCount = Object.keys(unlockedRewards).filter((k) => unlockedRewards[k]).length;
     const pct = Math.round((completedCount / villages.length) * 100);

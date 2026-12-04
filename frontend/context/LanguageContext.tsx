@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-export type Language = 'vi' | 'en' | 'sign';
+export type Language = 'vi' | 'en' | 'ja' | 'sign';
 
 interface LanguageContextType {
   language: Language;

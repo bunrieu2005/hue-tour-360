@@ -24,6 +24,11 @@ const LANG_OPTIONS = [
     shortLabel: 'EN',
     label: 'English',
   },
+  {
+    code: 'ja' as Language,
+    shortLabel: 'JP',
+    label: '日本語',
+  },
 ];
 
 export default function Navbar({ currentPage }: NavbarProps) {
@@ -144,7 +149,11 @@ export default function Navbar({ currentPage }: NavbarProps) {
               className="shrink-0 object-contain"
             />
             <span className="font-navbar-script">
-              {currentLang === 'en' ? 'Home' : 'Trang chủ'}
+              {currentLang === 'en'
+                ? 'Home'
+                : currentLang === 'ja'
+                  ? 'ホーム'
+                  : 'Trang chủ'}
             </span>
           </button>
 
@@ -167,7 +176,9 @@ export default function Navbar({ currentPage }: NavbarProps) {
             <span className="font-navbar-script">
               {currentLang === 'en'
                 ? 'Explore Villages'
-                : 'Khám phá Làng nghề'}
+                : currentLang === 'ja'
+                  ? '工芸村を探す'
+                  : 'Khám phá Làng nghề'}
             </span>
 
             {completedCount > 0 && (
@@ -195,7 +206,11 @@ export default function Navbar({ currentPage }: NavbarProps) {
             />
 
             <span className="font-navbar-script">
-              {currentLang === 'en' ? 'Voucher' : 'Vé Của Tôi'}
+              {currentLang === 'en'
+                ? 'Voucher'
+                : currentLang === 'ja'
+                  ? 'マイクーポン'
+                  : 'Vé Của Tôi'}
             </span>
 
             {unlockedCount > 0 && (
@@ -219,10 +234,22 @@ export default function Navbar({ currentPage }: NavbarProps) {
               aria-haspopup="dialog"
               aria-expanded={isAuthOpen}
               className="flex items-center gap-1.5 rounded-full border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold tracking-wide text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] sm:px-3"
-              aria-label={currentLang === 'en' ? 'Sign in' : 'Đăng nhập'}
+              aria-label={
+                currentLang === 'en'
+                  ? 'Sign in'
+                  : currentLang === 'ja'
+                    ? 'ログイン'
+                    : 'Đăng nhập'
+              }
             >
               <LogIn className="h-4 w-4 text-amber-800" />
-              <span className="hidden sm:inline">{currentLang === 'en' ? 'Sign in' : 'Đăng nhập'}</span>
+              <span className="hidden sm:inline">
+                {currentLang === 'en'
+                  ? 'Sign in'
+                  : currentLang === 'ja'
+                    ? 'ログイン'
+                    : 'Đăng nhập'}
+              </span>
             </button>
           )}
 

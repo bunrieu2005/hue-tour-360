@@ -45,7 +45,7 @@ export default function LanguageSelection() {
     const [activeVR, setActiveVR] = useState<string | null>(null);
 
     const currentLang = language || 'vi';
-    const langKey = currentLang === 'sign' ? 'vi' : currentLang;
+    const langKey = currentLang === 'en' || currentLang === 'ja' ? 'en' : 'vi';
 
     /**
      * ==========================================
@@ -166,6 +166,37 @@ export default function LanguageSelection() {
 
             footer_text:
                 'Hue Cultural Heritage Digital Preservation Project • Preserving & Celebrating Vietnamese Tradition',
+        },
+
+        ja: {
+            hero_badge: 'フエの伝統工芸村を訪ねて',
+            hero_title_top: '古都の',
+            hero_title_script: '工芸村を巡る',
+            hero_title_bottom: 'フエの文化を体験',
+            hero_subtitle:
+                '一つひとつの工芸村には、職人たちが何世代にもわたって守り続けてきた物語と暮らしがあります。HueCraftの臨場感あふれる360°体験で、工房を訪れたようなひとときをお楽しみください。',
+            cta_primary: '工芸村を探す',
+            cta_heritage: 'フエの文化遺産を知る',
+            hero_stats: `${villages.length}の工芸村 · 数百年の歴史 · 各村で楽しむ360°体験 · お土産をクーポンに交換`,
+            section_villages_title: `${villages.length}つの伝統工芸村を巡る`,
+            btn_start: '工芸村を体験する',
+            btn_revisit: '村をもう一度見る',
+            btn_360: '360°体験',
+            btn_detail: '歴史と職人について',
+            completed_badge: '達成済み',
+            pillar_title: '文化に深くふれる旅',
+            pillar_subtitle: '最新テクノロジーと古都フエの豊かな文化遺産が出会う体験',
+            pillar_1_title: '伝統工芸を体験',
+            pillar_1_desc:
+                'シン民画の彩色、紙の花づくり、お香づくりなど、伝統工芸の工程を画面上で体験できます。',
+            pillar_2_title: '360°でフエの街を散策',
+            pillar_2_desc:
+                'ストリートビューで古都の路地を歩き、カメラレーダーや地図上のスポットを使って自由に巡れます。',
+            pillar_3_title: 'クイズに挑戦して特典を獲得',
+            pillar_3_desc:
+                '文化クイズに挑戦して、フエの宿泊施設や飲食店、お土産に使えるクーポンを手に入れましょう。',
+            footer_text:
+                'フエ古都の無形文化遺産デジタル保存プロジェクト • ベトナムの伝統を守り、未来へつなぐ',
         },
 
         sign: {
@@ -314,8 +345,13 @@ export default function LanguageSelection() {
                                 {copy.hero_title_top}
                             </span>
                             <span
-                                className="font-hero-script font-normal normal-case whitespace-nowrap bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-[clamp(3.2rem,10vw,6.1rem)] leading-[1.1] text-transparent"
-                                style={{ fontFamily: "var(--font-script)" }}
+                                className={`${currentLang === 'ja' ? 'font-hero-heading' : 'font-hero-script'} font-normal normal-case whitespace-nowrap bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-[clamp(3.2rem,10vw,6.1rem)] leading-[1.1] text-transparent`}
+                                style={{
+                                    fontFamily:
+                                        currentLang === 'ja'
+                                            ? 'var(--font-heading)'
+                                            : 'var(--font-script)',
+                                }}
                             >
                                 {copy.hero_title_script}
                             </span>
@@ -408,6 +444,7 @@ export default function LanguageSelection() {
                                 '/poster-home/poster1.png',
                                 '/poster-home/poster2.png',
                                 '/poster-home/poster3.png',
+                                '/poster-home/poster4.png',
                             ]}
                         />
                     </motion.div>

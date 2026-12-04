@@ -31,14 +31,14 @@ export default function Quiz() {
 
     if (!village || !quiz) return null;
 
-    const lang = language === "sign" ? "vi" : (language as "vi" | "en");
+    const lang: "vi" | "en" = language === "vi" || language === "sign" ? "vi" : "en";
 
     const t = {
         vi: { back: "Quay lại", title: "Bài kiểm tra kiến thức", q: "Câu hỏi", of: "trong", next: "Câu tiếp theo", submit: "Nộp bài", score: "Điểm số", pass: "Xuất sắc! Bạn đã đạt!", fail: "Chưa đạt! Thử lại nào", passDesc: "Bạn đã hoàn thành làng nghề và nhận được phần thưởng đặc biệt!", failDesc: "Cần ít nhất 3/5 điểm để nhận phần thưởng. Hãy xem lại nội dung và thử lại!", rewards: "Nhận phần thưởng", retry: "Làm lại", home: "Về trang chủ" },
         en: { back: "Back", title: "Knowledge Quiz", q: "Question", of: "of", next: "Next Question", submit: "Submit", score: "Your Score", pass: "Excellent! You passed!", fail: "Not quite — try again!", passDesc: "You have completed the village journey and earned a special reward!", failDesc: "You need at least 3/5 to earn rewards. Review the content and try again!", rewards: "Claim Rewards", retry: "Try Again", home: "Back to Home" },
         sign: { back: "⬅️", title: "📝 Bài kiểm tra", q: "❓", of: "/", next: "➡️ Tiếp", submit: "✅ Nộp", score: "🎯 Điểm", pass: "🎉 Xuất sắc!", fail: "🔄 Thử lại!", passDesc: "✅ Đã hoàn thành! Nhận phần thưởng!", failDesc: "⚠️ Cần 3/5 điểm. Xem lại và thử lại!", rewards: "🎁 Phần thưởng", retry: "🔄 Thử lại", home: "🏠 Trang chủ" },
     };
-    const copy = t[language];
+    const copy = t[language === "sign" ? "sign" : lang];
 
     const handleSelect = (idx: number) => {
         const upd = [...answers];

@@ -21,7 +21,7 @@ export default function VillageMapPage({ map }: VillageMapPageProps) {
     const [retryKey, setRetryKey] = useState(0);
     const iframeRef = useRef<HTMLIFrameElement>(null);
     const readinessTimer = useRef<number | null>(null);
-    const langKey = language === 'en' ? 'en' : 'vi';
+    const langKey = language === 'vi' ? 'vi' : 'en';
     const hasMap = canAccessVillageMap(map);
 
     useEffect(() => {

@@ -36,11 +36,9 @@ export default function VillageMapButton({
                 <MapIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
                 {!iconOnly && (
                     <span className="leading-tight">
-                        {language === 'en'
-                            ? `${t('button')} · ${t('coming_soon')}`
-                            : language === 'sign'
-                              ? t('coming_soon_sign')
-                              : `${t('button')} · ${t('coming_soon')}`}
+                        {language === 'sign'
+                            ? t('coming_soon_sign')
+                            : `${t('button')} · ${t('coming_soon')}`}
                     </span>
                 )}
             </button>

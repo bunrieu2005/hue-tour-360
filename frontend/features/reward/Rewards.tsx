@@ -59,7 +59,7 @@ export default function Rewards() {
     const [copiedCode, setCopiedCode] = useState<string | null>(null);
     const [filter, setFilter] = useState<string>('tickets'); // Mở tab Vé đầu tiên
 
-    const currentLang = language || 'vi';
+    const currentLang = language === 'ja' ? 'en' : language || 'vi';
     const langKey = currentLang === 'sign' ? 'vi' : currentLang;
     const completedCount = getCompletedVillagesCount();
 

@@ -6,6 +6,27 @@ import signTranslations from './sign.json';
 const translations = {
   vi: viTranslations,
   en: enTranslations,
+  ja: {
+    ...enTranslations,
+    map: {
+      ...enTranslations.map,
+      button: '地図',
+      coming_soon: '近日公開',
+      coming_soon_sign: '地図は近日公開です 🗺️',
+      page_navigation: '地図ナビゲーション',
+      back: '戻る',
+      home: 'ホーム',
+      frame_title: 'インタラクティブマップ',
+      loading: '読み込み中…',
+      error: '地図を読み込めません。接続を確認して、もう一度お試しください。',
+      webgl_error: 'このブラウザーでは3Dマップを表示できません。',
+      webgl_error_description:
+        'この地図を表示するにはWebGLが必要です。ブラウザーのハードウェアアクセラレーションを有効にして再起動するか、WebGL対応のブラウザーや端末で開いてください。',
+      retry: '再読み込み',
+      developing: '地図を準備中です',
+      developing_description: 'この工芸村のインタラクティブマップは近日公開予定です。',
+    },
+  },
   sign: signTranslations,
 };
 
