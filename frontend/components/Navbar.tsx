@@ -5,12 +5,18 @@ import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
 import { useLanguage, Language } from '@/context/LanguageContext';
 import { useProgress } from '@/context/ProgressContext';
-import { Globe, LogIn, X } from 'lucide-react';
+import { Globe, LogIn, X, ArrowLeft } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import AuthForm, { type AuthPayload } from '@/components/auth/AuthForm';
 
 interface NavbarProps {
   currentPage?: 'landing' | 'home' | 'map' | 'rewards';
+  variant?: 'default' | 'village';
+  villageName?: string;
+  artisanName?: string;
+  artisanAge?: number;
+  backLabel?: string;
+  onBack?: () => void;
 }
 
 const LANG_OPTIONS = [
@@ -31,7 +37,17 @@ const LANG_OPTIONS = [
   },
 ];
 
-export default function Navbar({ currentPage }: NavbarProps) {
+const NAVBAR_GLASS_PILL_CLASS = 'mx-auto w-full max-w-7xl rounded-full bg-[#140A04]/[0.88] backdrop-blur-xl border border-amber-500/25 shadow-lg shadow-black/25';
+
+export default function Navbar({
+  currentPage,
+  variant = 'default',
+  villageName,
+  artisanName,
+  artisanAge,
+  backLabel = 'Quay lại',
+  onBack,
+}: NavbarProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -101,7 +117,49 @@ export default function Navbar({ currentPage }: NavbarProps) {
   return (
     <>
     <header className="fixed top-0 inset-x-0 z-50 w-full px-3 sm:px-6 lg:px-8 pt-3 transition-all pointer-events-none">
-      <div className="max-w-7xl mx-auto rounded-full bg-[#140A04]/65 backdrop-blur-xl border border-amber-500/20 shadow-lg shadow-black/20 px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 sm:gap-4 pointer-events-auto">
+      {variant === 'village' ? (
+        <div className={`${NAVBAR_GLASS_PILL_CLASS} pointer-events-auto grid h-[68px] grid-cols-[1fr_minmax(0,1.4fr)_1fr] items-center gap-2 px-3 sm:h-[76px] sm:px-5 lg:px-6`}>
+          <button
+            type="button"
+            onClick={() => router.push('/')}
+            className="flex min-w-0 items-center gap-2 justify-self-start rounded-full px-1 py-1 text-left transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+            aria-label="Về trang chủ"
+          >
+            <div className="relative h-9 w-9 shrink-0 sm:h-11 sm:w-11">
+              <Image src="/icon/icon-page.png" alt="" fill sizes="44px" className="object-contain" />
+            </div>
+            <span className="hidden font-alex-brush text-[1.55rem] leading-none text-amber-300 md:inline sm:text-[2rem]">
+              HueCraft
+            </span>
+          </button>
+
+          <div className="min-w-0 self-center text-center">
+            <h1
+              className="mx-auto max-w-full truncate font-navbar-script text-[24px] leading-[1.05] text-amber-100 sm:text-[26px] lg:text-[28px]"
+              style={{ textTransform: 'none' }}
+              title={villageName}
+            >
+              {villageName?.normalize('NFC')}
+            </h1>
+            {artisanName && (
+              <p className="mt-1 hidden truncate text-[12px] leading-tight text-stone-100/90 sm:block lg:text-[13px]" style={{ fontFamily: 'var(--font-ui), sans-serif' }}>
+                {artisanName}{typeof artisanAge === 'number' ? ` • ${artisanAge} tuổi` : ''}
+              </p>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={onBack}
+            className="flex min-h-10 items-center justify-center gap-1.5 justify-self-end rounded-full border border-[#D8C39C] bg-[#F6EBD7] px-2.5 text-sm font-semibold text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:px-3"
+            aria-label={backLabel}
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0 text-amber-900" />
+            <span className="hidden sm:inline">{backLabel}</span>
+          </button>
+        </div>
+      ) : (
+      <div className={`${NAVBAR_GLASS_PILL_CLASS} pointer-events-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 sm:gap-4`}>
 
         {/* LOGO */}
         <div
@@ -293,6 +351,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
           </div>
         </div>
       </div>
+      )}
     </header>
     <AnimatePresence>
       {isAuthOpen && (

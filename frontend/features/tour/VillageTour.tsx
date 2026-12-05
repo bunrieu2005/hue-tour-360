@@ -5,9 +5,11 @@ import { useState, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { useProgress } from "@/context/ProgressContext";
+import Navbar from "@/components/Navbar";
+import SiteBackground from "@/components/SiteBackground";
 import { villages } from "@/data/villages";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Hand, X, BookOpen, Palette, CheckCircle2, MessageCircle, Map,Volume2, VolumeX, CalendarDays, ChevronDown, ArrowRight } from "lucide-react";
+import { X, Pause, Volume2, UserRound, BookOpen, Palette, CheckCircle2, Map, CalendarDays, ChevronDown, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import ExperienceTab from "./ExperienceTab";
 
@@ -48,7 +50,17 @@ const SCENES: Record<string, SceneConfig> = {
             { time: 40, text: "Tranh làng Sình lại có dịp sống dậy, mang theo câu chuyện văn hóa của một vùng đất cố đô." },
         ],
     },
-    
+    "thanh-tien-paper-flower": {
+        bgStyle: { background: "linear-gradient(180deg, #0D160D 0%, #2E4A30 45%, #8A6A3A 100%)" },
+        clothingColor: "#315A38",
+        isFemale: true,
+        greeting: { vi: "", en: "" },
+        signGreeting: "",
+        particles: [],
+        standingImageUrl: undefined,
+        audioUrl: undefined,
+        captions: undefined,
+    },
 };
 
 
@@ -103,7 +115,7 @@ export default function VillageTour() {
     const params = useParams<{ villageId?: string }>() ?? {};
     const villageId = Array.isArray(params.villageId) ? params.villageId[0] : params.villageId ?? "";
     const router = useRouter();
-    const { language, setLanguage } = useLanguage();
+    const { language } = useLanguage();
     const { completedVillages, markVillageComplete,} = useProgress(); // Đã gỡ completeActivity vì ExperienceTab lo
 
     const [showBubble, setShowBubble] = useState(false);
@@ -120,9 +132,8 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
 
     const village = villages.find((v) => v.id === villageId);
     const scene = SCENES[villageId] ?? SCENES["sinh-painting"];
-    const lang: LangKey = language === "vi" || language === "sign" ? "vi" : "en";
-    const isSign = language === "sign";
-    const canUseRealAudio = Boolean(scene.audioUrl) && lang === "vi" && !isSign;
+    const lang: LangKey = language === "vi" ? "vi" : "en";
+    const canUseRealAudio = Boolean(scene.audioUrl) && lang === "vi" && Boolean(scene.captions?.length);
     const { addBooking } = useProgress(); // Kéo hàm addBooking từ Context ra
     const [bookingDate, setBookingDate] = useState(""); // State lưu ngày đặt
 
@@ -155,22 +166,8 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
         setIsBookingOpen(true);
     };
 
-    const handleSignToggle = () => {
-        if (isSpeaking) {
-            if (canUseRealAudio) {
-                audioRef.current?.pause();
-                if (audioRef.current) audioRef.current.currentTime = 0;
-            } else {
-                window.speechSynthesis?.cancel();
-            }
-            setIsSpeaking(false);
-            setCurrentCaptionText("");
-        }
-        setLanguage(isSign ? "vi" : "sign");
-        setShowBubble(false);
-    };
-
     const handleSpeak = () => {
+        if (villageId === 'thanh-tien-paper-flower' || !scene.audioUrl || !scene.captions?.length) return;
         if (canUseRealAudio) {
             const audio = audioRef.current;
             if (!audio) return;
@@ -193,7 +190,7 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
             setIsSpeaking(false);
             return;
         }
-        const text = isSign ? scene.signGreeting.replace(/\n/g, ". ") : scene.greeting[lang];
+        const text = scene.greeting[lang];
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = lang === "en" ? "en-US" : "vi-VN";
         utterance.onstart = () => setIsSpeaking(true);
@@ -203,17 +200,17 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
     };
 
     const t = {
-        vi: { back: "Quay lại", story: "Câu chuyện", experience: "Trải nghiệm", workshop: "Đặt lịch trải nghiệm", workshopHint: "Chọn ngày, giờ và nghệ nhân để hẹn làm workshop", tap: "Chạm vào nghệ nhân để lắng nghe", signBtn: "Ký hiệu", quiz: "Làm bài kiểm tra", done: "Hoạt động hoàn thành!", quizHint: "Bạn đã sẵn sàng làm bài kiểm tra để nhận phần thưởng", artisan: "Nghệ nhân", speak: "Nghe", stop: "Dừng", confirmBooking: "Xác nhận lịch hẹn", cancelBooking: "Hủy", guestCount: "Số khách", note: "Ghi chú", selectedArtisans: "Chọn nghệ nhân", date: "Ngày", time: "Giờ", bookingSuccess: "Đã gửi yêu cầu đặt lịch", bookingSuccessHint: "Chúng tôi sẽ liên hệ để xác nhận workshop với các nghệ nhân bạn đã chọn.", singleArtisanNote: "Làng này hiện chỉ có 1 nghệ nhân trong dữ liệu mẫu." },
-        en: { back: "Back", story: "Story", experience: "Experience", workshop: "Book workshop", workshopHint: "Choose a date, time, and artisan(s) for a craft workshop", tap: "Tap the artisan to listen", signBtn: "Sign", quiz: "Take Quiz", done: "Activity complete!", quizHint: "You are ready to take the quiz for your reward", artisan: "Master Artisan", speak: "Listen", stop: "Stop", confirmBooking: "Confirm booking", cancelBooking: "Cancel", guestCount: "Guests", note: "Note", selectedArtisans: "Select artisan(s)", date: "Date", time: "Time", bookingSuccess: "Booking request sent", bookingSuccessHint: "We will contact you to confirm the workshop with the artisan(s) you selected.", singleArtisanNote: "This village currently has only one artisan." },
-        sign: { back: "⬅️", story: "📖 Câu chuyện", experience: "🎨 Trải nghiệm", workshop: "📅 Đặt lịch", workshopHint: "🗓️ Chọn ngày giờ và nghệ nhân", tap: "👆 Chạm nghệ nhân", signBtn: "🤟 ON", quiz: "📝 Kiểm tra", done: "✅ Xong!", quizHint: "📝 Làm bài kiểm tra", artisan: "👤 Nghệ nhân", speak: "🔊 Nghe", stop: "⏹ Dừng", confirmBooking: "✅ Xác nhận", cancelBooking: "Hủy", guestCount: "👥 Khách", note: "📝 Ghi chú", selectedArtisans: "👤 Nghệ nhân", date: "📅 Ngày", time: "⏰ Giờ", bookingSuccess: "✅ Đã gửi yêu cầu", bookingSuccessHint: "Chúng tôi sẽ liên hệ xác nhận workshop.", singleArtisanNote: "📌 Dữ liệu mẫu mới có 1 nghệ nhân." },
+        vi: { back: "Quay lại", story: "Câu chuyện", experience: "Trải nghiệm", workshop: "Đặt lịch trải nghiệm", workshopHint: "Chọn ngày, giờ và nghệ nhân để hẹn làm workshop", tap: "Chạm vào nghệ nhân để lắng nghe", quiz: "Làm bài kiểm tra", done: "Hoạt động hoàn thành!", quizHint: "Bạn đã sẵn sàng làm bài kiểm tra để nhận phần thưởng", artisan: "Nghệ nhân", speak: "Nghe", stop: "Dừng", confirmBooking: "Xác nhận lịch hẹn", cancelBooking: "Hủy", guestCount: "Số khách", note: "Ghi chú", selectedArtisans: "Chọn nghệ nhân", date: "Ngày", time: "Giờ", bookingSuccess: "Đã gửi yêu cầu đặt lịch", bookingSuccessHint: "Chúng tôi sẽ liên hệ để xác nhận workshop với các nghệ nhân bạn đã chọn.", singleArtisanNote: "Làng này hiện chỉ có 1 nghệ nhân trong dữ liệu mẫu." },
+        en: { back: "Back", story: "Story", experience: "Experience", workshop: "Book workshop", workshopHint: "Choose a date, time, and artisan(s) for a craft workshop", tap: "Tap the artisan to listen", quiz: "Take Quiz", done: "Activity complete!", quizHint: "You are ready to take the quiz for your reward", artisan: "Master Artisan", speak: "Listen", stop: "Stop", confirmBooking: "Confirm booking", cancelBooking: "Cancel", guestCount: "Guests", note: "Note", selectedArtisans: "Select artisan(s)", date: "Date", time: "Time", bookingSuccess: "Booking request sent", bookingSuccessHint: "We will contact you to confirm the workshop with the artisan(s) you selected.", singleArtisanNote: "This village currently has only one artisan." },
     };
 
     // Ép kiểu language đảm bảo lấy đúng từ khóa
-    const currentLang = language === "sign" ? "sign" : language === "vi" ? "vi" : "en";
+    const currentLang = language === "vi" ? "vi" : "en";
     const copy = t[currentLang];
 
     return (
-        <div className="relative min-h-screen bg-gradient-to-b from-[#FDF8F0] to-[#F7ECD9] text-stone-900" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+        <div className="relative min-h-screen overflow-x-hidden bg-[#0E0602] text-white selection:bg-amber-500 selection:text-stone-950" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+            <SiteBackground imageOpacity={0.12} topGlowWidth={1100} />
             <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[500px] bg-gradient-to-b from-amber-300/25 via-orange-200/10 to-transparent blur-3xl" />
             </div>
@@ -236,110 +233,62 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                 />
             )}
 
-            <header className="relative py-5 px-4 shadow-lg border-b border-amber-500/20" style={{ background: "linear-gradient(135deg, #1A0800 0%, #5A1A00 60%, #8B3010 100%)" }}>
-                <div className="max-w-6xl mx-auto flex items-center justify-between">
-                    <Button variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10 gap-2" onClick={() => router.push("/home")}>
-                        <ArrowLeft className="w-5 h-5" />
-                        {copy.back}
-                    </Button>
-                    <div className="text-center">
-                        <h1 className="text-xl md:text-2xl font-bold text-white leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                            {village.name[lang]}
-                        </h1>
-                        <p className="text-amber-300/70 text-xs mt-0.5">{village.artisan.name} • {village.artisan.age} tuổi</p>
-                    </div>
-                    <button onClick={handleSignToggle}
-                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-all ${isSign ? "bg-green-500 text-white border-green-400" : "bg-white/10 text-white/70 border-white/20 hover:bg-white/20"}`}>
-                        <Hand className="w-4 h-4" />
-                        <span className="hidden sm:inline">{isSign ? "🤟 ON" : copy.signBtn}</span>
-                    </button>
-                </div>
-            </header>
+            <Navbar
+                variant="village"
+                villageName={village.name[lang].normalize('NFC')}
+                artisanName={village.artisan.name}
+                artisanAge={village.artisan.age}
+                backLabel={copy.back}
+                onBack={() => router.push("/home")}
+            />
 
-            <div className="relative w-full overflow-hidden" style={{ height: "540px", ...scene.bgStyle }}>
-                <SceneBg villageId={villageId} />
-                {isSign && (
-                    <div className="absolute top-0 left-0 right-0 flex items-center justify-center py-2 bg-green-900/60 backdrop-blur-sm z-20">
-                        <span className="text-green-200 text-sm font-medium">🤟 Ngôn ngữ ký hiệu đang bật</span>
-                    </div>
-                )}
-                <div className="absolute inset-0 pointer-events-none z-10">
-                    {scene.particles.map((e, i) => <FloatingParticle key={i} emoji={e} index={i} />)}
-                </div>
-
-                {/* Panel phụ đề bên trái */}
-                {canUseRealAudio && isSpeaking && currentCaptionText && (
-                    <div className="absolute inset-y-0 right-0 z-20 flex items-center pointer-events-none" style={{ width: "50%", paddingLeft: "6%" }}>
-                        <motion.p
-                            key={currentCaptionText}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.25 }}
-                            className="px-6 md:px-10 text-white text-lg md:text-2xl leading-relaxed"
-                            style={{ fontFamily: "'Cormorant Garamond', serif", textShadow: "0 2px 12px rgba(0,0,0,0.85)" }}
-                        >
-                            {currentCaptionText}
-                        </motion.p>
-                    </div>
-                )}
-
-                {/* Nhân vật */}
-                <div className="absolute bottom-0 z-20" style={{ width: "460px", maxWidth: "94%", height: "520px", left: "42%", transform: "translateX(-50%)" }}>
-                    {!canUseRealAudio && showBubble && (
-                        <motion.div initial={{ opacity: 0, y: 10, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.25 }}
-                                    className={`absolute bottom-full mb-4 left-0 rounded-2xl shadow-2xl z-30 ${isSign ? "bg-gray-950 text-white border-2 border-green-500" : "bg-white text-stone-900 border border-amber-200 shadow-lg"}`}
-                                    style={{ minWidth: "270px", maxWidth: "310px" }}>
-                            <div className="p-4">
-                                <div className="flex items-center gap-2 mb-3">
-                                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ background: scene.clothingColor }}>
-                                        {village.artisan.name.split(" ").pop()?.[0]}
-                                    </div>
-                                    <div className="flex-1">
-                                        <p className="text-xs font-semibold leading-tight">{village.artisan.name}</p>
-                                        <p className="text-xs opacity-60">{copy.artisan} • {village.artisan.age} tuổi</p>
-                                    </div>
-                                    <button onClick={handleSpeak}
-                                            className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isSpeaking ? "bg-red-100 text-red-600" : "bg-amber-100 text-amber-700 hover:bg-amber-200"}`}>
-                                        {isSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                                    </button>
-                                    <button onClick={(e) => { e.stopPropagation(); setShowBubble(false); if (isSpeaking) { window.speechSynthesis?.cancel(); setIsSpeaking(false); } }}
-                                            className="w-6 h-6 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center transition-colors">
-                                        <X className="w-3.5 h-3.5 text-stone-500" />
-                                    </button>
+            <div className="mx-auto mt-[92px] w-full max-w-6xl px-3 pb-6 pt-2 sm:mt-[100px] sm:px-4">
+                <section aria-label={village.artisan.name} className="relative isolate min-w-0 overflow-hidden rounded-3xl border border-amber-500/35 shadow-xl shadow-stone-900/20" style={{ background: `linear-gradient(135deg, ${scene.clothingColor}E6 0%, #7A3F1D 52%, #C18A48 100%)` }}>
+                    <div className="grid min-w-0 grid-cols-1 items-stretch gap-5 p-4 md:grid-cols-[clamp(220px,32vw,340px)_minmax(0,1fr)] md:gap-6 md:p-6 lg:gap-8 lg:p-8">
+                        <div className="relative mx-auto aspect-[3/4] w-[70%] max-w-[260px] min-w-0 overflow-hidden rounded-2xl border border-amber-200/80 bg-stone-950/55 shadow-lg md:w-full md:max-w-[340px] md:max-h-[420px]">
+                            {scene.standingImageUrl ? (
+                                <img src={scene.standingImageUrl} alt={village.artisan.name} className="h-full w-full object-cover object-top" />
+                            ) : (
+                                <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-4 text-center text-amber-100/90">
+                                    <UserRound className="h-16 w-16 text-amber-200/80" />
+                                    <p className="text-sm font-semibold">Chưa có ảnh nghệ nhân</p>
                                 </div>
-                                {isSign ? (
-                                    <pre className="text-sm leading-relaxed whitespace-pre-wrap font-sans text-green-300">{scene.signGreeting}</pre>
-                                ) : (
-                                    <p className="text-sm leading-relaxed text-stone-700" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{scene.greeting[lang]}</p>
-                                )}
-                            </div>
-                        </motion.div>
-                    )}
-
-                    <motion.div onClick={handleArtisanClick} className="cursor-pointer w-full h-full"
-                                animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                                whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-                        {scene.standingImageUrl ? (
-                            <img
-                                src={scene.standingImageUrl}
-                                alt={village.artisan.name}
-                                className="w-full h-full object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)]"
-                            />
-                        ) : (
-                            <ArtisanSVG villageId={villageId} clothingColor={scene.clothingColor} />
-                        )}
-                    </motion.div>
-                </div>
-
-                {!artisanTapped && (
-                    <motion.div className="absolute bottom-5 left-0 right-0 flex justify-center z-20 pointer-events-none"
-                                animate={{ opacity: [0.7, 1, 0.7] }} transition={{ duration: 1.8, repeat: Infinity }}>
-                        <div className="flex items-center gap-2 bg-black/50 text-white text-sm px-4 py-2 rounded-full backdrop-blur-sm">
-                            <MessageCircle className="w-4 h-4 text-amber-400" />
-                            {copy.tap}
+                            )}
                         </div>
-                    </motion.div>
-                )}
+
+                        <div className="relative min-w-0 self-center py-1 md:py-3">
+                            <div className="mb-4 min-w-0">
+                                <p className="break-words font-bold text-amber-950" style={{ fontSize: "clamp(18px,2vw,24px)", fontFamily: "var(--font-ui), sans-serif" }}>{village.artisan.name}</p>
+                                {typeof village.artisan.age === 'number' && village.artisan.age > 0 ? (
+                                    <p className="mt-1 break-words text-stone-800/90" style={{ fontSize: "clamp(12px,1.3vw,14px)", fontFamily: "var(--font-ui), sans-serif" }}>{copy.artisan}{village.artisan.age ? ` • ${village.artisan.age} tuổi` : ''}</p>
+                                ) : village.artisan.experience ? (
+                                    <p className="mt-1 break-words text-stone-800/90" style={{ fontSize: "clamp(12px,1.3vw,14px)", fontFamily: "var(--font-ui), sans-serif" }}>{copy.artisan} • {village.artisan.experience}</p>
+                                ) : null}
+                            </div>
+
+                            {canUseRealAudio ? (
+                                <button type="button" onClick={handleSpeak} aria-label={isSpeaking ? "Tạm dừng kể chuyện" : "Nghe nghệ nhân kể chuyện"} aria-pressed={isSpeaking} className="relative mb-4 flex min-h-11 w-full max-w-md items-center justify-center gap-2 rounded-full bg-amber-400 px-5 py-3 text-sm font-bold text-stone-950 shadow-lg">
+                                    {isSpeaking ? <Pause className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+                                    <span>{isSpeaking ? "Tạm dừng" : "Nghe nghệ nhân kể chuyện"}</span>
+                                </button>
+                            ) : (
+                                <button type="button" disabled aria-disabled="true" className="mb-4 flex min-h-11 w-full max-w-md cursor-not-allowed items-center justify-center gap-2 rounded-full bg-stone-300/70 px-5 py-3 text-sm font-bold text-stone-600 opacity-70">
+                                    <Volume2 className="h-5 w-5" />
+                                    <span>Lời kể sắp ra mắt</span>
+                                </button>
+                            )}
+
+                            <motion.div aria-live="polite" key={isSpeaking ? currentCaptionText : "hint"} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-h-[120px] max-h-[190px] min-w-0 overflow-y-auto break-words rounded-3xl border border-amber-900/20 bg-[#FFF8E8] px-5 py-4 text-stone-800 shadow-lg before:absolute before:-left-3 before:top-5 before:h-5 before:w-5 before:rotate-45 before:border-b before:border-l before:border-amber-900/20 before:bg-[#FFF8E8] before:content-['']" style={{ fontFamily: "var(--font-lora), serif", fontSize: "clamp(16px,1.8vw,20px)", lineHeight: 1.65 }}>
+                                {canUseRealAudio && isSpeaking && currentCaptionText ? currentCaptionText : "Lời kể của nghệ nhân sẽ sớm được cập nhật."}
+                            </motion.div>
+
+                            <div className="mt-4 rounded-2xl border border-amber-900/15 bg-white/75 p-4 text-stone-800 shadow-sm">
+                                <p className="font-semibold" style={{ fontFamily: "var(--font-ui), sans-serif" }}>{village.artisan.name}</p>
+                                <p className="mt-2 leading-relaxed" style={{ fontFamily: "var(--font-lora), serif" }}>{village.artisan.story?.vi?.trim() || "Lời chia sẻ của nghệ nhân sẽ sớm được cập nhật."}</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </div>
 
             <div className="max-w-6xl mx-auto px-4 py-8">

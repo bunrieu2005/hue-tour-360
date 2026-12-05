@@ -6,14 +6,12 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useProgress } from '@/context/ProgressContext';
 import { motion } from 'motion/react';
 import Navbar from '@/components/Navbar';
+import SiteBackground from '@/components/SiteBackground';
 import dynamic from 'next/dynamic';
-import VillageMapButton from '@/components/VillageMapButton';
 import PosterCarousel from '@/components/PosterCarousel';
+import VillagePosterGrid from '@/components/VillagePosterGrid';
 
 import { villages } from '@/data/villages';
-import {
-    VILLAGE_POSTERS,
-} from '@/data/villageDisplay';
 
 import {
     Compass,
@@ -22,8 +20,6 @@ import {
     Scroll,
     Palette,
     Gift,
-    CheckCircle2,
-    BookOpen,
 } from 'lucide-react';
 
 const VillageVRTour = dynamic(
@@ -45,7 +41,6 @@ export default function LanguageSelection() {
     const [activeVR, setActiveVR] = useState<string | null>(null);
 
     const currentLang = language || 'vi';
-    const langKey = currentLang === 'en' || currentLang === 'ja' ? 'en' : 'vi';
 
     /**
      * ==========================================
@@ -271,22 +266,7 @@ export default function LanguageSelection() {
                 BACKGROUND
             ========================================== */}
 
-            <div
-                aria-hidden="true"
-                className="fixed inset-0 pointer-events-none z-0"
-            >
-                <div
-                    className="absolute inset-0 opacity-20 bg-cover bg-center mix-blend-luminosity scale-105 transition-transform duration-1000"
-                    style={{
-                        backgroundImage:
-                            `url('https://images.unsplash.com/photo-1705823637026-92c0ef6d6222?w=1800&h=1000&fit=crop&auto=format')`,
-                    }}
-                />
-
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-amber-600/15 via-red-950/20 to-transparent blur-3xl" />
-
-                <div className="absolute bottom-0 inset-x-0 h-[400px] bg-gradient-to-t from-black via-black/80 to-transparent" />
-            </div>
+            <SiteBackground imageOpacity={0.20} topGlowWidth={1000} />
 
             {/* ==========================================
                 NAVBAR
@@ -462,66 +442,12 @@ export default function LanguageSelection() {
                         </h2>
                     </header>
 
-                    <div className="grid grid-cols-1 min-[640px]:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                        {villages.map((village, index) => {
-                            const isCompleted = (completedVillages || []).includes(village.id);
-                            const imgUrl = VILLAGE_POSTERS[village.id] || village.image;
-
-                            return (
-                                <motion.article
-                                    key={village.id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, amount: 0.2 }}
-                                    transition={{ duration: 0.45, delay: 0.04 * (index % 3) }}
-                                    className="overflow-hidden rounded-2xl border border-amber-900/15 bg-[#fbf5e8] shadow-lg"
-                                >
-                                    <button
-                                        type="button"
-                                        onClick={() => router.push(`/village/${village.id}`)}
-                                        aria-label={`Open details for ${village.name[langKey]}`}
-                                        className="block w-full aspect-[3/4] overflow-hidden bg-[#eee1c5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-amber-500"
-                                    >
-                                        <img
-                                            src={imgUrl}
-                                            alt={village.name[langKey]}
-                                            className="h-full w-full object-cover object-center"
-                                        />
-                                    </button>
-
-                                    <div className="flex h-16 items-center justify-center gap-3 border-t border-amber-900/15 px-3">
-                                        <button
-                                            type="button"
-                                            onClick={() => router.push(`/village/${village.id}`)}
-                                            title={copy.btn_detail}
-                                            aria-label={`View details for ${village.name[langKey]}`}
-                                            className="flex h-10 w-10 items-center justify-center rounded-xl text-amber-700 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-                                        >
-                                            {isCompleted ? (
-                                                <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
-                                            ) : (
-                                                <BookOpen aria-hidden="true" className="h-5 w-5" />
-                                            )}
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => setActiveVR(village.id)}
-                                            title={copy.btn_360}
-                                            aria-label={`Explore the 360-degree VR tour for ${village.name[langKey]}`}
-                                            className="flex h-10 w-10 items-center justify-center rounded-xl text-amber-700 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-                                        >
-                                            <Compass aria-hidden="true" className="h-5 w-5" />
-                                        </button>
-                                        <VillageMapButton
-                                            villageId={village.id}
-                                            villageName={village.name[langKey]}
-                                            iconOnly
-                                        />
-                                    </div>
-                                </motion.article>
-                            );
-                        })}
-                    </div>
+                    <VillagePosterGrid
+                        villages={villages}
+                        language={currentLang}
+                        completedVillages={completedVillages}
+                        onOpenVR={setActiveVR}
+                    />
                 </section>
 
                 {/* ==========================================
