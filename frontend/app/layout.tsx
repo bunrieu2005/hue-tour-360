@@ -10,10 +10,19 @@ import {
     Cormorant_Garamond,
     Lora,
     Playfair_Display,
+    Merriweather,
 } from "next/font/google";
 import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 import { GeistSerif } from "geist/font/serif/variable";
+
+// Local content font for Vietnamese body text
+const conten = localFont({
+    src: "./fonts/conten.otf",
+    weight: "400",
+    variable: "--font-conten",
+    display: "swap",
+});
 
 const cormorantGaramond = Cormorant_Garamond({
     subsets: ["latin"],
@@ -57,6 +66,14 @@ const lora = Lora({
     display: "swap",
 });
 
+// Newspaper-style reading font for article/content areas
+const merriweather = Merriweather({
+    subsets: ["latin", "vietnamese"],
+    weight: ["300", "400", "700", "900"],
+    variable: "--font-article",
+    display: "swap",
+});
+
 const beVietnamPro = Be_Vietnam_Pro({
     subsets: ["latin", "vietnamese"],
     weight: ["500", "600", "700"],
@@ -76,7 +93,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="vi">
-        <body className={`${cormorantGaramond.variable} ${alexBrush.variable} ${backToBlack.variable} ${lienxo.variable} ${playfairDisplay.variable} ${lora.variable} ${beVietnamPro.variable} ${GeistSans.variable} ${GeistSerif.variable} bg-[#0E0602] text-white antialiased`}>
+        <body className={`${cormorantGaramond.variable} ${alexBrush.variable} ${backToBlack.variable} ${lienxo.variable} ${playfairDisplay.variable} ${lora.variable} ${merriweather.variable} ${beVietnamPro.variable} ${GeistSans.variable} ${GeistSerif.variable} ${conten.variable} bg-[#0E0602] text-white antialiased`}>
         <LanguageProvider>
             <ProgressProvider>
                 {/* Nội dung các trang */}

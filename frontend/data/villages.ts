@@ -5,6 +5,8 @@ export interface ArtisanProfile {
   age: number;
   experience: string;
   story: { vi: string; en: string };
+  /** true = female (Bà), false = male (Ông); used for honorifics in VI */
+  isFemale?: boolean;
 }
 
 export interface Village {
@@ -80,7 +82,7 @@ export const villages: Village[] = [
         </article>
       `
     },
-    artisan: { name: 'Nghệ nhân Kỳ Hữu Phước', age: 72, experience: '50 năm', story: { vi: 'Sinh ra trong gia đình có truyền thống làm tranh nhiều đời tại làng Sình, nghệ nhân Kỳ Hữu Phước — 72 tuổi — đã gắn bó với nghề hơn 50 năm. Ông là một trong số ít người còn giữ bí quyết pha chế màu tự nhiên từ lá, hoa và khoáng vật. Ông chia sẻ: "Mỗi nét vẽ, mỗi màu sắc đều mang trong mình tâm hồn của người nghệ nhân. Tranh Sình không chỉ là hình vẽ mà còn là câu chuyện văn hóa, là lời cầu nguyện gửi đến tổ tiên." Ông đang truyền dạy nghề cho con cháu với mong muốn bảo tồn di sản quý báu này.', en: 'Born into a multi-generational painting family in Sinh village, artisan Le Van Suu — 72 years old — has devoted over 50 years to the craft. He is one of the few remaining masters who knows the secret of mixing natural pigments from leaves, flowers, and minerals. He shares: "Each stroke, each color carries the artisan\'s soul. Sinh paintings are not just images — they are cultural stories, prayers sent to the ancestors." He is teaching the craft to his children and grandchildren, hoping to preserve this precious heritage.' } },
+    artisan: { name: 'Nghệ nhân Kỳ Hữu Phước', age: 72, experience: '50 năm', isFemale: false, story: { vi: 'Sinh ra trong gia đình có truyền thống làm tranh nhiều đời tại làng Sình, nghệ nhân Kỳ Hữu Phước — 72 tuổi — đã gắn bó với nghề hơn 50 năm. Ông là một trong số ít người còn giữ bí quyết pha chế màu tự nhiên từ lá, hoa và khoáng vật. Ông chia sẻ: "Mỗi nét vẽ, mỗi màu sắc đều mang trong mình tâm hồn của người nghệ nhân. Tranh Sình không chỉ là hình vẽ mà còn là câu chuyện văn hóa, là lời cầu nguyện gửi đến tổ tiên." Ông đang truyền dạy nghề cho con cháu với mong muốn bảo tồn di sản quý báu này.', en: 'Born into a multi-generational painting family in Sinh village, artisan Le Van Suu — 72 years old — has devoted over 50 years to the craft. He is one of the few remaining masters who knows the secret of mixing natural pigments from leaves, flowers, and minerals. He shares: "Each stroke, each color carries the artisan\'s soul. Sinh paintings are not just images — they are cultural stories, prayers sent to the ancestors." He is teaching the craft to his children and grandchildren, hoping to preserve this precious heritage.' } },
     process: { title: { vi: 'Quy trình làm tranh Sình', en: 'Sinh Painting Process' }, steps: { vi: ['Chuẩn bị giấy dó truyền thống — loại giấy thủ công mịn, bền, thấm màu tốt', 'Khắc bản gỗ với hoa văn theo mẫu truyền thống đã lưu truyền qua nhiều đời', 'In b���n khắc lên giấy dó bằng mực đen từ bồ hóng và keo thực vật', 'Pha màu tự nhiên: đỏ từ gạch son, vàng từ nghệ, xanh từ lá cây, đen từ than', 'Tô màu thủ công từng vùng theo thứ tự nhạt trước, đậm sau', 'Hoàn thiện chi tiết và phơi khô tự nhiên'], en: ['Prepare traditional do paper �� fine handmade paper that absorbs color well', 'Carve wooden blocks with traditional patterns passed down through generations', 'Print the carved block onto do paper using black ink from soot and plant glue', 'Mix natural pigments: red from cinnabar, yellow from turmeric, green from leaves, black from charcoal', 'Hand-color each area from light to dark shades', 'Finish details and dry naturally in open air'] } },
     activity: { type: 'painting', title: { vi: 'Tô màu tranh Sình', en: 'Color a Sinh Painting' }, description: { vi: 'Hãy trải nghiệm tô màu một bức tranh dân gian Sình theo phong cách truyền thống với các màu tự nhiên!', en: 'Experience coloring a Sinh folk painting in traditional style with natural pigments!' } },
     image: 'sinh-painting',
@@ -99,8 +101,16 @@ export const villages: Village[] = [
           <h3 class="text-2xl font-bold mb-4">1. Hơn ba thế kỷ bên dòng sông Hương</h3>
           <p>Nghề làm hoa giấy ở Thanh Tiên hình thành từ khoảng thế kỷ XVII–XVIII. Cuối năm ở miền Trung thường mưa dầm, gió bấc, hoa tươi nhanh héo trên bàn thờ, nên người làng sáng tạo ra những cành hoa từ tre và giấy nhuộm màu tự nhiên để dâng lên Ông Táo, gia tiên và am miếu quanh năm. Mỗi cành hoa gói ghém sự chỉn chu, lòng hiếu kính tiền nhân và ước vọng một năm mới ấm no.</p>
 
+          <figure class="my-6">
+            <img src="/hoagiaythanhtien-img/bao-hgtt1.png" alt="Hoa giấy Thanh Tiên – phơi giấy nhuộm màu tự nhiên" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
+
           <h3 class="text-2xl font-bold mb-4">2. Nhịp làng mỗi độ Tết đến</h3>
           <p>Từ tháng Chạp, sân làng phơi san sát giấy nhuộm đỏ, vàng, cam, tím; các thế hệ cùng vót cành, dập cánh, se nhụy, bó hoa. Đến khoảng 23 tháng Chạp, hoa theo chân người bán tỏa đi các chợ Huế như Đông Ba, An Cựu, Bến Ngự.</p>
+
+          <figure class="my-6">
+            <img src="/hoagiaythanhtien-img/bao-hgtt2.png" alt="Nghệ nhân Thanh Tiên dập cánh và lắp ghép hoa giấy" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
 
           <h3 class="text-2xl font-bold mb-4">3. Hồi sinh cùng sen giấy</h3>
           <p>Trước sức ép của hoa nhựa giá rẻ, nghệ nhân vẫn giữ kỹ thuật nhuộm thảo mộc và làm thủ công, tạo ra dòng hoa sen giấy với màu chuyển nhẹ từ gốc đến đầu cánh. Từ vật phẩm tín ngưỡng, sen giấy đã vào các không gian trưng bày, Festival Huế và trở thành món quà lưu niệm văn hóa.</p>
@@ -111,6 +121,10 @@ export const villages: Village[] = [
           <p>Bước 3 – Nhuộm giấy, phơi nắng: nhúng giấy qua nước màu rồi phơi giàn tre để màu thấm đều.</p>
           <p>Bước 4 – Tạo hình, ghép hoa: cắt khuôn, dập gân cánh, ghép từng lớp vào đầu cành, cố định bằng hồ truyền thống. Các loài quen thuộc: cúc, hồng, tường vi, lay ơn, bìm bìm.</p>
 
+          <figure class="my-6">
+            <img src="/hoagiaythanhtien-img/bao-hgtt3.png" alt="Sản phẩm hoa giấy Thanh Tiên hoàn thiện" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
+
           <h3 class="text-2xl font-bold mb-4">5. Thông tin tham quan</h3>
           <p>Địa chỉ: Làng Thanh Tiên, phường Dương Nỗ (trước đây thuộc xã Phú Mậu), TP. Huế.</p>
           <p>Thời điểm đẹp: ngày nắng ráo; rộn ràng nhất từ đầu tháng Chạp đến 23 tháng Chạp âm lịch.</p>
@@ -118,7 +132,7 @@ export const villages: Village[] = [
         </article>
       `,
     },
-    artisan: { name: 'Nghệ nhân Phan Thị Tuyết', age: 65, experience: '45 năm', story: { vi: 'Nghệ nhân Phan Thị Tuyết — 65 tuổi — là thế hệ thứ năm trong gia đình gắn bó với nghề hoa giấy Thanh Tiên. Bà học nghề từ năm 8 tuổi từ đôi bàn tay mẹ và bà nội. Qua 45 năm rèn giũa, mỗi cánh hoa trong tay bà đều mềm mại và sinh động như hoa thật. Bà Tuyết chia sẻ: "Làm hoa giấy cần cả tâm và khéo. Từng cánh hoa là một lời chúc cho gia chủ. Khi nhà ai đó đặt hoa Thanh Tiên trên bàn thờ, tôi cảm thấy nghề của mình có ý nghĩa thiêng liêng lắm." Bà đang đào tạo nhóm thanh niên địa phương để giữ gìn nghề truyền thống.', en: 'Artisan Phan Thi Tuyet — 65 years old — is the fifth generation of her family dedicated to Thanh Tien paper flowers. She learned the craft at age 8 from her mother and grandmother\'s hands. After 45 years of practice, each petal she makes is soft and lifelike. She shares: "Making paper flowers requires both heart and skill. Each petal is a blessing for the household. When someone places Thanh Tien flowers on their altar, I feel my craft has a sacred meaning." She is training a group of local youth to preserve this traditional craft.' } },
+    artisan: { name: 'Trần Phú', age: 65, experience: '45 năm', isFemale: false, story: { vi: 'Nghệ nhân Trần Phú — 65 tuổi — là đại diện tiêu biểu của làng hoa giấy Thanh Tiên. Ông học nghề từ gia đình từ nhỏ và có hàng chục năm gắn bó với việc nhuộm màu thảo mộc, dập cánh và lắp ghép hoa truyền thống.', en: 'Artisan Tran Phu — 65 years old — is a representative craftsman of Thanh Tien paper flowers, dedicating decades to natural dyeing and traditional flower making.' } },
     process: { title: { vi: 'Quy trình làm hoa giấy', en: 'Paper Flower Making Process' }, steps: { vi: ['Chọn giấy màu chất lượng tốt, cắt theo khuôn mẫu từng loại hoa', 'Nhuộm màu giấy thêm bằng màu thực vật để tạo sắc tự nhiên, chuyển màu mềm mại', 'Gấp và cuộn tỉ mỉ từng cánh hoa, tạo độ cong tự nhiên bằng que tre nhỏ', 'Lắp ráp các cánh hoa quanh nhị hoa bằng keo tự nhiên và chỉ buộc', 'Gắn hoa hoàn chỉnh vào cành tre đã được uốn và nhuộm màu', 'Hoàn thiện: thêm lá, nụ hoa và trình bày thành bó hoặc cành'], en: ['Select quality colored paper and cut according to templates for each flower type', 'Add plant-based dye to create natural shades with soft color transitions', 'Carefully fold and curl each petal using a small bamboo stick', 'Assemble petals around the flower center using natural glue and thread', 'Attach completed flowers to bamboo branches bent and colored appropriately', 'Finish: add leaves, flower buds, and arrange into bouquets or branches'] } },
     activity: { type: 'sequencing', title: { vi: 'Sắp xếp quy trình làm hoa', en: 'Arrange the Flower-Making Steps' }, description: { vi: 'Hãy sắp xếp các bước làm hoa giấy Thanh Tiên theo đúng thứ tự truyền thống!', en: 'Arrange the Thanh Tien paper flower making steps in the correct traditional order!' } },
     image: 'thanh-tien-paper-flower',
@@ -138,16 +152,28 @@ export const villages: Village[] = [
           <p>Làng hương Thủy Xuân thuộc phường Thủy Xuân, thành phố Huế, cách trung tâm khoảng 7 km về hướng Tây Nam. Khoảng cách này có thể đi mất khoảng 15 đến 20 phút. Làng vừa giữ nghề làm hương phục vụ thờ cúng, vừa là điểm tham quan quen thuộc của du khách.</p>
           <p>Theo lời kể truyền thống, tuổi nghề của làng khoảng hơn 700 năm. Cuối năm 2021, nghề hương trầm Thủy Xuân được tỉnh công nhận là nghề truyền thống. Du khách có thể tham quan miễn phí, chụp ảnh tự do rồi mua hương hoặc quà lưu niệm trực tiếp tại hộ làm nghề.</p>
 
+          <figure class="my-6">
+            <img src="/huongthuyxuan-img/bao1-htx.png" alt="Không gian làng hương Thủy Xuân với những bó hương nhiều màu" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
+
           <h3 class="text-2xl font-bold mb-4">2. Lịch sử nghề hương</h3>
           <p>Nghề hình thành từ thời nhà Nguyễn, ban đầu phục vụ thờ cúng của triều đình và người dân. Trong thời phong kiến, làng cung cấp hương chủ yếu cho hoàng cung, phủ quan và dân chúng vùng Phú Xuân – Thuận Hóa; nghề truyền qua nhiều đời.</p>
           <p>Ghi chú: mốc 700 năm là lời kể truyền thống của người làng, trong khi triều Nguyễn bắt đầu từ năm 1802 nên hai mốc không khớp nhau.</p>
           <p>Ngày nay, làng trở thành điểm du lịch. Hàng chục cơ sở vừa thao diễn nghề vừa bán quà lưu niệm; một số nơi cho thuê áo dài, cổ phục để du khách chụp ảnh.</p>
+
+          <figure class="my-6">
+            <img src="/huongthuyxuan-img/bao2-htx.png" alt="Nghệ nhân se hương và phơi hương tại Thủy Xuân" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
 
           <h3 class="text-2xl font-bold mb-4">3. Quy trình làm hương</h3>
           <p>Công đoạn chính gồm chuẩn bị nguyên liệu, trộn bột, se hương, phơi hương và bó thành sản phẩm.</p>
           <p>Nguyên liệu được chọn gồm bột gỗ, thảo mộc và nhựa cây, trộn theo tỷ lệ riêng để tạo mùi. Một số cơ sở sử dụng thêm bột quế, trầm và hồi.</p>
           <p>Bột được xay và nhào trộn thành khối bột dẻo. Sau đó, bột dẻo được se quanh lõi hương sao cho vừa mỏng vừa tròn rồi đem phơi.</p>
           <p>Hương được phơi dưới nắng cho khô, sau đó phân loại và đóng bó để bán hoặc dùng thờ cúng.</p>
+
+          <figure class="my-6">
+            <img src="/huongthuyxuan-img/bao3-htx.png" alt="Trưng bày hương nhiều màu thu hút du khách tại Thủy Xuân" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
 
           <h3 class="text-2xl font-bold mb-4">4. Vì sao hương có nhiều màu?</h3>
           <p>Ngày xưa hương chủ yếu có hai màu nâu và đỏ. Nay người làng nhuộm thêm nhiều màu để trưng bày và bắt mắt.</p>
@@ -164,7 +190,7 @@ export const villages: Village[] = [
         </article>
       `,
     },
-    artisan: { name: 'Nghệ nhân Nguyễn Văn Hải', age: 58, experience: '35 năm', story: { vi: 'Nghệ nhân Nguyễn Văn Hải — 58 tuổi — kế thừa nghề làm hương từ ông nội là cụ Nguyễn Văn Bảy. Qua 35 năm gắn bó, anh đã hoàn thiện công thức pha trộn thảo mộc riêng, tạo ra các dòng hương đặc biệt chỉ có tại Thủy Xuân. Anh tâm sự: "Mùi hương không chỉ là hương thơm — đó là sự thanh tịnh của tâm hồn, kết nối con người với tổ tiên và đất trời. Mỗi cây hương tôi làm là một lời cầu nguyện, một sợi dây vô hình nối hiện tại với quá khứ."', en: 'Artisan Nguyen Van Hai — 58 years old — inherited the incense craft from his grandfather Nguyen Van Bay. After 35 years, he has perfected his own herbal blending formula, creating special incense varieties unique to Thuy Xuan. He reflects: "Incense fragrance is not just a scent — it is the purity of the soul, connecting people with their ancestors and the universe. Each stick I make is a prayer, an invisible thread linking the present with the past."' } },
+    artisan: { name: 'Nghệ nhân Tôn Nữ Ánh Tuyết - Làng Hương', age: 58, experience: '35 năm', isFemale: true, story: { vi: 'Nghệ nhân Tôn Nữ Ánh Tuyết — gắn với làng hương Thủy Xuân — được biết đến như người đầu tiên sắp xếp giàn hương xòe thành thảm màu nghệ thuật, đồng thời gìn giữ kỹ thuật se hương truyền thống.', en: 'Artisan Ton Nu Anh Tuyet — associated with Thuy Xuan incense village — is known for artistically arranging incense displays and preserving traditional incense-making techniques.' } },
     process: { title: { vi: 'Quy trình làm hương Thủy Xuân', en: 'Thuy Xuan Incense Making Process' }, steps: { vi: ['Thu thập và phơi khô các loại thảo mộc: trầm, quế, hồi, xạ hương và thảo dược địa phương', 'Nghiền mịn từng loại thảo mộc riêng lẻ bằng cối đá truyền thống', 'Pha trộn bột thảo mộc theo tỉ lệ bí truyền, tạo hỗn hợp thơm đặc trưng', 'Trộn bột hỗn hợp với bột keo cây bời lời, nhào kỹ đến khi dẻo đều', 'Cán bột thành tấm mỏng đều, cắt và cuộn quanh que tre hoặc tăm hương', 'Phơi hương dưới ánh nắng tự nhiên 2–3 ngày cho đến khi khô hoàn toàn'], en: ['Collect and sun-dry herbs: agarwood, cinnamon, star anise, musk, and local medicinal plants', 'Grind each herb into fine powder using traditional stone mortars', 'Blend the herbal powders in secret proportions creating the characteristic fragrant mixture', 'Mix the blended powder with boi loi tree glue, kneading until uniformly pliable', 'Roll into thin sheets, cut and wrap around bamboo sticks or incense cores', 'Dry under natural sunlight for 2–3 days until completely dry'] } },
     activity: { type: 'incense', title: { vi: 'Trải nghiệm làm hương', en: 'Incense Making Experience' }, description: { vi: 'Trộn đúng các nguyên liệu thảo mộc để tạo ra cây hương thơm đặc trưng của Thủy Xuân!', en: 'Mix the right herbal ingredients to create the characteristic Thuy Xuan incense stick!' } },
     image: 'thuy-xuan-incense',
@@ -243,6 +269,14 @@ export const villages: Village[] = [
           <h3 class="text-2xl font-bold mb-4">1. Tổng quan</h3>
           <p>Phước Tích là ngôi làng cổ thuộc khu vực Phong Điền, thành phố Huế, nổi tiếng với nghề gốm truyền thống và những giá trị văn hóa lưu giữ qua nhiều th��� hệ. Làng nằm ven sông Ô Lâu và nghề gốm có lịch sử hơn 500 năm.</p>
 
+          <figure class="my-6">
+            <img src="/gomphuoctich-img/bao-gpt2.png" alt="Không gian làng gốm Phước Tích và sản phẩm gốm truyền thống" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
+
+          <figure class="my-6">
+            <img src="/gomphuoctich-img/bao-gpt1.png" alt="Nghệ nhân Phước Tích tạo hình sản phẩm trên bàn xoay" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
+
           <h3 class="text-2xl font-bold mb-4">2. Vị trí</h3>
           <p>Làng nằm ven sông Ô Lâu, thuộc thôn Phước Phú, xã Phong Hòa, huyện Phong Điền trước đây. Hiện nay có nguồn ghi làng thuộc phường Phong Dinh, TP. Huế.</p>
           <p>Làng cách trung tâm Huế khoảng 40 km về phía Bắc.</p>
@@ -251,6 +285,10 @@ export const villages: Village[] = [
           <p>Phước Tích là ngôi làng lâu đời bậc nhất miền Trung, tuổi đời trên 550 năm. Sau Đường Lâm, đây là ngôi làng thứ hai cả nước được công nhận di tích kiến trúc nghệ thuật cấp quốc gia.</p>
           <p>Sau khi vua Gia Long lên ngôi năm 1802, làng được gọi là Phước Tích và nổi tiếng với nghề làm gốm. Hằng năm, làng đem sản phẩm gốm tiến cung.</p>
           <p>Om đất tiến vua góp phần hình thành thói quen ăn cơm om niêu của người Huế. Nghề gốm từng thịnh suy và có lúc trầm lắng.</p>
+
+          <figure class="my-6">
+            <img src="/gomphuoctich-img/bao-gpx3.png" alt="Lò nung gốm củi truyền thống tại Phước Tích" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
 
           <h3 class="text-2xl font-bold mb-4">4. Kiến trúc nhà vườn</h3>
           <p>Làng nổi tiếng với nhà vườn Huế mái ngói, cổng ngõ, bình phong, vườn cây xanh bao quanh. Không gian nhà vườn gắn nhà với vườn, nơi trồng cây cảnh, cây hoa, cây ăn trái cùng công trình phụ.</p>
@@ -276,7 +314,7 @@ export const villages: Village[] = [
         </article>
       `,
     },
-    artisan: { name: 'Nghệ nhân Hoàng Tấn Đức', age: 65, experience: '45 năm', story: { vi: 'Nghệ nhân Hoàng Tấn Đức — 65 tuổi — là thế hệ thứ 15 của dòng họ Hoàng làm gốm tại Phước Tích. Với 45 năm gắn bó, ông là một trong những người cuối cùng còn thành thạo kỹ thuật nặn gốm tay trên bàn xoay và nung lò củi truyền thống. Ông Đức tâm sự: "Đất sét Phước Tích có hồn — khi tôi đặt tay lên khối đất quay, tôi cảm nhận được sự kết nối với 14 thế hệ trước. Mỗi chiếc lu gốm là cuộc đối thoại giữa đôi tay người thợ với đất và lửa." Ông đang phối hợp với chính quyền địa phương mở các khóa học ngắn hạn cho du khách.', en: 'Artisan Hoang Tan Duc — 65 years old — is the 15th generation of the Hoang family making pottery in Phuoc Tich. After 45 years of dedication, he is one of the last masters still proficient in hand-throwing pottery on a spinning wheel and traditional wood-fired kiln techniques. He reflects: "Phuoc Tich clay has a soul — when I place my hands on the spinning clay, I feel connected to 14 previous generations. Each clay jar is a dialogue between the craftsman\'s hands, the earth, and fire." He is working with local authorities to open short-term courses for visitors.' } },
+    artisan: { name: 'Nghệ nhân Lương Thanh Hiền - Gốm Phước Tích', age: 65, experience: '45 năm', isFemale: false, story: { vi: 'Nghệ nhân Lương Thanh Hiền — gắn bó với nghề gốm Phước Tích hàng chục năm — nổi tiếng với kỹ thuật nung lò củi và tạo hình om niêu truyền thống.', en: 'Artisan Luong Thanh Hien — a veteran potter of Phuoc Tich — is known for wood-fired kilns and traditional jar making.' } },
     process: { title: { vi: 'Quy trình làm gốm Phước Tích', en: 'Phuoc Tich Pottery Making Process' }, steps: { vi: ['Khai thác và lọc đất sét: đất được đào từ ruộng, lọc sạch tạp chất, ủ cho mềm dẻo', 'Nhào đất kỹ bằng tay và chân để đất đồng đều, không còn bọt khí', 'Đặt đất lên bàn xoay, dùng tay định hình: bát, bình, lu hoặc chum theo mẫu', 'Tạo chi tiết trang trí bằng dụng cụ tre và gỗ; để khô tự nhiên trong bóng râm', 'Tráng lớp men đất hoặc men lá thực vật lên sản phẩm đã khô sơ bộ', 'Nung trong lò củi truyền thống ở nhiệt độ 900–1100°C trong 8–12 giờ'], en: ['Excavate and filter clay: dig from the fields, clean impurities, soak until pliable', 'Knead the clay thoroughly by hand and foot until uniform with no air bubbles', 'Place clay on a spinning wheel and shape with hands: bowls, vases, water jars per design', 'Add decorative details with bamboo and wood tools; air-dry naturally in the shade', 'Apply a coat of clay glaze or plant-leaf glaze to the partially dried piece', 'Fire in a traditional wood-burning kiln at 900–1100°C for 8–12 hours'] } },
     activity: { type: 'pottery', title: { vi: 'Nặn gốm trên bàn xoay', en: 'Shape Clay on the Wheel' }, description: { vi: 'Trải nghiệm nặn gốm trên bàn xoay truyền thống — từ khối đất sét đến chiếc bình hoàn chỉnh!', en: 'Experience shaping clay on a traditional potter\'s wheel — from a lump of clay to a finished vessel!' } },
     image: 'phuoc-tich-pottery',
@@ -296,6 +334,10 @@ export const villages: Village[] = [
           <p>Dệt Zèng là loại hình thủ công độc đáo của đồng bào Tà Ôi, Pa Kô, Vân Kiều tại huyện miền núi A Lưới, có từ xa xưa và truyền từ đời này sang đời khác.</p>
           <p>Zèng là loại thổ cẩm nhiều màu, nổi bật với họa tiết hoa văn riêng và kỹ thuật gắn hạt cườm.</p>
 
+          <figure class="my-6">
+            <img src="/detaluoi-img/bao-aluoi1.png" alt="Nghệ nhân A Lưới dệt Zèng trên khung cửi truyền thống" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
+
           <h3 class="text-2xl font-bold mb-4">2. Di sản được công nhận</h3>
           <p>Nghề dệt Zèng của đồng bào Tà Ôi được công nhận là Di sản văn hóa phi vật thể quốc gia theo Quyết định số 4036/QĐ-BVHTTDL.</p>
           <p>Sau Ca Huế, đây là Di sản văn hóa phi vật thể quốc gia thứ hai của Thừa Thiên Huế. Làng nghề dệt dzèng A Hưa và làng nghề dệt dzèng A Đớt được công nhận là làng nghề truyền thống.</p>
@@ -310,6 +352,14 @@ export const villages: Village[] = [
           <p>Dệt: luồn sợi ngang, tạo họa tiết bằng cách thay đổi màu và kiểu đan.</p>
           <p>Gắn hạt cườm: chế tác công phu để tạo vẻ đẹp riêng của từng tấm vải.</p>
           <p>Hoàn thiện: cắt may thành váy, áo, khăn, túi, ví hoặc để nguyên tấm vải.</p>
+
+          <figure class="my-6">
+            <img src="/detaluoi-img/bao-aluoi2.png" alt="Sản phẩm vải Zèng A Lưới với hoa văn và hạt cườm đặc trưng" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
+
+          <figure class="my-6">
+            <img src="/detaluoi-img/bao-aluoi3.png" alt="Trưng bày trang phục Zèng A Lưới trong đời sống và lễ hội" class="w-full h-auto rounded-xl shadow-md" />
+          </figure>
 
           <h3 class="text-2xl font-bold mb-4">5. Sản phẩm</h3>
           <p>Sản phẩm chủ yếu gồm vải Zèng và váy, thắt lưng, áo, quần, ví, túi, khăn, khố. Zèng cũng được dùng làm quà lưu niệm và trang trí.</p>
@@ -332,7 +382,7 @@ export const villages: Village[] = [
         </article>
       `,
     },
-    artisan: { name: 'Nghệ nhân Kăn Noan', age: 55, experience: '40 năm', story: { vi: 'Nghệ nhân Kăn Noan — 55 tuổi, người Pa Kô làng Ra Lin — bắt đầu học dệt Zèng từ năm 15 tuổi trên chiếc khung cửi gỗ của bà nội. Bà là người duy nhất trong làng còn nhớ hơn 30 hoa văn cổ truyền khác nhau với ý nghĩa nghi lễ. Kăn Noan chia sẻ: "Mỗi tấm Zèng là bức thư gửi cho con cháu. Hoa văn trên vải kể chuyện rừng núi, chuyện thần linh và lòng người phụ nữ Pa Kô. Khi ta dệt, ta nói chuyện với tổ tiên." Bà đang dạy nghề cho hơn 30 phụ nữ trẻ trong vùng, được hỗ trợ bởi chương trình bảo tồn của UNESCO.', en: 'Artisan Kan Noan — 55 years old, Pa Ko woman from Ra Lin village — began learning Zeng weaving at age 15 on her grandmother\'s wooden loom. She is the only person in the village who still remembers over 30 different ancient patterns with ritual significance. She shares: "Each Zeng cloth is a letter to our descendants. The patterns tell stories of the mountains, the deities, and the Pa Ko woman\'s heart. When we weave, we speak with the ancestors." She is teaching the craft to over 30 young women in the region, supported by UNESCO conservation programs.' } },
+    artisan: { name: 'Mai Thị Hợp', age: 55, experience: '40 năm', isFemale: true, story: { vi: 'Nghệ nhân Mai Thị Hợp — A Lưới — dẫn dắt nhóm dệt Zèng địa phương, tham gia nhiều hội chợ và Festival Huế để quảng bá sản phẩm thổ cẩm truyền thống.', en: 'Artisan Mai Thi Hop — from A Luoi — leads a local Zeng weaving group and promotes traditional textiles at fairs and Hue Festival.' } },
     process: { title: { vi: 'Quy trình dệt Zèng', en: 'Zeng Weaving Process' }, steps: { vi: ['Trồng và thu hái bông, kéo sợi thủ công bằng con quay bông truyền thống', 'Nhuộm sợi bằng nguyên liệu tự nhiên: chàm cho màu xanh, nghệ cho vàng, cây reng cho đỏ', 'Phơi và định màu sợi dưới nắng, quấn sợi thành con thoi theo màu thiết kế', 'Căng khung cửi và mắc sợi dọc theo đúng thứ tự màu sắc của hoa văn', 'Dệt thủ công: đưa thoi qua các sợi dọc, dập chắc từng hàng để vải chắc và đều', 'Đính hạt cườm và đính tua theo từng hoa văn đặc trưng, hoàn thiện tấm Zèng'], en: ['Grow and harvest cotton, spin thread by hand using traditional cotton spindles', 'Dye thread using natural materials: indigo for blue, turmeric for yellow, reng tree for red', 'Sun-dry and set the color, wind onto shuttles per the design color plan', 'Set up the loom and mount warp threads in the correct order according to the pattern', 'Hand-weave: pass the shuttle through the warp threads, beat each row firmly for tight cloth', 'Attach beads and tassels according to the characteristic patterns, completing the Zeng cloth'] } },
     activity: { type: 'weaving', title: { vi: 'Dệt hoa văn Zèng', en: 'Weave a Zeng Pattern' }, description: { vi: 'Hoàn thành hoa văn dệt Zèng Pa Kô bằng cách điền đúng màu sợi vào ô lưới!', en: 'Complete a Pa Ko Zeng weaving pattern by filling the correct thread colors into each grid cell!' } },
     image: 'a-luoi-weaving',

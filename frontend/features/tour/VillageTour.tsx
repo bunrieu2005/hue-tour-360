@@ -53,15 +53,134 @@ const SCENES: Record<string, SceneConfig> = {
     "thanh-tien-paper-flower": {
         bgStyle: { background: "linear-gradient(180deg, #0D160D 0%, #2E4A30 45%, #8A6A3A 100%)" },
         clothingColor: "#315A38",
+        isFemale: false,
+        greeting: { vi: "", en: "" },
+        signGreeting: "",
+        particles: [],
+        standingImageUrl: "/hoagiaythanhtien-img/nghenhanvoice-hgtt.png",
+        audioUrl: undefined,
+        captions: undefined,
+    },
+    "thuy-xuan-incense": {
+        bgStyle: { background: "linear-gradient(180deg, #1A0F12 0%, #5A2340 45%, #B05888 100%)" },
+        clothingColor: "#8A3A64",
         isFemale: true,
         greeting: { vi: "", en: "" },
         signGreeting: "",
         particles: [],
-        standingImageUrl: undefined,
+        standingImageUrl: "/huongthuyxuan-img/nghenhanvoice-htx.png",
+        audioUrl: undefined,
+        captions: undefined,
+    },
+    "phuoc-tich-pottery": {
+        bgStyle: { background: "linear-gradient(180deg, #0E120D 0%, #2E3B4A 45%, #6B7C8A 100%)" },
+        clothingColor: "#4A5A6B",
+        isFemale: false,
+        greeting: { vi: "", en: "" },
+        signGreeting: "",
+        particles: [],
+        standingImageUrl: "/gomphuoctich-img/nghenhanvoice-gpt.png",
+        audioUrl: undefined,
+        captions: undefined,
+    },
+    "a-luoi-weaving": {
+        bgStyle: { background: "linear-gradient(180deg, #0D1416 0%, #2B4A5A 45%, #6A9CAB 100%)" },
+        clothingColor: "#2B4A5A",
+        isFemale: true,
+        greeting: { vi: "", en: "" },
+        signGreeting: "",
+        particles: [],
+        standingImageUrl: "/detaluoi-img/nghenhanvoice-aluoi.png",
         audioUrl: undefined,
         captions: undefined,
     },
 };
+
+
+// --- Utilities to fix Vietnamese diacritics spacing & mojibake issues in copied content ---
+// Many sources introduce zero-width characters (ZWSP/ZWNJ/ZWJ/WJ) or soft hyphen, and even
+// mojibake (UTF-8 bytes mis-decoded as Latin-1), leading to artifacts like "truy ền th ống",
+// "Huê´", "Ã¡", "â€“", and replacement characters (�). We repair these before rendering.
+const ZERO_WIDTH_RE = /[\u200B\u200C\u200D\u2060\u00AD]/g; // ZWSP, ZWNJ, ZWJ, WJ, SHY
+const NBSP_RE = /\u00A0/g; // Non-breaking space → regular space
+const REPLACEMENT_CHAR_RE = /\uFFFD/g; // � replacement char → drop
+
+// Common mojibake punctuation map (UTF-8 read as Latin-1)
+const MOJIBAKE_PUNCT_FIXES: [RegExp, string][] = [
+    [/â€˜/g, "‘"],
+    [/â€™/g, "’"],
+    [/â€œ/g, "“"],
+    [/â€�/g, "”"],
+    [/â€“/g, "–"],
+    [/â€”/g, "—"],
+    [/â€¦/g, "…"],
+    [/â„¢/g, "™"],
+];
+
+// Stray "Â " (C2 A0 NBSP) and similar sequences often appear; convert to space
+const STRAY_CIRCUMFLEX_PREFIXES: [RegExp, string][] = [
+    [/\u00C2\u00A0/g, " "], // "Â " → space
+];
+
+function looksLikeUtf8Latin1Mojibake(s: string): boolean {
+    // Heuristic: presence of these sequences strongly hints mojibake
+    return /(?:Ã.|Â.|â€|â€“|â€”|â€¦)/.test(s);
+}
+
+function repairMojibakeOnce(s: string): string {
+    let out = s;
+    // Punctuation fixes first
+    for (const [re, ch] of MOJIBAKE_PUNCT_FIXES) out = out.replace(re, ch);
+    for (const [re, rep] of STRAY_CIRCUMFLEX_PREFIXES) out = out.replace(re, rep);
+
+    // Try decodeURIComponent(escape(...)) trick conservatively
+    if (looksLikeUtf8Latin1Mojibake(out)) {
+        try {
+            // escape returns Latin-1 escaped string; decodeURIComponent interprets as UTF-8
+            const decoded = decodeURIComponent(escape(out));
+            // Only accept if it actually improves by reducing mojibake patterns
+            if (!looksLikeUtf8Latin1Mojibake(decoded)) {
+                out = decoded;
+            }
+        } catch {
+            // ignore
+        }
+    }
+    return out;
+}
+
+function cleanCommonArtifacts(s: string): string {
+    return s
+        .replace(REPLACEMENT_CHAR_RE, "")
+        .replace(ZERO_WIDTH_RE, "")
+        .replace(NBSP_RE, " ");
+}
+
+function toNFC(s: string): string {
+    try {
+        return s.normalize("NFC");
+    } catch {
+        return s;
+    }
+}
+
+function fixViText(input?: string | null): string {
+    if (!input) return "";
+    let s = input;
+    s = cleanCommonArtifacts(s);
+    s = repairMojibakeOnce(s);
+    s = toNFC(s);
+    return s;
+}
+
+function fixViHtml(input?: string | null): string {
+    if (!input) return "";
+    let s = input;
+    s = cleanCommonArtifacts(s);
+    s = repairMojibakeOnce(s);
+    s = toNFC(s);
+    return s;
+}
 
 
 const ArtisanSVG = ({ villageId, clothingColor }: { villageId: string; clothingColor: string }) => {
@@ -260,9 +379,14 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                             <div className="mb-4 min-w-0">
                                 <p className="break-words font-bold text-amber-950" style={{ fontSize: "clamp(18px,2vw,24px)", fontFamily: "var(--font-ui), sans-serif" }}>{village.artisan.name}</p>
                                 {typeof village.artisan.age === 'number' && village.artisan.age > 0 ? (
-                                    <p className="mt-1 break-words text-stone-800/90" style={{ fontSize: "clamp(12px,1.3vw,14px)", fontFamily: "var(--font-ui), sans-serif" }}>{copy.artisan}{village.artisan.age ? ` • ${village.artisan.age} tuổi` : ''}</p>
+                                    <p className="mt-1 break-words text-stone-800/90" style={{ fontSize: "clamp(12px,1.3vw,14px)", fontFamily: "var(--font-ui), sans-serif" }}>
+                                        {currentLang === 'vi' ? (village.artisan.isFemale ? 'Bà' : 'Ông') : copy.artisan}
+                                        {village.artisan.age ? ` • ${village.artisan.age} tuổi` : ''}
+                                    </p>
                                 ) : village.artisan.experience ? (
-                                    <p className="mt-1 break-words text-stone-800/90" style={{ fontSize: "clamp(12px,1.3vw,14px)", fontFamily: "var(--font-ui), sans-serif" }}>{copy.artisan} • {village.artisan.experience}</p>
+                                    <p className="mt-1 break-words text-stone-800/90" style={{ fontSize: "clamp(12px,1.3vw,14px)", fontFamily: "var(--font-ui), sans-serif" }}>
+                                        {currentLang === 'vi' ? (village.artisan.isFemale ? 'Bà' : 'Ông') : copy.artisan} • {village.artisan.experience}
+                                    </p>
                                 ) : null}
                             </div>
 
@@ -278,13 +402,13 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                                 </button>
                             )}
 
-                            <motion.div aria-live="polite" key={isSpeaking ? currentCaptionText : "hint"} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-h-[120px] max-h-[190px] min-w-0 overflow-y-auto break-words rounded-3xl border border-amber-900/20 bg-[#FFF8E8] px-5 py-4 text-stone-800 shadow-lg before:absolute before:-left-3 before:top-5 before:h-5 before:w-5 before:rotate-45 before:border-b before:border-l before:border-amber-900/20 before:bg-[#FFF8E8] before:content-['']" style={{ fontFamily: "var(--font-lora), serif", fontSize: "clamp(16px,1.8vw,20px)", lineHeight: 1.65 }}>
-                                {canUseRealAudio && isSpeaking && currentCaptionText ? currentCaptionText : "Lời kể của nghệ nhân sẽ sớm được cập nhật."}
+                            <motion.div aria-live="polite" key={isSpeaking ? currentCaptionText : "hint"} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-h-[120px] max-h-[190px] min-w-0 overflow-y-auto break-words rounded-3xl border border-amber-900/20 bg-[#FFF8E8] px-5 py-4 text-stone-800 shadow-lg before:absolute before:-left-3 before:top-5 before:h-5 before:w-5 before:rotate-45 before:border-b before:border-l before:border-amber-900/20 before:bg-[#FFF8E8] before:content-['']" style={{ fontFamily: "var(--font-article), serif", fontSize: "clamp(16px,1.8vw,20px)", lineHeight: 1.65 }}>
+                                {canUseRealAudio && isSpeaking && currentCaptionText ? fixViText(currentCaptionText) : "Lời kể của nghệ nhân sẽ sớm được cập nhật."}
                             </motion.div>
 
                             <div className="mt-4 rounded-2xl border border-amber-900/15 bg-white/75 p-4 text-stone-800 shadow-sm">
                                 <p className="font-semibold" style={{ fontFamily: "var(--font-ui), sans-serif" }}>{village.artisan.name}</p>
-                                <p className="mt-2 leading-relaxed" style={{ fontFamily: "var(--font-lora), serif" }}>{village.artisan.story?.vi?.trim() || "Lời chia sẻ của nghệ nhân sẽ sớm được cập nhật."}</p>
+                                <p className="mt-2 leading-relaxed font-conten" style={{ fontFamily: "var(--font-article), serif" }}>{fixViText(village.artisan.story?.[lang] ?? village.artisan.story?.vi?.trim() ?? "Lời chia sẻ của nghệ nhân sẽ sớm được cập nhật.")}</p>
                             </div>
                         </div>
                     </div>
@@ -336,8 +460,8 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                                 </div>
                             </div>
                             <div className="px-6 py-5">
-                                <p className="text-base leading-relaxed border-l-4 pl-4 text-stone-700" style={{ fontFamily: "'Cormorant Garamond', serif", borderColor: scene.clothingColor }}>
-                                    "{village.artisan.story[lang]}"
+                                <p className="text-base leading-relaxed border-l-4 pl-4 text-stone-700 font-conten" style={{ fontFamily: "var(--font-article), serif", borderColor: scene.clothingColor }}>
+                                    "{fixViText(village.artisan.story[lang])}"
                                 </p>
                             </div>
                         </div>
@@ -347,13 +471,13 @@ const [activeTab, setActiveTab] = useState<"story" | "experience" | "itinerary">
                             </h3>
                             {village.historyHtml?.[lang] ? (
                                 <div
-                                    className="text-stone-700 leading-relaxed space-y-4 article-body [&_h3]:text-amber-800 [&_h3]:font-bold [&_p]:text-stone-700 [&_img]:rounded-xl [&_figure]:my-6"
-                                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                    dangerouslySetInnerHTML={{ __html: village.historyHtml[lang] as string }}
+                                    className="text-stone-700 leading-relaxed space-y-4 article-body font-conten [&_h3]:text-amber-800 [&_h3]:font-bold [&_p]:text-stone-700 [&_img]:rounded-xl [&_figure]:my-6"
+                                    style={{ fontFamily: "var(--font-article), serif" }}
+                                    dangerouslySetInnerHTML={{ __html: fixViHtml(village.historyHtml[lang] as string) }}
                                 />
                             ) : (
-                                <p className="text-base leading-relaxed whitespace-pre-line text-stone-700" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                                    {village.history[lang]}
+                                <p className="text-base leading-relaxed whitespace-pre-line text-stone-700 font-conten" style={{ fontFamily: "var(--font-article), serif" }}>
+                                    {fixViText(village.history[lang])}
                                 </p>
                             )}
                         </div>

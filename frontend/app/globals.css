@@ -128,6 +128,18 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Utility: content font using local conten.otf for Vietnamese copy text */
+@layer utilities {
+  .font-conten {
+    /* Use newspaper-style article font (Merriweather) for content areas */
+    font-family: var(--font-article), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-feature-settings: "liga" 1, "kern" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
 body {
   color: var(--foreground);
   background:
