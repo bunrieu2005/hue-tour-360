@@ -55,7 +55,7 @@ export const villages: Village[] = [
     id: 'sinh-painting',
     name: { vi: 'Làng Tranh Sình', en: 'Sinh Painting Village' },
     description: { vi: 'Làng nghề tranh dân gian Sình nổi tiếng với nghệ thuật tô màu tranh truyền thống đặc sắc, đã được UNESCO ghi nhận là di sản phi vật thể đại diện nhân loại.', en: 'Sinh folk painting village is renowned for its traditional coloring art, recognized by UNESCO as Representative Intangible Cultural Heritage of Humanity.' },
-    history: { vi: 'Làng tranh Sình thuộc xã Phú Mậu, huyện Phú Vang, có lịch sử hơn 400 năm. Làng từng là nơi cung cấp tranh trang trí cho Hoàng cung triều Nguyễn. Tranh Sình thường được in bằng bản khắc gỗ rồi tô màu thủ công từ màu tự nhiên — đỏ từ gạch son, vàng từ nghệ, xanh từ lá cây. Đây là loại tranh thờ cúng, phổ biến trong các dịp lễ Tết và cầu an. Tháng 12 năm 2021, UNESCO ghi danh nghề tranh dân gian Sình vào danh sách Di sản văn hóa phi vật thể đại diện nhân loại.', en: 'Sinh painting village in Phu Mau commune, Phu Vang district has over 400 years of history. It once supplied decorative paintings for the Nguyen Dynasty Royal Court. Sinh paintings are printed from carved wooden blocks then hand-colored with natural pigments — red from cinnabar, yellow from turmeric, green from leaves. They are ritual paintings used during Tet and blessing ceremonies. In December 2021, UNESCO inscribed Sinh folk painting art on the Representative List of Intangible Cultural Heritage of Humanity.' },
+    history: { vi: 'Làng tranh Sình thuộc xã Phú Mậu, huyện Phú Vang, có lịch sử hơn 400 năm. Làng từng là nơi cung cấp tranh trang trí cho Hoàng cung triều Nguyễn. Tranh Sình thường được in bằng bản khắc gỗ rồi tô màu thủ công từ màu tự nhiên — đỏ từ gạch son, vàng từ nghệ, xanh từ lá cây. Đây là loại tranh th��� cúng, phổ biến trong các dịp lễ Tết và cầu an. Tháng 12 năm 2021, UNESCO ghi danh nghề tranh dân gian Sình vào danh sách Di sản văn hóa phi vật thể đại diện nhân loại.', en: 'Sinh painting village in Phu Mau commune, Phu Vang district has over 400 years of history. It once supplied decorative paintings for the Nguyen Dynasty Royal Court. Sinh paintings are printed from carved wooden blocks then hand-colored with natural pigments — red from cinnabar, yellow from turmeric, green from leaves. They are ritual paintings used during Tet and blessing ceremonies. In December 2021, UNESCO inscribed Sinh folk painting art on the Representative List of Intangible Cultural Heritage of Humanity.' },
     // Bài viết trình bày như tờ báo với ảnh minh họa theo yêu cầu (VI)
     historyHtml: {
       vi: `
@@ -63,7 +63,7 @@ export const villages: Village[] = [
           <h3 class="text-2xl font-bold mb-4">1. Đôi nét về làng Sình Huế</h3>
           <p>Làng Sình Huế có địa chỉ ở thôn Lại Ân, TP. Huế. Ngôi làng nằm ven sông Hương, liền kề ngã ba sông Hương hợp với sông Bồ.</p>
           <p>Trước đây, vào khoảng thế kỷ XV, có rất nhiều người dân ở các tỉnh lân cận đã tới đây và lập ra làng Sình. Có thời điểm, ngôi làng này được biết tới là một trong những trung tâm buôn bán sầm uất bậc nhất xứ kinh kỳ.</p>
-          <p>Đến với làng Sình Huế ngày nay, du khách sẽ được khám phá nét độc đáo của tranh làng Sình, hòa mình cùng lễ hội vật làng Sình mùng 10 tháng Giêng âm lịch hay thưởng thức các món ăn đặc sản có 1-0-2 như: bánh ép, cơm hến, bánh bột lọc, bún bò Huế,...</p>
+          <p>Đến với làng Sình Huế ngày nay, du khách sẽ được khám phá nét độc đáo của tranh làng Sình, hòa mình cùng lễ hội vật làng Sình mùng 10 tháng Giêng âm lịch hay thưởng thức các món ăn đặc s��n có 1-0-2 như: bánh ép, cơm hến, bánh bột lọc, bún bò Huế,...</p>
 
           <figure class="my-6">
             <img src="/tranhlangsinh-img/bao-lang-sinh-1.png" alt="Toàn cảnh làng Sình Huế bên sông Hương" class="w-full h-auto rounded-xl shadow-md" />
@@ -92,7 +92,7 @@ export const villages: Village[] = [
     id: 'thanh-tien-paper-flower',
     name: { vi: 'Làng Hoa Giấy Thanh Tiên', en: 'Thanh Tien Paper Flower Village' },
     description: { vi: 'Làng nghề hơn 300 năm tuổi ven sông Hương, nổi tiếng với những cành hoa làm từ tre và giấy nhuộm màu thảo mộc, dâng lên bàn thờ mỗi dịp Tết.', en: 'Thanh Tien village is famous for traditional paper flower making, especially Tet peach blossoms — a spring symbol of the ancient capital.' },
-    history: { vi: 'Nghề làm hoa giấy Thanh Tiên có từ thế kỷ 17, khởi nguồn từ gia đình họ Lương tại xã Phú Mậu. Ban đầu hoa giấy được làm để trang trí bàn thờ và cung đình trong các dịp lễ tết. Ngày nay, mỗi dịp Tết đến, cả làng cùng tất bật làm hoa giấy để bán khắp tỉnh Thừa Thiên Huế. Hoa giấy Thanh Tiên không chỉ là sản phẩm thủ công mà còn là vật phẩm tâm linh mang ý nghĩa cầu mong may mắn và bình an cho gia chủ.', en: 'Thanh Tien paper flower craft originated in the 17th century from the Luong family in Phu Mau commune. Originally made to decorate altars and royal courts during festivals. Today every Tet season, the whole village busily makes paper flowers sold throughout Thua Thien Hue province. Thanh Tien paper flowers are not just handicrafts but also spiritual objects symbolizing wishes for luck and peace.' },
+    history: { vi: 'Nghề làm hoa giấy Thanh Tiên có từ thế kỷ 17, khởi nguồn từ gia đình họ Lương tại xã Phú Mậu. Ban đầu hoa giấy được làm để trang trí bàn thờ và cung đình trong các dịp lễ tết. Ngày nay, mỗi dịp Tết đến, cả làng cùng tất bật làm hoa giấy để bán khắp tỉnh Thừa Thiên Huế. Hoa giấy Thanh Tiên không chỉ là sản phẩm thủ công mà còn là vật phẩm t��m linh mang ý nghĩa cầu mong may mắn và bình an cho gia chủ.', en: 'Thanh Tien paper flower craft originated in the 17th century from the Luong family in Phu Mau commune. Originally made to decorate altars and royal courts during festivals. Today every Tet season, the whole village busily makes paper flowers sold throughout Thua Thien Hue province. Thanh Tien paper flowers are not just handicrafts but also spiritual objects symbolizing wishes for luck and peace.' },
     historyHtml: {
       vi: `
         <article class="prose prose-stone max-w-none">
@@ -215,7 +215,7 @@ export const villages: Village[] = [
 
           <h3 class="text-2xl font-bold mb-4">7. Du lịch và trải nghiệm</h3>
           <p>Du khách có thể tham quan làng nghề, xem người thợ chằm nón, nghe câu chuyện nghề, thử khâu vài mũi dưới sự hướng dẫn của nghệ nhân và mua nón làm quà ngay tại nhà người làm.</p>
-          <p>Một số đơn vị lữ hành mở workshop làng nghề truyền thống để du khách tự tay làm nghề, nghe nghệ nhân kể chuyện và cảm nhận văn hóa Huế qua trải nghiệm.</p>
+          <p>Một số đơn vị lữ hành mở workshop làng nghề truyền thống để du khách tự tay làm nghề, nghe nghệ nhân kể chuyện và cảm nhận văn hóa Huế qua trải nghi���m.</p>
 
           <h3 class="text-2xl font-bold mb-4">8. Thách thức và hướng đi</h3>
           <p>Thu nhập thấp và ngày công chỉ khoảng 30.000 đến 50.000 đồng khiến nhiều người không muốn giữ nghề, tạo nguy cơ mai một.</p>
@@ -237,6 +237,45 @@ export const villages: Village[] = [
     name: { vi: 'Làng Gốm Phước Tích', en: 'Phuoc Tich Pottery Village' },
     description: { vi: 'Làng gốm cổ ven sông Ô Lâu, nổi tiếng om đất tiến vua, gốm thủ công và nhà vườn Huế hơn 500 năm tuổi.', en: 'Phuoc Tich pottery village — over 500 years old — is one of the oldest pottery villages in Vietnam, famous for its clay jars once used in the royal court.' },
     history: { vi: 'Làng Phước Tích thuộc huyện Phong Điền, tỉnh Thừa Thiên Huế, ra đời vào cuối thế kỷ 15. Gốm Phước Tích đặc biệt nổi tiếng với lu gốm — loại chum đựng nước mà các vua triều Nguyễn đặt hàng dùng trong bếp hoàng cung, bởi lu gốm Phước Tích có khả năng giữ nước mát tự nhiên lâu hơn bất kỳ loại gốm nào khác. Làng Phước Tích hiện được công nhận là Làng cổ quốc gia và Di tích lịch sử văn hóa cấp quốc gia.', en: 'Phuoc Tich village in Phong Dien district was established in the late 15th century. Phuoc Tich pottery is famous for its clay water jars — which the Nguyen Dynasty kings specifically ordered for the royal court kitchen, as they keep water naturally cool longer than any other pottery. The village is now recognized as a National Ancient Village and National Historical and Cultural Site.' },
+    historyHtml: {
+      vi: `
+        <article class="prose prose-stone max-w-none">
+          <h3 class="text-2xl font-bold mb-4">1. Tổng quan</h3>
+          <p>Phước Tích là ngôi làng cổ thuộc khu vực Phong Điền, thành phố Huế, nổi tiếng với nghề gốm truyền thống và những giá trị văn hóa lưu giữ qua nhiều th��� hệ. Làng nằm ven sông Ô Lâu và nghề gốm có lịch sử hơn 500 năm.</p>
+
+          <h3 class="text-2xl font-bold mb-4">2. Vị trí</h3>
+          <p>Làng nằm ven sông Ô Lâu, thuộc thôn Phước Phú, xã Phong Hòa, huyện Phong Điền trước đây. Hiện nay có nguồn ghi làng thuộc phường Phong Dinh, TP. Huế.</p>
+          <p>Làng cách trung tâm Huế khoảng 40 km về phía Bắc.</p>
+
+          <h3 class="text-2xl font-bold mb-4">3. Lịch sử</h3>
+          <p>Phước Tích là ngôi làng lâu đời bậc nhất miền Trung, tuổi đời trên 550 năm. Sau Đường Lâm, đây là ngôi làng thứ hai cả nước được công nhận di tích kiến trúc nghệ thuật cấp quốc gia.</p>
+          <p>Sau khi vua Gia Long lên ngôi năm 1802, làng được gọi là Phước Tích và nổi tiếng với nghề làm gốm. Hằng năm, làng đem sản phẩm gốm tiến cung.</p>
+          <p>Om đất tiến vua góp phần hình thành thói quen ăn cơm om niêu của người Huế. Nghề gốm từng thịnh suy và có lúc trầm lắng.</p>
+
+          <h3 class="text-2xl font-bold mb-4">4. Kiến trúc nhà vườn</h3>
+          <p>Làng nổi tiếng với nhà vườn Huế mái ngói, cổng ngõ, bình phong, vườn cây xanh bao quanh. Không gian nhà vườn gắn nhà với vườn, nơi trồng cây cảnh, cây hoa, cây ăn trái cùng công trình phụ.</p>
+
+          <h3 class="text-2xl font-bold mb-4">5. Quy trình làm gốm</h3>
+          <p>Chuẩn bị đất sét: lọc, ủ và nhào đất cho dẻo, mịn.</p>
+          <p>Tạo hình: nặn tay hoặc dùng bàn xoay để tạo om, nồi, bình, chậu.</p>
+          <p>Phơi mộc: để sản phẩm khô tự nhiên, tránh nứt khi nung.</p>
+          <p>Nung trong lò: nung ở nhiệt độ cao cho sản phẩm cứng và bền.</p>
+          <p>Hoàn thiện: kiểm tra, chọn lọc và bày bán.</p>
+
+          <h3 class="text-2xl font-bold mb-4">6. Người giữ nghề</h3>
+          <p>Cụ Diễn được giới thiệu là nghệ nhân gốm lớn tuổi nhất làng, người kể lại lịch sử nghề gốm Phước Tích. Nhà ông lưu giữ khá đầy đủ các sản phẩm gốm của làng.</p>
+          <p>Một số lò gốm đã hoạt động trở lại phục vụ du khách. Có nghệ nhân và người trẻ mong muốn làm sống lại nghề gốm nổi tiếng của làng.</p>
+
+          <h3 class="text-2xl font-bold mb-4">7. Du lịch và trải nghiệm</h3>
+          <p>Du khách có thể trải nghiệm làm gốm, nghe người trong làng chia sẻ lịch sử làng và phẩm chất của một người nghệ nhân.</p>
+          <p>Có thể tham quan nhà vườn cổ, khu trưng bày gốm, thưởng thức bánh Huế dân dã, cơm om niêu và dạo quanh làng ven sông Ô Lâu.</p>
+
+          <h3 class="text-2xl font-bold mb-4">8. Thách thức và hướng đi</h3>
+          <p>Nghề làm gốm đang mai một do thiếu nhân lực. Sản phẩm chủ yếu dừng ở lưu niệm, trang trí, chưa vươn ra thị trường đồ gia dụng như một số làng gốm khác.</p>
+          <p>Từ năm 2015, chính quyền địa phương đã mở lớp đào tạo nghề và cho vay vốn để người dân phát triển nghề gốm. Hướng đi là gắn bảo tồn gốm với du lịch để người dân sống được với nghề.</p>
+        </article>
+      `,
+    },
     artisan: { name: 'Nghệ nhân Hoàng Tấn Đức', age: 65, experience: '45 năm', story: { vi: 'Nghệ nhân Hoàng Tấn Đức — 65 tuổi — là thế hệ thứ 15 của dòng họ Hoàng làm gốm tại Phước Tích. Với 45 năm gắn bó, ông là một trong những người cuối cùng còn thành thạo kỹ thuật nặn gốm tay trên bàn xoay và nung lò củi truyền thống. Ông Đức tâm sự: "Đất sét Phước Tích có hồn — khi tôi đặt tay lên khối đất quay, tôi cảm nhận được sự kết nối với 14 thế hệ trước. Mỗi chiếc lu gốm là cuộc đối thoại giữa đôi tay người thợ với đất và lửa." Ông đang phối hợp với chính quyền địa phương mở các khóa học ngắn hạn cho du khách.', en: 'Artisan Hoang Tan Duc — 65 years old — is the 15th generation of the Hoang family making pottery in Phuoc Tich. After 45 years of dedication, he is one of the last masters still proficient in hand-throwing pottery on a spinning wheel and traditional wood-fired kiln techniques. He reflects: "Phuoc Tich clay has a soul — when I place my hands on the spinning clay, I feel connected to 14 previous generations. Each clay jar is a dialogue between the craftsman\'s hands, the earth, and fire." He is working with local authorities to open short-term courses for visitors.' } },
     process: { title: { vi: 'Quy trình làm gốm Phước Tích', en: 'Phuoc Tich Pottery Making Process' }, steps: { vi: ['Khai thác và lọc đất sét: đất được đào từ ruộng, lọc sạch tạp chất, ủ cho mềm dẻo', 'Nhào đất kỹ bằng tay và chân để đất đồng đều, không còn bọt khí', 'Đặt đất lên bàn xoay, dùng tay định hình: bát, bình, lu hoặc chum theo mẫu', 'Tạo chi tiết trang trí bằng dụng cụ tre và gỗ; để khô tự nhiên trong bóng râm', 'Tráng lớp men đất hoặc men lá thực vật lên sản phẩm đã khô sơ bộ', 'Nung trong lò củi truyền thống ở nhiệt độ 900–1100°C trong 8–12 giờ'], en: ['Excavate and filter clay: dig from the fields, clean impurities, soak until pliable', 'Knead the clay thoroughly by hand and foot until uniform with no air bubbles', 'Place clay on a spinning wheel and shape with hands: bowls, vases, water jars per design', 'Add decorative details with bamboo and wood tools; air-dry naturally in the shade', 'Apply a coat of clay glaze or plant-leaf glaze to the partially dried piece', 'Fire in a traditional wood-burning kiln at 900–1100°C for 8–12 hours'] } },
     activity: { type: 'pottery', title: { vi: 'Nặn gốm trên bàn xoay', en: 'Shape Clay on the Wheel' }, description: { vi: 'Trải nghiệm nặn gốm trên bàn xoay truyền thống — từ khối đất sét đến chiếc bình hoàn chỉnh!', en: 'Experience shaping clay on a traditional potter\'s wheel — from a lump of clay to a finished vessel!' } },
@@ -250,6 +289,49 @@ export const villages: Village[] = [
     name: { vi: 'Làng Dệt Zèng A Lưới', en: 'A Luoi Zeng Weaving Village' },
     description: { vi: 'Nghề dệt Zèng của đồng bào Tà Ôi, Pa Kô tại A Lưới, nổi bật với hoa văn riêng, hạt cườm và kỹ thuật nhuộm, đã được công nhận di sản quốc gia.', en: 'The Zeng weaving craft of the Pa Ko and Ta Oi ethnic peoples in A Luoi — recognized by UNESCO — is a cultural treasure with multicolored geometric patterns and dyeing techniques from forest plants.' },
     history: { vi: 'Dệt Zèng là nghề truyền thống lâu đời của người Pa Kô và Tà Ôi tại huyện A Lưới. Theo tiếng Pa Kô, "Zèng" nghĩa là vải dệt có hạt cườm đính. Vải Zèng được dệt bằng sợi bông tự trồng và nhuộm bằng cây chàm, cây reng và củ nghệ. Hoa văn Zèng mang ý nghĩa tâm linh sâu sắc — mỗi hoa văn là câu chuyện về thiên nhiên, thần linh và cuộc sống cộng đồng. Năm 2016, nghề dệt Zèng được UNESCO ghi danh vào Danh sách Di sản văn hóa phi vật thể cần bảo vệ khẩn cấp.', en: 'Zeng weaving is the centuries-old craft of the Pa Ko and Ta Oi peoples in A Luoi district. In Pa Ko language, "Zeng" means woven fabric with attached beads. Zeng cloth is woven using homegrown cotton dyed with indigo, reng trees, and turmeric roots. Zeng patterns carry deep spiritual meaning — each design tells stories of nature, deities, and community life. In 2016, Zeng weaving was inscribed by UNESCO on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding.' },
+    historyHtml: {
+      vi: `
+        <article class="prose prose-stone max-w-none">
+          <h3 class="text-2xl font-bold mb-4">1. Tổng quan</h3>
+          <p>Dệt Zèng là loại hình thủ công độc đáo của đồng bào Tà Ôi, Pa Kô, Vân Kiều tại huyện miền núi A Lưới, có từ xa xưa và truyền từ đời này sang đời khác.</p>
+          <p>Zèng là loại thổ cẩm nhiều màu, nổi bật với họa tiết hoa văn riêng và kỹ thuật gắn hạt cườm.</p>
+
+          <h3 class="text-2xl font-bold mb-4">2. Di sản được công nhận</h3>
+          <p>Nghề dệt Zèng của đồng bào Tà Ôi được công nhận là Di sản văn hóa phi vật thể quốc gia theo Quyết định số 4036/QĐ-BVHTTDL.</p>
+          <p>Sau Ca Huế, đây là Di sản văn hóa phi vật thể quốc gia thứ hai của Thừa Thiên Huế. Làng nghề dệt dzèng A Hưa và làng nghề dệt dzèng A Đớt được công nhận là làng nghề truyền thống.</p>
+
+          <h3 class="text-2xl font-bold mb-4">3. Zèng trong đời sống người Tà Ôi</h3>
+          <p>Zèng được xem là “báu vật” của người Tà Ôi, gắn với trang phục, lễ hội và nghi lễ của bản làng.</p>
+          <p>Họa tiết hoa văn lấy cảm hứng từ thiên nhiên, núi rừng và cuộc sống thường ngày. Giữ gìn nghề dệt Zèng là lưu giữ truyền thống văn hóa dân tộc Tà Ôi.</p>
+
+          <h3 class="text-2xl font-bold mb-4">4. Quy trình dệt Zèng</h3>
+          <p>Chuẩn bị nguyên liệu: se sợi, nhuộm màu bằng nguyên liệu tự nhiên hoặc sợi công nghiệp.</p>
+          <p>Lên khung dệt: căng sợi dọc trên khung dệt thủ công.</p>
+          <p>Dệt: luồn sợi ngang, tạo họa tiết bằng cách thay đổi màu và kiểu đan.</p>
+          <p>Gắn hạt cườm: chế tác công phu để tạo vẻ đẹp riêng của từng tấm vải.</p>
+          <p>Hoàn thiện: cắt may thành váy, áo, khăn, túi, ví hoặc để nguyên tấm vải.</p>
+
+          <h3 class="text-2xl font-bold mb-4">5. Sản phẩm</h3>
+          <p>Sản phẩm chủ yếu gồm vải Zèng và váy, thắt lưng, áo, quần, ví, túi, khăn, khố. Zèng cũng được dùng làm quà lưu niệm và trang trí.</p>
+
+          <h3 class="text-2xl font-bold mb-4">6. Người giữ nghề</h3>
+          <p>Nghệ nhân Mai Thị Hợp dẫn dắt HTX dệt Zèng ở thị trấn A Lưới, tham gia hội chợ, triển lãm và Festival Huế để giới thiệu sản phẩm.</p>
+          <p>Câu lạc bộ dệt dèng ở xã Đông Sơn có thợ lành nghề truyền dạy nghề cho học sinh. Việc truyền nghề còn được thực hiện qua trường học và câu lạc bộ.</p>
+
+          <h3 class="text-2xl font-bold mb-4">7. Zèng trong thời trang hiện đại</h3>
+          <p>Tại Festival Huế, Dèng A Lưới được trình diễn qua bộ sưu tập của các nhà thiết kế.</p>
+          <p>NTK Viết Bảo sử dụng họa tiết Zèng A Lưới trong áo Nhật bình, áo dài ngũ thân và áo dài ứng dụng. Huyện vận động cán bộ, công chức, học sinh mặc trang phục Zèng vào thứ 2 và thứ 6 hàng tuần.</p>
+
+          <h3 class="text-2xl font-bold mb-4">8. Du lịch và trải nghiệm</h3>
+          <p>Du khách có thể ở nhà sàn truyền thống, làm nông, bắt cá suối, khám phá rừng, dệt Zèng và giao lưu văn nghệ.</p>
+          <p>Có thể xem nghệ nhân dệt, tự tay thử dệt vài đường và mua sản phẩm làm quà. Du khách cũng tìm hiểu văn hóa Tà Ôi qua trang phục, nhà sàn và nếp sống bản làng.</p>
+
+          <h3 class="text-2xl font-bold mb-4">9. Sinh kế và hướng đi</h3>
+          <p>Nghề dệt dzèng góp phần nâng cao đời sống kinh tế của đồng bào thiểu số và xóa đói giảm nghèo. HTX kết nối cửa hàng ở Huế, Hà Nội và TP. Hồ Chí Minh để đưa sản phẩm đi xa.</p>
+          <p>Sản phẩm Zèng A Lưới còn bán cho các địa phương lân cận và được xuất khẩu ra nước ngoài. Hướng đi là truyền nghề cho thế hệ trẻ, đổi mới mẫu mã và kết hợp du lịch cộng đồng.</p>
+        </article>
+      `,
+    },
     artisan: { name: 'Nghệ nhân Kăn Noan', age: 55, experience: '40 năm', story: { vi: 'Nghệ nhân Kăn Noan — 55 tuổi, người Pa Kô làng Ra Lin — bắt đầu học dệt Zèng từ năm 15 tuổi trên chiếc khung cửi gỗ của bà nội. Bà là người duy nhất trong làng còn nhớ hơn 30 hoa văn cổ truyền khác nhau với ý nghĩa nghi lễ. Kăn Noan chia sẻ: "Mỗi tấm Zèng là bức thư gửi cho con cháu. Hoa văn trên vải kể chuyện rừng núi, chuyện thần linh và lòng người phụ nữ Pa Kô. Khi ta dệt, ta nói chuyện với tổ tiên." Bà đang dạy nghề cho hơn 30 phụ nữ trẻ trong vùng, được hỗ trợ bởi chương trình bảo tồn của UNESCO.', en: 'Artisan Kan Noan — 55 years old, Pa Ko woman from Ra Lin village — began learning Zeng weaving at age 15 on her grandmother\'s wooden loom. She is the only person in the village who still remembers over 30 different ancient patterns with ritual significance. She shares: "Each Zeng cloth is a letter to our descendants. The patterns tell stories of the mountains, the deities, and the Pa Ko woman\'s heart. When we weave, we speak with the ancestors." She is teaching the craft to over 30 young women in the region, supported by UNESCO conservation programs.' } },
     process: { title: { vi: 'Quy trình dệt Zèng', en: 'Zeng Weaving Process' }, steps: { vi: ['Trồng và thu hái bông, kéo sợi thủ công bằng con quay bông truyền thống', 'Nhuộm sợi bằng nguyên liệu tự nhiên: chàm cho màu xanh, nghệ cho vàng, cây reng cho đỏ', 'Phơi và định màu sợi dưới nắng, quấn sợi thành con thoi theo màu thiết kế', 'Căng khung cửi và mắc sợi dọc theo đúng thứ tự màu sắc của hoa văn', 'Dệt thủ công: đưa thoi qua các sợi dọc, dập chắc từng hàng để vải chắc và đều', 'Đính hạt cườm và đính tua theo từng hoa văn đặc trưng, hoàn thiện tấm Zèng'], en: ['Grow and harvest cotton, spin thread by hand using traditional cotton spindles', 'Dye thread using natural materials: indigo for blue, turmeric for yellow, reng tree for red', 'Sun-dry and set the color, wind onto shuttles per the design color plan', 'Set up the loom and mount warp threads in the correct order according to the pattern', 'Hand-weave: pass the shuttle through the warp threads, beat each row firmly for tight cloth', 'Attach beads and tassels according to the characteristic patterns, completing the Zeng cloth'] } },
     activity: { type: 'weaving', title: { vi: 'Dệt hoa văn Zèng', en: 'Weave a Zeng Pattern' }, description: { vi: 'Hoàn thành hoa văn dệt Zèng Pa Kô bằng cách điền đúng màu sợi vào ô lưới!', en: 'Complete a Pa Ko Zeng weaving pattern by filling the correct thread colors into each grid cell!' } },
