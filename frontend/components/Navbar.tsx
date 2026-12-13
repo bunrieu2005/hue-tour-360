@@ -37,7 +37,7 @@ const LANG_OPTIONS = [
   },
 ];
 
-const NAVBAR_GLASS_PILL_CLASS = 'mx-auto w-full max-w-7xl rounded-full bg-[#140A04]/[0.88] backdrop-blur-xl border border-amber-500/25 shadow-lg shadow-black/25';
+const NAVBAR_GLASS_PILL_CLASS = 'mx-auto w-full max-w-7xl rounded-2xl bg-[#140A04]/[0.88] backdrop-blur-xl border border-amber-500/25 shadow-lg shadow-black/25';
 
 export default function Navbar({
   currentPage,
@@ -114,56 +114,176 @@ export default function Navbar({
     };
   }, [isAuthOpen]);
 
+  /** Bộ chuyển ngôn ngữ VI/EN/JP – kiểu trang chủ, dùng chung cho trang làng. */
+  const langSwitch = (
+    <div className="flex items-center p-1 rounded-xl bg-[#100803]/60 border border-amber-500/15 shadow-inner gap-0.5">
+      <div className="hidden px-1 text-amber-200/70 sm:block">
+        <Globe className="w-3.5 h-3.5" />
+      </div>
+      {LANG_OPTIONS.map((item) => (
+        <button
+          key={item.code}
+          type="button"
+          onClick={() => setLanguage(item.code)}
+          aria-pressed={currentLang === item.code}
+          className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            currentLang === item.code
+              ? 'bg-amber-500 text-stone-950 shadow-sm'
+              : 'text-stone-300 hover:text-white hover:bg-white/5'
+          }`}
+          title={item.label}
+        >
+          {item.shortLabel}
+        </button>
+      ))}
+    </div>
+  );
+
+  /** Cụm phải của trang chủ (đăng nhập · Facebook · ngôn ngữ). */
+  const renderRight = () => (
+    <div className="flex items-center gap-2.5">
+      {userName ? (
+        <div className="flex items-center gap-2 rounded-xl border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold text-[#493326] shadow-sm sm:px-3" aria-label={`Đã đăng nhập với tài khoản ${userName}`}>
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-amber-800 text-xs font-bold text-amber-50">{userName.charAt(0)}</span>
+          <span>{userName}</span>
+        </div>
+      ) : (
+        <button
+          onClick={() => setIsAuthOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={isAuthOpen}
+          className="flex items-center gap-1.5 rounded-xl border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold tracking-wide text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] sm:px-3"
+          aria-label={
+            currentLang === 'en'
+              ? 'Sign in'
+              : currentLang === 'ja'
+                ? 'ログイン'
+                : 'Đăng nhập'
+          }
+        >
+          <LogIn className="h-4 w-4 text-amber-800" />
+          <span className="hidden sm:inline">
+            {currentLang === 'en'
+              ? 'Sign in'
+              : currentLang === 'ja'
+                ? 'ログイン'
+                : 'Đăng nhập'}
+          </span>
+        </button>
+      )}
+
+      <a
+        href="https://www.facebook.com/profile.php?id=61555166211945"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Mở trang Facebook"
+        title="Facebook"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/25 bg-[#100803]/60 transition-colors hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+      >
+        <Image
+          src="/icon/fb.png"
+          alt=""
+          width={20}
+          height={20}
+          className="invert"
+        />
+      </a>
+
+      <div className="flex items-center p-1 rounded-xl bg-[#100803]/60 border border-amber-500/15 shadow-inner gap-0.5">
+
+        <div className="px-1 text-amber-200/70">
+          <Globe className="w-3.5 h-3.5" />
+        </div>
+
+        {LANG_OPTIONS.map((item) => (
+          <button
+            key={item.code}
+            onClick={() => setLanguage(item.code)}
+            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              currentLang === item.code
+                ? 'bg-amber-500 text-stone-950 shadow-sm'
+                : 'text-stone-300 hover:text-white hover:bg-white/5'
+            }`}
+            title={item.label}
+          >
+            {item.shortLabel}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <>
     <header className="fixed top-0 inset-x-0 z-50 w-full px-3 sm:px-6 lg:px-8 pt-3 transition-all pointer-events-none">
       {variant === 'village' ? (
-        <div className={`${NAVBAR_GLASS_PILL_CLASS} pointer-events-auto grid h-[68px] grid-cols-[1fr_minmax(0,1.4fr)_1fr] items-center gap-2 px-3 sm:h-[76px] sm:px-5 lg:px-6`}>
-          <button
-            type="button"
-            onClick={() => router.push('/')}
-            className="flex min-w-0 items-center gap-2 justify-self-start rounded-full px-1 py-1 text-left transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-            aria-label="Về trang chủ"
-          >
-            <div className="relative h-9 w-9 shrink-0 sm:h-11 sm:w-11">
-              <Image src="/icon/icon-page.png" alt="" fill sizes="44px" className="object-contain" />
-            </div>
-            <span className="hidden font-alex-brush text-[1.55rem] leading-none text-amber-300 md:inline sm:text-[2rem]">
-              HueCraft
-            </span>
-          </button>
+        /* Trang làng: NGUYÊN khung navbar trang chủ, nội dung riêng (quay lại + tên làng) */
+        <div className={`${NAVBAR_GLASS_PILL_CLASS} pointer-events-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-4`}>
 
-          <div className="min-w-0 self-center text-center">
+        {/* LOGO */}
+        <div
+          onClick={() => router.push('/')}
+          className="flex items-center gap-3 cursor-pointer group shrink-0"
+        >
+          <div className="relative h-9 w-9 shrink-0 transition-transform group-hover:scale-105 sm:h-11 sm:w-11">
+            <Image
+              src="/icon/icon-page.png"
+              alt=""
+              fill
+              sizes="44px"
+              className="object-contain"
+            />
+          </div>
+
+          <div className="hidden flex-col sm:flex">
+            <div className="flex items-center gap-2">
+              <span
+                className="font-alex-brush text-[1.7rem] leading-none text-amber-300 group-hover:text-amber-200 transition-colors sm:text-[2rem]"
+              >
+                HueCraft
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* GIỮA: cụm tối giống menu trang chủ, tên làng hiển thị như tab đang chọn */}
+        <div className="flex min-w-0 items-center px-1.5 py-1 rounded-xl bg-[#100803]/55 border border-amber-500/10 backdrop-blur-md shadow-inner sm:px-2">
+          <div className="min-w-0 rounded-lg border border-amber-500/40 bg-amber-500/20 px-3 py-1.5 text-center shadow-sm sm:px-5">
             <h1
-              className="mx-auto max-w-full truncate font-navbar-script text-[24px] leading-[1.05] text-amber-100 sm:text-[26px] lg:text-[28px]"
+              className="truncate font-navbar-script text-[15px] leading-tight text-amber-300 sm:text-base"
               style={{ textTransform: 'none' }}
               title={villageName}
             >
               {villageName?.normalize('NFC')}
             </h1>
             {artisanName && (
-              <p className="mt-1 hidden truncate text-[12px] leading-tight text-stone-100/90 sm:block lg:text-[13px]" style={{ fontFamily: 'var(--font-ui), sans-serif' }}>
+              <p className="truncate font-navbar-script text-[11px] leading-tight text-stone-300 sm:text-xs">
                 {artisanName}{typeof artisanAge === 'number' ? ` • ${artisanAge} tuổi` : ''}
               </p>
             )}
           </div>
+        </div>
 
+        {/* PHẢI: quay lại (vị trí + kiểu nút Đăng nhập) · ngôn ngữ */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={onBack}
-            className="flex min-h-10 items-center justify-center gap-1.5 justify-self-end rounded-full border border-[#D8C39C] bg-[#F6EBD7] px-2.5 text-sm font-semibold text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:px-3"
             aria-label={backLabel}
+            className="flex items-center gap-1.5 rounded-xl border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold tracking-wide text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:px-3"
           >
-            <ArrowLeft className="h-4 w-4 shrink-0 text-amber-900" />
+            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-amber-800" />
             <span className="hidden sm:inline">{backLabel}</span>
           </button>
+          {langSwitch}
+        </div>
         </div>
       ) : (
       <div className={`${NAVBAR_GLASS_PILL_CLASS} pointer-events-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 sm:gap-4`}>
 
         {/* LOGO */}
         <div
-          onClick={() => router.push('/home')}
+          onClick={() => router.push('/')}
           className="flex items-center gap-3 cursor-pointer group shrink-0"
         >
           <div className="relative h-9 w-9 shrink-0 transition-transform group-hover:scale-105 sm:h-11 sm:w-11">
@@ -188,12 +308,12 @@ export default function Navbar({
         </div>
 
         {/* CENTER NAV LINKS - DESKTOP */}
-        <nav className="hidden md:flex items-center gap-1 px-2 py-1 rounded-full bg-[#100803]/55 border border-amber-500/10 backdrop-blur-md shadow-inner">
+        <nav className="hidden md:flex items-center gap-1 px-2 py-1 rounded-xl bg-[#100803]/55 border border-amber-500/10 backdrop-blur-md shadow-inner">
 
           {/* TRANG CHỦ */}
           <button
             onClick={() => router.push('/')}
-            className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
               activePage === 'landing'
                 ? 'text-amber-300 bg-amber-500/20 border border-amber-500/40 shadow-sm'
                 : 'text-stone-300 hover:text-white hover:bg-white/5'
@@ -218,7 +338,7 @@ export default function Navbar({
           {/* KHÁM PHÁ LÀNG NGHỀ */}
           <button
             onClick={() => router.push('/home')}
-            className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
               activePage === 'home'
                 ? 'text-amber-300 bg-amber-500/20 border border-amber-500/40 shadow-sm'
                 : 'text-stone-300 hover:text-white hover:bg-white/5'
@@ -240,7 +360,7 @@ export default function Navbar({
             </span>
 
             {completedCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-400 text-stone-950">
+              <span className="px-1.5 py-0.2 rounded-md text-[10px] font-bold bg-amber-400 text-stone-950">
                 {completedCount}/8
               </span>
             )}
@@ -249,7 +369,7 @@ export default function Navbar({
           {/* VÉ CỦA TÔI */}
           <button
             onClick={() => router.push('/rewards')}
-            className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
               activePage === 'rewards'
                 ? 'text-amber-300 bg-amber-500/20 border border-amber-500/40 shadow-sm'
                 : 'text-stone-300 hover:text-white hover:bg-white/5'
@@ -272,84 +392,14 @@ export default function Navbar({
             </span>
 
             {unlockedCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-emerald-500 text-white animate-pulse">
+              <span className="px-1.5 py-0.2 rounded-md text-[10px] font-bold bg-emerald-500 text-white animate-pulse">
                 {unlockedCount}
               </span>
             )}
           </button>
         </nav>
 
-        {/* RIGHT ACTIONS - LANGUAGE SWITCHER */}
-        <div className="flex items-center gap-2.5">
-          {userName ? (
-            <div className="flex items-center gap-2 rounded-full border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold text-[#493326] shadow-sm sm:px-3" aria-label={`Đã đăng nhập với tài khoản ${userName}`}>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-800 text-xs font-bold text-amber-50">{userName.charAt(0)}</span>
-              <span>{userName}</span>
-            </div>
-          ) : (
-            <button
-              onClick={() => setIsAuthOpen(true)}
-              aria-haspopup="dialog"
-              aria-expanded={isAuthOpen}
-              className="flex items-center gap-1.5 rounded-full border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold tracking-wide text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] sm:px-3"
-              aria-label={
-                currentLang === 'en'
-                  ? 'Sign in'
-                  : currentLang === 'ja'
-                    ? 'ログイン'
-                    : 'Đăng nhập'
-              }
-            >
-              <LogIn className="h-4 w-4 text-amber-800" />
-              <span className="hidden sm:inline">
-                {currentLang === 'en'
-                  ? 'Sign in'
-                  : currentLang === 'ja'
-                    ? 'ログイン'
-                    : 'Đăng nhập'}
-              </span>
-            </button>
-          )}
-
-          <a
-            href="https://www.facebook.com/profile.php?id=61555166211945"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Mở trang Facebook"
-            title="Facebook"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-[#100803]/60 transition-colors hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-          >
-            <Image
-              src="/icon/fb.png"
-              alt=""
-              width={20}
-              height={20}
-              className="invert"
-            />
-          </a>
-
-          <div className="flex items-center p-1 rounded-full bg-[#100803]/60 border border-amber-500/15 shadow-inner gap-0.5">
-
-            <div className="px-1 text-amber-200/70">
-              <Globe className="w-3.5 h-3.5" />
-            </div>
-
-            {LANG_OPTIONS.map((item) => (
-              <button
-                key={item.code}
-                onClick={() => setLanguage(item.code)}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  currentLang === item.code
-                    ? 'bg-amber-500 text-stone-950 shadow-sm'
-                    : 'text-stone-300 hover:text-white hover:bg-white/5'
-                }`}
-                title={item.label}
-              >
-                {item.shortLabel}
-              </button>
-            ))}
-          </div>
-        </div>
+        {renderRight()}
       </div>
       )}
     </header>

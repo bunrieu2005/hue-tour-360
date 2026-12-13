@@ -1,0 +1,47 @@
+/* =====================================================================
+   KHUNG ẢNH VIỀN MỰC IN (InkFrame.tsx)
+   Biến: --frame-ink, --frame-paper, --frame-shadow, --frame-rough (app/globals.css)
+   ===================================================================== */
+
+/* độ dày viền mực */
+.frame {
+  --ink-width: 5px;
+  position: relative;
+  width: 100%;
+  padding: var(--ink-width);
+  box-shadow: var(--frame-shadow);
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* lớp giấy kem mỏng quanh ảnh */
+.paper {
+  padding: 10px;
+  background: var(--frame-paper);
+}
+
+/* ảnh vuông 1:1, phủ kín */
+.photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--frame-paper);
+}
+.photo img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* viền mực: chỉ lớp này đi qua bộ lọc SVG */
+.ink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: var(--ink-width) solid var(--frame-ink);
+  pointer-events: none;
+}

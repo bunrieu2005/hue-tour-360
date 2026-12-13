@@ -1,0 +1,94 @@
+/* =====================================================================
+   TRANG CHI TIẾT LÀNG – bố cục mới
+   Mọi selector nằm dưới .page nên không ảnh hưởng trang khác.
+   globals.css ép font cho *, button, a[href] bằng !important
+   → các class font ở đây đều có tiền tố .page và !important.
+   ===================================================================== */
+
+.page {
+  --kem: #fff9ef;
+  --kem-dam: #f4ebdd;
+  --nau: #68432c;
+  --nau-dam: #21150f;
+  --vang: #d4aa59;
+  --pill: 104px; /* chiều cao thanh pill + khoảng thở, dùng cho scroll-margin */
+
+  background: linear-gradient(180deg, var(--kem) 0%, var(--kem-dam) 100%);
+  color: var(--nau-dam);
+  overflow-x: clip;
+}
+
+@media (max-width: 639px) {
+  .page { --pill: 92px; }
+}
+
+/* chỉ áp cho nội dung trang (<main>), KHÔNG đụng navbar/footer để giữ font của chúng */
+.page main,
+.page main *,
+.page main a[href],
+.page main button {
+  font-family: var(--font-be-vietnam-pro), 'Segoe UI', system-ui, sans-serif !important;
+}
+
+.page .fDisplay,
+.page .fDisplay * {
+  font-family: var(--font-playfair-display), Georgia, serif !important;
+}
+
+.page .fBody,
+.page .fBody * {
+  font-family: var(--font-lora), Georgia, serif !important;
+}
+
+/* chữ viết tay: không viết HOA toàn bộ để giữ dấu tiếng Việt */
+.page .fScript,
+.page .fScript * {
+  font-family: var(--font-script), var(--font-alex-brush), cursive !important;
+  text-transform: none !important;
+  font-weight: 400;
+}
+
+/* mọi khối có id: chừa khoảng trên bằng chiều cao pill khi cuộn tới */
+.page [id] {
+  scroll-margin-top: var(--pill);
+}
+
+/* ---------- Khối nghệ nhân ----------
+   Màu/kích thước khung: biến --frame-* trong app/globals.css */
+
+/* Lưới hero: ảnh ~40% (clamp) | chữ, cách nhau 64px, căn giữa dọc */
+.heroGrid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .heroGrid {
+    grid-template-columns: clamp(280px, 40%, 480px) minmax(0, 1fr);
+    column-gap: 64px;
+  }
+}
+
+/* Khung ảnh: xem InkFrame.tsx / InkFrame.module.css */
+
+/* Nhãn nhỏ phía trên tên: nền kem riêng để luôn đủ tương phản trên ảnh nền */
+.heroKicker {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--hero-kicker);
+  background: var(--hero-kicker-bg);
+}
+
+.bounce {
+  animation: bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bounce { animation: none; }
+}

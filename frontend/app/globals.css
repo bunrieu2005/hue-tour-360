@@ -137,6 +137,16 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Cải thiện hiển thị tiếng Việt và vị trí dấu */
+    font-variant-ligatures: common-ligatures;
+    /* Tránh synthetic bold/italic gây lệch dấu với một số font */
+    font-synthesis: none;
+  }
+
+  /* Đảm bảo Typography (.prose) không ghi đè font bài viết */
+  .prose.font-conten,
+  .font-conten .prose {
+    font-family: var(--font-article), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   }
 }
 
@@ -258,6 +268,18 @@ h1 .font-hero-script {
   font-family: var(--font-ui) !important;
 }
 
+/* Hero homepage: đoạn mô tả, 2 nút CTA và dòng thống kê dùng font dễ đọc
+   thay vì font-lienxo (rule .font-lienxo-hero :not(...) ở trên có specificity cao hơn) */
+.font-lienxo-hero .font-hero-body,
+.font-lienxo-hero .font-hero-body * {
+  font-family: var(--font-lora), Georgia, serif !important;
+}
+
+.font-lienxo-hero .font-hero-ui,
+.font-lienxo-hero .font-hero-ui * {
+  font-family: var(--font-be-vietnam-pro), Arial, sans-serif !important;
+}
+
 button,
 [role="button"],
 a[href] {
@@ -347,3 +369,49 @@ a[href] {
 .hotspot-woodcarving::after { content: "Gỗ Điêu khắc"; }
 .hotspot-zodiaccalendar::after { content: "Lịch 12 con giáp"; }
 .hotspot-centuriestexture::after { content: "Bách Tuế Đồ"; }
+
+/* =====================================================================
+   CUỐN SÁCH CÂU CHUYỆN LÀNG NGHỀ – biến màu (chỉnh tại đây)
+   Dùng trong features/village-page/StoryBook.module.css
+   ===================================================================== */
+:root {
+  --book-bg: transparent;        /* nền vùng đặt sách ("mặt bàn"); transparent = theo nền trang */
+  --book-cover: #68432c;         /* bìa */
+  --book-paper: #fbf4e6;         /* giấy */
+  --book-paper-edge: #eadcc0;    /* mép giấy / chồng trang */
+  --book-ink: #2b1d14;           /* chữ */
+  --book-muted: #8a7256;         /* chữ phụ: nhãn, số trang, chú thích */
+  --book-accent: #d4aa59;        /* ribbon, đường kẻ, chấm đang chọn */
+  --book-shadow: #21150f;        /* màu gốc của mọi bóng đổ */
+}
+
+/* =====================================================================
+   ẢNH NỀN 4 PHẦN TRANG CHI TIẾT LÀNG NGHỀ – biến màu (chỉnh tại đây)
+   Dùng trong features/village-page/SectionBackdrop.module.css
+   Chữ trang là nâu tối → overlay là kem ấm; ảnh quá sáng thì TĂNG alpha.
+   ===================================================================== */
+:root {
+  --bg-overlay: rgba(255, 249, 239, 0.74);        /* phủ mức vừa */
+  --bg-overlay-strong: rgba(255, 249, 239, 0.9);  /* phủ đậm */
+  --bg-tint-opacity: 0.25;                        /* độ đặc CHUNG mọi lớp phủ kem trên ảnh nền (cả 4 section) */
+  --bg-sepia: 0.05;                               /* sepia của ảnh nền (0 = không ngả vàng) */
+  --bg-text-scrim: rgb(255, 249, 239);            /* màu lớp kem sau vùng chữ (độ đặc = --bg-tint-opacity) */
+  --bg-brightness: 0.75;                          /* độ sáng ảnh nền */
+  --bg-saturate: 0.95;                            /* độ bão hoà ảnh nền */
+  --bg-fade: #e3dbd1;                             /* be trung tính ấm: màu nối giữa các section + màu chờ tải ảnh */
+  --bg-grain-opacity: 0.04;                       /* độ đậm hạt nhiễu */
+  --bg-footer-tone: #160b05;                      /* màu tối chuyển xuống footer (phần gợi ý) */
+}
+
+/* =====================================================================
+   KHUNG ẢNH CHÂN DUNG – HERO TRANG CHI TIẾT LÀNG NGHỀ (chỉnh tại đây)
+   Dùng trong features/village-page/VillagePage.module.css
+   ===================================================================== */
+:root {
+  --frame-ink: #2a1b12;                                /* viền mực đen nâu */
+  --frame-paper: #f6ecd9;                              /* lớp giấy kem mỏng quanh ảnh */
+  --frame-shadow: 0 24px 44px -22px rgba(33, 21, 15, 0.55); /* bóng mềm phía dưới */
+  --frame-rough: 5;                                    /* độ lem mép mực (scale bộ lọc SVG, không đơn vị) */
+  --hero-kicker: #6b4f1d;                             /* chữ nhãn "NGƯỜI GIỮ NGHỀ · …" */
+  --hero-kicker-bg: rgba(255, 249, 239, 0.88);         /* nền nhãn – giữ tương phản ≥ 4.5:1 trên ảnh */
+}

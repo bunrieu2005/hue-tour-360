@@ -1,26 +1,21 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { useProgress } from '@/context/ProgressContext';
 import { motion } from 'motion/react';
 import Navbar from '@/components/Navbar';
-import SiteBackground from '@/components/SiteBackground';
+import NenSection from './nen/NenSection';
+import { NEN_TRANG_CHU } from './nen/nenTrangChu';
 import dynamic from 'next/dynamic';
 import PosterCarousel from '@/components/PosterCarousel';
 import VillagePosterGrid from '@/components/VillagePosterGrid';
+import HeroVongXoay from './hero-vong-xoay/HeroVongXoay';
+import ViSaoChonHueCraft from './vi-sao-chon-huecraft/ViSaoChonHueCraft';
+import FooterHueCraft from './footer/FooterHueCraft';
+import DuongNganCach from './DuongNganCach';
 
 import { villages } from '@/data/villages';
-
-import {
-    Compass,
-    ChevronRight,
-    ArrowRight,
-    Scroll,
-    Palette,
-    Gift,
-} from 'lucide-react';
 
 const VillageVRTour = dynamic(
     () => import('@/components/VillageVRTour'),
@@ -30,8 +25,6 @@ const VillageVRTour = dynamic(
 );
 
 export default function LanguageSelection() {
-    const router = useRouter();
-
     const { language } = useLanguage();
 
     const {
@@ -56,12 +49,9 @@ export default function LanguageSelection() {
             hero_title_bottom: 'Giữa Lòng Cố Đô',
             hero_subtitle:
                 'Mỗi làng nghề là một câu chuyện, một nếp sống được nghệ nhân gìn giữ qua bao thế hệ. HueCraft đưa bạn bước vào từng không gian ấy — qua trải nghiệm 360° sống động như đang có mặt tại xưởng nghề.',
-            cta_primary: 'Khám Phá Làng Nghề',
-            cta_heritage: 'Câu Chuyện Di Sản Huế',
-            hero_stats: `${villages.length} làng nghề · Hàng trăm năm lịch sử · Trải nghiệm 360° tại từng làng · Quà lưu niệm đổi voucher`,
 
             section_villages_title:
-                `Khám Phá ${villages.length} Làng Nghề Truyền Thống`,
+                'Khám Phá Các Làng Nghề Truyền Thống',
 
             btn_start:
                 'Tìm hiểu làng nghề',
@@ -78,30 +68,6 @@ export default function LanguageSelection() {
             completed_badge:
                 'Đã Hoàn Thành',
 
-            pillar_title:
-                'Trải Nghiệm Văn Hóa Khác Biệt',
-
-            pillar_subtitle:
-                'Sự kết hợp giữa công nghệ hiện đại và chiều sâu di sản Cố đô',
-
-            pillar_1_title:
-                'Tự Tay Làm Nghề Thủ Công',
-
-            pillar_1_desc:
-                'Tương tác mô phỏng từng công đoạn: tô màu tranh Sình, gấp hoa giấy, se hương trầm ngay trên màn hình.',
-
-            pillar_2_title:
-                'Dạo Phố 360° Như Thực Địa',
-
-            pillar_2_desc:
-                'Hệ thống Street View giúp bạn lướt qua các ngõ phố Cố đô, xem radar camera và nhảy điểm trên bản đồ.',
-
-            pillar_3_title:
-                'Hỏi Đáp & Nhận Quà Thật',
-
-            pillar_3_desc:
-                'Tham gia câu đố văn hóa sau mỗi làng nghề để nhận mã giảm giá lưu niệm, homestay và ẩm thực tại Huế.',
-
             footer_text:
                 'Dự án số hóa Di sản Văn hóa phi vật thể Cố đô Huế • Bảo tồn & Phát huy truyền thống Việt Nam',
         },
@@ -113,9 +79,6 @@ export default function LanguageSelection() {
             hero_title_bottom: 'of the Ancient Capital',
             hero_subtitle:
                 'Every village holds a story and a way of life preserved by artisans across generations. HueCraft invites you into these spaces through vivid 360° experiences that bring you right into the workshop.',
-            cta_primary: 'Explore Craft Villages',
-            cta_heritage: 'Hue Heritage Stories',
-            hero_stats: `${villages.length} craft villages · Centuries of history · 360° experiences · Souvenirs for vouchers`,
 
             section_villages_title:
                 `Explore ${villages.length} Traditional Craft Villages`,
@@ -135,30 +98,6 @@ export default function LanguageSelection() {
             completed_badge:
                 'Completed',
 
-            pillar_title:
-                'A Truly Immersive Cultural Journey',
-
-            pillar_subtitle:
-                'A combination of modern technology and the cultural depth of Imperial Hue',
-
-            pillar_1_title:
-                'Hands-on Virtual Crafting',
-
-            pillar_1_desc:
-                'Simulate authentic crafting steps: block-printing Sinh paintings, folding paper flowers, and rolling incense.',
-
-            pillar_2_title:
-                'Authentic 360° Street View',
-
-            pillar_2_desc:
-                'Walk through the streets of Hue with dynamic camera vision and interactive waypoint pins.',
-
-            pillar_3_title:
-                'Quizzes & Real Rewards',
-
-            pillar_3_desc:
-                'Complete cultural quizzes to earn vouchers for local homestays, dining and travel experiences.',
-
             footer_text:
                 'Hue Cultural Heritage Digital Preservation Project • Preserving & Celebrating Vietnamese Tradition',
         },
@@ -170,26 +109,12 @@ export default function LanguageSelection() {
             hero_title_bottom: 'フエの文化を体験',
             hero_subtitle:
                 '一つひとつの工芸村には、職人たちが何世代にもわたって守り続けてきた物語と暮らしがあります。HueCraftの臨場感あふれる360°体験で、工房を訪れたようなひとときをお楽しみください。',
-            cta_primary: '工芸村を探す',
-            cta_heritage: 'フエの文化遺産を知る',
-            hero_stats: `${villages.length}の工芸村 · 数百年の歴史 · 各村で楽しむ360°体験 · お土産をクーポンに交換`,
             section_villages_title: `${villages.length}つの伝統工芸村を巡る`,
             btn_start: '工芸村を体験する',
             btn_revisit: '村をもう一度見る',
             btn_360: '360°体験',
             btn_detail: '歴史と職人について',
             completed_badge: '達成済み',
-            pillar_title: '文化に深くふれる旅',
-            pillar_subtitle: '最新テクノロジーと古都フエの豊かな文化遺産が出会う体験',
-            pillar_1_title: '伝統工芸を体験',
-            pillar_1_desc:
-                'シン民画の彩色、紙の花づくり、お香づくりなど、伝統工芸の工程を画面上で体験できます。',
-            pillar_2_title: '360°でフエの街を散策',
-            pillar_2_desc:
-                'ストリートビューで古都の路地を歩き、カメラレーダーや地図上のスポットを使って自由に巡れます。',
-            pillar_3_title: 'クイズに挑戦して特典を獲得',
-            pillar_3_desc:
-                '文化クイズに挑戦して、フエの宿泊施設や飲食店、お土産に使えるクーポンを手に入れましょう。',
             footer_text:
                 'フエ古都の無形文化遺産デジタル保存プロジェクト • ベトナムの伝統を守り、未来へつなぐ',
         },
@@ -201,9 +126,6 @@ export default function LanguageSelection() {
             hero_title_bottom: 'Giữa Lòng Cố Đô',
             hero_subtitle:
                 'Mỗi làng nghề là một câu chuyện, một nếp sống được nghệ nhân gìn giữ qua bao thế hệ. HueCraft đưa bạn bước vào từng không gian ấy — qua trải nghiệm 360° sống động như đang có mặt tại xưởng nghề.',
-            cta_primary: 'Khám Phá Làng Nghề',
-            cta_heritage: 'Câu Chuyện Di Sản Huế',
-            hero_stats: `${villages.length} làng nghề · Hàng trăm năm lịch sử · Trải nghiệm 360° tại từng làng · Quà lưu niệm đổi voucher`,
 
             section_villages_title:
                 `Khám Phá ${villages.length} Làng Nghề Huế`,
@@ -222,30 +144,6 @@ export default function LanguageSelection() {
 
             completed_badge:
                 'Đã hoàn thành',
-
-            pillar_title:
-                'Trải Nghiệm Nổi Bật',
-
-            pillar_subtitle:
-                'Công nghệ hiện đại kết hợp với di sản văn hóa Huế',
-
-            pillar_1_title:
-                'Thực Hành Nghề Thủ Công',
-
-            pillar_1_desc:
-                'Tương tác vẽ tranh, làm hoa giấy và làm hương trực quan trên màn hình.',
-
-            pillar_2_title:
-                'Xem Phố 360° Toàn Cảnh',
-
-            pillar_2_desc:
-                'Dạo quanh các góc phố Huế bằng góc nhìn 360 độ bao quát.',
-
-            pillar_3_title:
-                'Thử Thách Nhận Quà',
-
-            pillar_3_desc:
-                'Trả lời câu hỏi để nhận những phần quà du lịch ý nghĩa.',
 
             footer_text:
                 'Dự án Di sản Văn hóa Huế • Trải nghiệm số thân thiện và dễ tiếp cận',
@@ -266,7 +164,7 @@ export default function LanguageSelection() {
                 BACKGROUND
             ========================================== */}
 
-            <SiteBackground imageOpacity={0.20} topGlowWidth={1000} />
+            {/* Nền giờ chia theo từng phần: xem features/landingpage/nen/nenTrangChu.ts */}
 
             {/* ==========================================
                 NAVBAR
@@ -288,6 +186,7 @@ export default function LanguageSelection() {
                     HERO
                 ========================================== */}
 
+                <NenSection nen={NEN_TRANG_CHU.dauTrang}>
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
                     {/* HERO LEFT */}
@@ -341,59 +240,10 @@ export default function LanguageSelection() {
                         </h1>
 
                         <p
-                            className="font-hero-body mb-8 max-w-2xl text-base leading-[1.65] text-stone-300 sm:text-lg"
+                            className="font-hero-body max-w-2xl text-base leading-[1.65] text-stone-300 sm:text-lg"
                         >
                             {copy.hero_subtitle}
                         </p>
-
-                        {/* CTA */}
-
-                        <div className="mb-10 flex w-full flex-wrap items-center gap-4 sm:w-auto">
-
-                            <button
-                                onClick={() =>
-                                    document
-                                        .getElementById('villages')
-                                        ?.scrollIntoView({
-                                            behavior: 'smooth',
-                                        })
-                                }
-                                aria-label={`Khám phá ${villages.length} làng nghề truyền thống`}
-                                className="font-hero-ui group relative flex cursor-pointer items-center gap-2.5 rounded-2xl border border-amber-300/60 bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-3.5 text-sm font-semibold text-stone-950 shadow-xl shadow-amber-500/25 transition-all hover:from-amber-400 hover:to-amber-500 hover:scale-105 active:scale-95"
-                            >
-                                <span>{copy.cta_primary}</span>
-
-                                <ArrowRight
-                                    aria-hidden="true"
-                                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                                />
-                            </button>
-
-                            <button
-                                onClick={() =>
-                                    document
-                                        .getElementById(
-                                            'heritage'
-                                        )
-                                        ?.scrollIntoView({
-                                            behavior: 'smooth',
-                                        })
-                                }
-                                aria-label={copy.cta_heritage}
-                                className="font-hero-ui flex cursor-pointer items-center gap-2 rounded-2xl border border-white/20 bg-stone-900/80 px-6 py-3.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-all hover:border-amber-400/60 hover:bg-stone-800"
-                            >
-                                <span>{copy.cta_heritage}</span>
-                                <ChevronRight aria-hidden="true" className="h-4 w-4 text-stone-400" />
-                            </button>
-
-                        </div>
-
-                        {/* STATS */}
-
-                        <div className="font-hero-ui w-full border-t border-white/10 pt-5 text-[13px] font-medium leading-relaxed text-amber-100/90 sm:text-sm">
-                            {copy.hero_stats}
-                        </div>
-
                     </motion.div>
 
                     {/* HERO RIGHT - POSTER CAROUSEL */}
@@ -430,16 +280,28 @@ export default function LanguageSelection() {
                     </motion.div>
 
                 </div>
+                </NenSection>
 
                 {/* ==========================================
                     VILLAGE POSTERS
                 ========================================== */}
 
-                <section id="villages" className="mt-28 scroll-mt-24">
-                    <header className="mb-7">
-                        <h2 className="font-geist-serif text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+                <NenSection nen={NEN_TRANG_CHU.langNghe} className="mt-28">
+                <section id="villages" className="scroll-mt-24">
+                    <header className="mb-10 flex items-center gap-4 sm:gap-6">
+                        {/* gạch ngang trái */}
+                        <span aria-hidden="true" className="flex flex-1 items-center gap-2">
+                            <span className="h-px flex-1 bg-gradient-to-r from-transparent via-amber-500/40 to-amber-400/80" />
+                        </span>
+
+                        <h2 className="font-geist-serif shrink text-center text-2xl font-bold text-white sm:text-3xl md:text-4xl">
                             {copy.section_villages_title}
                         </h2>
+
+                        {/* gạch ngang phải */}
+                        <span aria-hidden="true" className="flex flex-1 items-center gap-2">
+                            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-amber-500/40 to-amber-400/80" />
+                        </span>
                     </header>
 
                     <VillagePosterGrid
@@ -449,111 +311,25 @@ export default function LanguageSelection() {
                         onOpenVR={setActiveVR}
                     />
                 </section>
+                </NenSection>
 
                 {/* ==========================================
-                    EXPERIENCE PILLARS
+                    VÒNG XOAY + VÌ SAO CHỌN HUECRAFT
+                    Gộp thành một khung liền mạch: dải sản phẩm dưới
+                    vòng xoay mờ dần vào nền giấy của phần "Vì sao chọn"
                 ========================================== */}
 
-                <section
-                    id="heritage"
-                    role="region"
-                    aria-label="Các trụ cột trải nghiệm cốt lõi"
-                    className="mt-28 py-12 px-6 sm:px-10 rounded-3xl bg-gradient-to-b from-stone-900/90 to-stone-950 border border-white/10 shadow-2xl relative overflow-hidden"
-                >
+                <DuongNganCach />
 
-                    <div
-                        aria-hidden="true"
-                        className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"
-                    />
+                <NenSection nen={NEN_TRANG_CHU.vongXoay}>
+                    <div className="overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-black/50">
+                        <HeroVongXoay language={currentLang} noiTiep />
 
-                    <div className="text-center max-w-2xl mx-auto mb-12">
-
-                        <h2
-                            className="font-geist-serif text-2xl sm:text-3xl font-bold text-white mb-3"
-                        >
-                            {copy.pillar_title}
-                        </h2>
-
-                        <p className="font-cormorant-copy text-sm sm:text-base text-stone-400">
-                            {copy.pillar_subtitle}
-                        </p>
-
+                        <div id="heritage" className="scroll-mt-24">
+                            <ViSaoChonHueCraft language={currentLang} noiTiep />
+                        </div>
                     </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-                        {/* PILLAR 1 */}
-
-                        <div className="p-6 rounded-2xl bg-stone-800/50 border border-white/10 hover:border-amber-400/40 transition-all flex flex-col items-start">
-
-                            <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 mb-4">
-
-                                <Palette
-                                    aria-hidden="true"
-                                    className="w-6 h-6"
-                                />
-
-                            </div>
-
-                            <h3 className="text-base font-bold text-white mb-2">
-                                {copy.pillar_1_title}
-                            </h3>
-
-                            <p className="font-cormorant-copy text-sm text-stone-300 leading-relaxed">
-                                {copy.pillar_1_desc}
-                            </p>
-
-                        </div>
-
-                        {/* PILLAR 2 */}
-
-                        <div className="p-6 rounded-2xl bg-stone-800/50 border border-white/10 hover:border-sky-400/40 transition-all flex flex-col items-start">
-
-                            <div className="w-12 h-12 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 mb-4">
-
-                                <Compass
-                                    aria-hidden="true"
-                                    className="w-6 h-6"
-                                />
-
-                            </div>
-
-                            <h3 className="text-base font-bold text-white mb-2">
-                                {copy.pillar_2_title}
-                            </h3>
-
-                            <p className="font-cormorant-copy text-sm text-stone-300 leading-relaxed">
-                                {copy.pillar_2_desc}
-                            </p>
-
-                        </div>
-
-                        {/* PILLAR 3 */}
-
-                        <div className="p-6 rounded-2xl bg-stone-800/50 border border-white/10 hover:border-emerald-400/40 transition-all flex flex-col items-start">
-
-                            <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 mb-4">
-
-                                <Gift
-                                    aria-hidden="true"
-                                    className="w-6 h-6"
-                                />
-
-                            </div>
-
-                            <h3 className="text-base font-bold text-white mb-2">
-                                {copy.pillar_3_title}
-                            </h3>
-
-                            <p className="font-cormorant-copy text-sm text-stone-300 leading-relaxed">
-                                {copy.pillar_3_desc}
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </section>
+                </NenSection>
 
             </main>
 
@@ -591,94 +367,7 @@ export default function LanguageSelection() {
                 FOOTER
             ========================================== */}
 
-            <footer
-                role="contentinfo"
-                aria-label="Chân trang di sản Huế"
-                className="relative z-10 border-t border-white/10 bg-black/60 py-10 px-4 sm:px-6"
-            >
-
-                <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-
-                    <div className="flex items-center gap-3">
-
-                        <div className="w-8 h-8 rounded-lg bg-amber-600/30 border border-amber-500/40 flex items-center justify-center text-amber-300">
-
-                            <Scroll
-                                aria-hidden="true"
-                                className="w-4 h-4"
-                            />
-
-                        </div>
-
-                        <div>
-
-                            <p className="text-xs font-bold text-white tracking-wider uppercase">
-                                TOUR HUẾ • DI SẢN CỐ ĐÔ
-                            </p>
-
-                            <p className="text-[10px] text-stone-400">
-                                {copy.footer_text}
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div className="flex items-center gap-4 text-xs text-stone-300">
-
-                        <button
-                            onClick={() =>
-                                router.push('/map')
-                            }
-                            aria-label="Đi đến bản đồ 360 độ"
-                            className="hover:text-amber-300 transition-colors flex items-center gap-1 cursor-pointer"
-                        >
-                            <Compass
-                                aria-hidden="true"
-                                className="w-3.5 h-3.5 text-amber-400"
-                            />
-
-                            <span>
-                                Bản Đồ 360°
-                            </span>
-
-                        </button>
-
-                        <span>•</span>
-
-                        <button
-                            onClick={() =>
-                                document
-                                    .getElementById(
-                                        'villages'
-                                    )
-                                    ?.scrollIntoView({
-                                        behavior: 'smooth',
-                                    })
-                            }
-                            aria-label={`Xem danh sách ${villages.length} làng nghề`}
-                            className="hover:text-amber-300 transition-colors cursor-pointer"
-                        >
-                            {villages.length} Làng Nghề
-                        </button>
-
-                        <span>•</span>
-
-                        <button
-                            onClick={() =>
-                                router.push('/rewards')
-                            }
-                            aria-label="Xem trang phần thưởng và voucher"
-                            className="hover:text-amber-300 transition-colors cursor-pointer"
-                        >
-                            Phần Thưởng
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </footer>
+            <FooterHueCraft language={currentLang} />
 
         </div>
     );

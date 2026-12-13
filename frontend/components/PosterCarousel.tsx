@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface PosterCarouselProps {
     images: string[];
@@ -51,22 +50,6 @@ export default function PosterCarousel({ images }: PosterCarouselProps) {
 
             {images.length > 1 && (
                 <>
-                    <button
-                        type="button"
-                        onClick={() => showImage(currentIndex - 1)}
-                        aria-label="Poster trước"
-                        className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/25 text-white/75 transition-colors hover:bg-black/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                        <ChevronLeft aria-hidden="true" className="h-6 w-6" />
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => showImage(currentIndex + 1)}
-                        aria-label="Poster tiếp theo"
-                        className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/25 text-white/75 transition-colors hover:bg-black/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                        <ChevronRight aria-hidden="true" className="h-6 w-6" />
-                    </button>
                     <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
                         {images.map((image, index) => (
                             <button

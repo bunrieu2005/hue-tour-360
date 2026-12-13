@@ -1,0 +1,151 @@
+/* =====================================================================
+   ẢNH NỀN CÁC PHẦN – TRANG CHI TIẾT LÀNG NGHỀ
+   Màu/độ sáng: chỉnh biến --bg-* trong app/globals.css (không hard-code ở đây).
+
+   Thứ tự lớp (dưới → trên):
+     .img     ảnh, đã giảm sáng (--bg-brightness) + giảm bão hoà (--bg-saturate)
+     .tint    lớp phủ kem chung        ┐ cả hai nhân chung với --bg-tint-opacity
+     .scrim   lớp kem sau vùng chữ     ┘ (tăng lên nếu chữ khó đọc, giảm nếu ảnh ngả vàng)
+     ::before mép trên/dưới tan vào --bg-fade (be trung tính ấm), riêng phần gợi ý tối dần xuống footer
+     ::after  hạt nhiễu (--bg-grain-opacity)
+   ===================================================================== */
+
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--bg-fade); /* màu chờ trong lúc tải ảnh */
+}
+
+/* Lớp ảnh: tràn 160px trên/dưới để parallax không lộ mép */
+.img {
+  position: absolute;
+  inset: -160px 0;
+  background-image: var(--bg-img, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(var(--bg-brightness)) saturate(var(--bg-saturate)) sepia(var(--bg-sepia));
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.ready { opacity: 1; }
+.moving { will-change: transform; }
+
+.tint,
+.scrim {
+  position: absolute;
+  inset: 0;
+}
+.tint,
+.scrim { opacity: var(--bg-tint-opacity); }
+
+/* Mép trên/dưới: tan dần vào be trung tính --bg-fade. Ngay tại mép vẫn đặc 100%
+   để hai section nối nhau không có vết cắt; dải tan được thu ngắn lại. */
+.root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, var(--bg-fade) 0, color-mix(in srgb, var(--bg-fade) 35%, transparent) 24px, transparent 70px),
+    linear-gradient(to top, var(--bg-fade) 0, color-mix(in srgb, var(--bg-fade) 35%, transparent) 30px, transparent 90px);
+}
+
+/* Hạt nhiễu rất nhẹ */
+.root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: var(--bg-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* ---------- Hero nghệ nhân ----------
+   Chữ nằm ở cột PHẢI (ảnh vòm bên trái) → phủ chung nhạt dần sang trái,
+   lớp kem sau chữ chỉ ở nửa phải. */
+.hero .tint {
+  background: linear-gradient(
+    to left,
+    var(--bg-overlay) 0%,
+    var(--bg-overlay) 50%,
+    color-mix(in srgb, var(--bg-overlay) 60%, transparent) 100%
+  );
+}
+.hero .scrim {
+  background: linear-gradient(to left, var(--bg-text-scrim) 0%, var(--bg-text-scrim) 52%, transparent 74%);
+}
+
+/* ---------- Cuốn sách ----------
+   Phủ đều mức vừa + quầng sáng mềm sau cuốn sách; dải đậm ở đáy cho chấm trang / nút âm thanh. */
+.book .tint {
+  background:
+    radial-gradient(ellipse 46% 42% at 50% 46%, color-mix(in srgb, var(--bg-fade) 60%, transparent), transparent 72%),
+    color-mix(in srgb, var(--bg-overlay) 82%, transparent);
+}
+.book .scrim {
+  background: linear-gradient(to bottom, transparent calc(100% - 190px), var(--bg-overlay-strong) calc(100% - 70px));
+}
+
+/* ---------- Bước vào làng nghề ----------
+   Phủ dày hơn; lớp kem sau tiêu đề. Thẻ bên dưới có nền riêng. */
+.materials .tint {
+  background: color-mix(in srgb, var(--bg-overlay-strong) 72%, transparent);
+}
+.materials .scrim {
+  background: linear-gradient(to bottom, var(--bg-text-scrim) 0, var(--bg-text-scrim) 200px, transparent 300px);
+}
+
+/* ---------- Làng nghề gợi ý ----------
+   Kem ở phần tiêu đề, tối dần về phía footer. */
+.suggested .tint {
+  background: linear-gradient(
+    to bottom,
+    var(--bg-overlay-strong) 0%,
+    var(--bg-overlay) 45%,
+    color-mix(in srgb, var(--bg-overlay) 50%, transparent) 80%
+  );
+}
+.suggested .scrim {
+  background: linear-gradient(to bottom, var(--bg-text-scrim) 0, var(--bg-text-scrim) 150px, transparent 240px);
+}
+.suggested::before {
+  background:
+    linear-gradient(to bottom, var(--bg-fade) 0, color-mix(in srgb, var(--bg-fade) 35%, transparent) 24px, transparent 70px),
+    linear-gradient(to bottom, transparent 55%, color-mix(in srgb, var(--bg-footer-tone) 92%, transparent) 100%);
+}
+
+/* ---------- Điện thoại ---------- */
+@media (max-width: 767px) {
+  .img {
+    inset: 0;
+    background-image: var(--bg-img-m, var(--bg-img, none));
+  }
+  /* giữ phần xưởng/kệ ván khắc (nằm bên phải ảnh) trong khung */
+  .hero .img { background-position: 72% center; }
+
+  /* chữ xếp dưới ảnh vòm, toàn chiều ngang */
+  .hero .tint { background: var(--bg-overlay); }
+  .hero .scrim {
+    background: linear-gradient(to bottom, transparent 0, transparent 38%, var(--bg-text-scrim) 52%);
+  }
+
+  /* overlay đậm thêm ~10% */
+  .scrim::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bg-fade);
+    opacity: 0.1;
+  }
+  .suggested .scrim::after { bottom: 30%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img { transition: none; }
+}

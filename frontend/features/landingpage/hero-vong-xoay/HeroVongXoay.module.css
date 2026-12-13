@@ -1,0 +1,237 @@
+/* =====================================================================
+   SECTION VÒNG XOAY – TRANG CHỦ (hiện sau danh sách card làng nghề)
+   Ảnh:        public/trang-chu-hero/
+   Component:  features/landingpage/hero-vong-xoay/HeroVongXoay.tsx
+   Mọi selector nằm dưới .hero nên không ảnh hưởng trang khác.
+   ===================================================================== */
+
+/* Khung ngoài: để dùng đơn vị cqw (theo bề ngang section, không theo màn hình) */
+.vo {
+  container-type: inline-size;
+}
+
+/* ============ BIẾN CHỈNH TAY ============ */
+.hero {
+  --ring: 50cqw;                     /* đường kính vòng (cqw = % bề ngang section) */
+  --ring-y: 47%;                     /* tâm vòng theo chiều dọc section */
+  --hole: 0.25;                      /* lỗ giữa / đường kính vòng */
+  --nen: #ebe6dc;
+  --xanh: #2f5d34;
+  --quay: 90s;                       /* thời gian 1 vòng xoay */
+
+  position: relative;
+  /* rộng bằng container của trang (khớp với list card làng phía trên) */
+  width: 100%;
+  /* đúng tỉ lệ ảnh nền 16:9 để nền và dải sản phẩm không bị cắt */
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  background: var(--nen);
+  isolation: isolate;
+}
+
+.lop {
+  position: absolute;
+  pointer-events: none;
+}
+
+.khung {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.anh {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.anhPhu {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* ============ CÁC LỚP (dưới -> trên) ============ */
+
+/* Lớp 1: nền. Dư 8px mỗi cạnh để parallax không lộ mép */
+.bg {
+  inset: -8px;
+  z-index: 0;
+}
+
+/* Lớp 2: vầng sáng sau vòng */
+.vangSang {
+  z-index: 1;
+  left: 50%;
+  top: var(--ring-y);
+  width: calc(var(--ring) * 0.9);
+  aspect-ratio: 1;
+  margin-left: calc(var(--ring) * -0.45);
+  margin-top: calc(var(--ring) * -0.45);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 235, 0.95) 0%,
+    rgba(252, 241, 210, 0.75) calc(var(--hole) * 70%),
+    rgba(245, 228, 185, 0.35) 45%,
+    rgba(240, 225, 190, 0) 70%
+  );
+  animation: tho 7s ease-in-out infinite alternate;
+}
+
+@keyframes tho {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+/* Lớp 3: vòng. Mỗi tầng giữ một transform riêng:
+   .vongViTri (căn giữa) > [parallax] > .vongVao (phóng khi vào) > .vong (xoay) */
+.vongViTri {
+  z-index: 2;
+  left: 50%;
+  top: var(--ring-y);
+  width: var(--ring);
+  height: var(--ring);
+  margin-left: calc(var(--ring) / -2);
+  margin-top: calc(var(--ring) / -2);
+}
+
+.vongVao {
+  width: 100%;
+  height: 100%;
+}
+
+.vong {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: xoay var(--quay) linear infinite;
+  will-change: transform;
+}
+
+@keyframes xoay {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Lớp 4: dải sản phẩm phía trước – khớp với nền (cùng cover + center bottom) */
+.truoc {
+  inset: -8px;
+  z-index: 3;
+}
+
+.px {
+  will-change: transform;
+}
+
+/* ============ GẮN LIỀN SECTION BÊN DƯỚI ============
+   Khung bo góc/viền do lớp bọc ngoài đảm nhận */
+.hero.noiTiep {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+/* dải sản phẩm mờ dần vào nền giấy #ebe6dc của section bên dưới */
+.moDuoi {
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14%;
+  background: linear-gradient(to bottom, rgba(235, 230, 220, 0), #ebe6dc 92%);
+}
+
+/* ============ NỘI DUNG GIỮA VÒNG ============ */
+.giua {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: var(--ring-y);
+  width: calc(var(--ring) * var(--hole) * 0.82);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  position: relative;
+  width: 72%;
+  height: 72%;
+}
+
+/* ============ HIỆU ỨNG KHI CUỘN TỚI ============
+   Trạng thái mặc định = trạng thái cuối. .cho (chưa tới) -> .vao (chạy hiệu ứng) */
+.cho .bg .anh,
+.cho .vongVao,
+.cho .truoc .anh,
+.cho .giua > * {
+  opacity: 0;
+}
+
+.vao .bg .anh { animation: hien 1.4s ease both; }
+.vao .vongVao { animation: phong 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+.vao .truoc .anh { animation: truot 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both; }
+.vao .giua > * { animation: hien 1.2s ease 0.9s both; }
+
+@keyframes hien {
+  from { opacity: 0; }
+}
+
+@keyframes phong {
+  from { opacity: 0; transform: scale(0.92); }
+}
+
+@keyframes truot {
+  from { opacity: 0; transform: translateY(6%); }
+}
+
+/* ============ RESPONSIVE: màn dọc < 768px ============ */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero {
+    --ring: 96cqw;
+    --ring-y: 40%;
+    aspect-ratio: auto;
+    height: 150cqw;
+    min-height: 480px;
+  }
+
+  /* dải phía trước rộng 170%, căn giữa, giữ tỉ lệ, bám đáy */
+  .truoc {
+    inset: auto;
+    left: 50%;
+    bottom: 0;
+    width: 170%;
+    margin-left: -85%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .truoc .anhPhu {
+    object-fit: contain;
+  }
+}
+
+/* ============ GIẢM CHUYỂN ĐỘNG ============ */
+@media (prefers-reduced-motion: reduce) {
+  .vong,
+  .vangSang,
+  .vao .bg .anh,
+  .vao .vongVao,
+  .vao .truoc .anh,
+  .vao .giua > * {
+    animation: none;
+  }
+
+  .cho .bg .anh,
+  .cho .vongVao,
+  .cho .truoc .anh,
+  .cho .giua > * {
+    opacity: 1;
+  }
+}

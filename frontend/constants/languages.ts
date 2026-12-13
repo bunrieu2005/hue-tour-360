@@ -19,10 +19,5 @@ export const LANG_OPTIONS = [
     label: '日本語',
     sub: '日本語',
   },
-  {
-    code: 'sign' as Language,
-    shortLabel: 'Ký hiệu',
-    label: 'Ngôn ngữ ký hiệu',
-    sub: 'Sign Language',
-  },
+  
 ];

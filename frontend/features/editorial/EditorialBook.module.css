@@ -1,0 +1,260 @@
+/*
+ * HueCraft – Heritage Editorial Book
+ * Toàn bộ quy tắc đều nằm dưới .book nên không rò rỉ sang trang khác.
+ *
+ * globals.css đang ép `* { font-family: … !important }` và `button, a[href] { … !important }`.
+ * Ở đây: mọi phần tử con kế thừa font từ cha (độ ưu tiên cao hơn quy tắc toàn cục),
+ * còn các lớp .fDisplay / .fSerif / .fUi dùng `[class]` để vượt cả `.book a[href]`.
+ */
+
+.book {
+  --ink: #21150f;
+  --wood: #68432c;
+  --gold: #d4aa59;
+  --paper: #f4ebdd;
+  --ivory: #fff9ef;
+
+  position: relative;
+  isolation: isolate;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--book-body), 'Lora', Georgia, serif !important;
+  font-size: 16px;
+  overflow-x: clip;
+}
+
+.book *,
+.book *::before,
+.book *::after {
+  font-family: inherit !important;
+}
+
+.book a[href],
+.book button,
+.book [role='button'],
+.book input {
+  font-family: inherit !important;
+}
+
+.book .fDisplay[class] {
+  font-family: var(--book-display), 'Playfair Display', Georgia, serif !important;
+}
+
+.book .fSerif[class] {
+  font-family: var(--book-serif), 'Cormorant Garamond', Georgia, serif !important;
+}
+
+.book .fUi[class] {
+  font-family: var(--font-be-vietnam-pro), 'Be Vietnam Pro', system-ui, sans-serif !important;
+}
+
+/* ——— Nền giấy & nền mực ——— */
+
+.paper {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 249, 239, 0.9), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(104, 67, 44, 0.07), transparent 50%);
+}
+
+.ink {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(ellipse at 80% 0%, rgba(212, 170, 89, 0.12), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(104, 67, 44, 0.35), transparent 55%);
+  color: var(--ivory);
+}
+
+/* ——— Chi tiết chữ ——— */
+
+.book h2,
+.book h3 {
+  text-wrap: balance;
+}
+
+.book p {
+  text-wrap: pretty;
+}
+
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--book-display), Georgia, serif !important;
+  font-weight: 800;
+  font-size: 4.6em;
+  line-height: 0.82;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--wood);
+}
+
+.ink .dropcap::first-letter {
+  color: var(--gold);
+}
+
+.outlineNumber {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(104, 67, 44, 0.45);
+}
+
+.ink .outlineNumber {
+  -webkit-text-stroke-color: rgba(212, 170, 89, 0.55);
+}
+
+/* Hoa văn ngăn cách: đường mảnh — hình thoi — đường mảnh (gợi viền hoa văn cung đình, tiết chế) */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--gold);
+}
+
+.ornament::before,
+.ornament::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, currentColor 30%, currentColor 70%, transparent);
+  opacity: 0.6;
+}
+
+/* ——— Chương ——— */
+
+.chapter {
+  scroll-margin-top: 140px;
+}
+
+@media (min-width: 1024px) {
+  .chapter {
+    scroll-margin-top: 100px;
+  }
+}
+
+.chapter:focus {
+  outline: none;
+}
+
+.book :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Các vùng được focus bằng lập trình khi chuyển chương — không cần viền focus */
+.book .chapter:focus-visible,
+.book .chapter:focus {
+  outline: none;
+}
+
+/* ——— Ảnh ——— */
+
+.figureImage {
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 900ms ease;
+}
+
+@media (hover: hover) {
+  .figureFrame:hover .figureImage {
+    transform: scale(1.025);
+  }
+}
+
+/* ——— Bài viết HTML có sẵn (historyHtml) ——— */
+
+.articleHtml {
+  max-width: 68ch;
+  font-size: 1.075rem;
+  line-height: 1.85;
+  color: rgba(33, 21, 15, 0.86);
+}
+
+.articleHtml h3 {
+  font-family: var(--book-display), Georgia, serif !important;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 2.5rem 0 1rem;
+}
+
+.articleHtml p {
+  margin: 0 0 1.1rem;
+}
+
+.articleHtml figure {
+  margin: 2rem 0;
+}
+
+.articleHtml img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ——— Thanh trượt audio ——— */
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--gold) 0%,
+    var(--gold) var(--progress, 0%),
+    rgba(255, 249, 239, 0.2) var(--progress, 0%)
+  );
+}
+
+.range::-moz-range-track {
+  height: 2px;
+  background: rgba(255, 249, 239, 0.2);
+}
+
+.range::-moz-range-progress {
+  height: 2px;
+  background: var(--gold);
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+}
+
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+}
+
+.noScrollbar {
+  scrollbar-width: none;
+}
+
+.noScrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.verticalText {
+  writing-mode: vertical-rl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book *,
+  .book *::before,
+  .book *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
