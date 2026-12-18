@@ -3,6 +3,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ProgressProvider } from "@/context/ProgressContext";
 import { Toaster } from "sonner";
+import Script from "next/script";
 import ChatBox from "@/components/AITourGuide/ChatBox";
 import {
     Alex_Brush,
@@ -107,6 +108,20 @@ export default function RootLayout({
                 <Toaster position="top-right" richColors />
             </ProgressProvider>
         </LanguageProvider>
+
+        {/* Google Analytics 4 */}
+        <Script
+            src="https://www.googletagmanager.com/gtag/js?id=G-Q1B2TTCJVW"
+            strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+            {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-Q1B2TTCJVW');
+            `}
+        </Script>
         </body>
         </html>
     );
