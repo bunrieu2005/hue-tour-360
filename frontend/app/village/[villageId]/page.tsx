@@ -11,9 +11,10 @@ export async function generateMetadata({ params }: VillagePageProps): Promise<Me
   const { villageId } = await params;
   const village = villages.find((v) => v.id === villageId);
   const book = getVillageEditorial(villageId);
-  if (!village || !book) return { title: "HueCraft" };
+  if (!village || !book) return { title: { absolute: "HueCraft" } };
 
-  const title = `${book.artisan.name} – ${village.name.vi} | HueCraft`;
+  // Tên làng đứng đầu + cụm "làng nghề Huế" để khớp từ khóa tìm kiếm; " | HueCraft" do template ở layout thêm vào
+  const title = `${village.name.vi} – Làng nghề Huế | ${book.artisan.name}`;
   const description = village.description.vi;
   const image = book.artisan.portrait?.src;
 

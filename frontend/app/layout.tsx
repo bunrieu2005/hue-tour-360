@@ -82,9 +82,65 @@ const beVietnamPro = Be_Vietnam_Pro({
     display: "swap",
 });
 
+const SITE_URL = "https://huecraft.vn";
+const SITE_TITLE = "HueCraft – Khám phá làng nghề Huế qua tour 360°";
+const SITE_DESCRIPTION =
+    "Khám phá làng nghề Huế truyền thống: tranh làng Sình, hoa giấy Thanh Tiên, hương Thủy Xuân, nón lá, gốm Phước Tích, dệt Zèng A Lưới – qua tour thực tế ảo 360° và câu chuyện nghệ nhân.";
+
 export const metadata: Metadata = {
-    title: "HueCraft",
-    description: "HueCraft đưa bạn khám phá các làng nghề truyền thống hơn 400 năm lịch sử tại Cố đô Huế qua trải nghiệm thực tế ảo 360° sống động.",
+    metadataBase: new URL(SITE_URL),
+    title: {
+        default: SITE_TITLE,
+        template: "%s | HueCraft",
+    },
+    description: SITE_DESCRIPTION,
+    keywords: [
+        "làng nghề Huế",
+        "làng nghề truyền thống Huế",
+        "du lịch làng nghề Huế",
+        "tour 360 Huế",
+        "tranh làng Sình",
+        "hoa giấy Thanh Tiên",
+        "làng hương Thủy Xuân",
+        "nón lá Huế",
+        "gốm Phước Tích",
+        "dệt Zèng A Lưới",
+    ],
+    applicationName: "HueCraft",
+    openGraph: {
+        type: "website",
+        url: SITE_URL,
+        siteName: "HueCraft",
+        locale: "vi_VN",
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+    },
+    robots: { index: true, follow: true },
+};
+
+// Dữ liệu cấu trúc (schema.org) giúp Google hiểu trang về du lịch làng nghề Huế
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            url: SITE_URL,
+            name: "HueCraft",
+            alternateName: "HueCraft – Làng nghề Huế",
+            description: SITE_DESCRIPTION,
+            inLanguage: "vi-VN",
+        },
+        {
+            "@type": "TouristDestination",
+            "@id": `${SITE_URL}/#destination`,
+            name: "Làng nghề truyền thống Huế",
+            description: SITE_DESCRIPTION,
+            url: SITE_URL,
+            touristType: ["Du lịch văn hóa", "Du lịch làng nghề"],
+            containedInPlace: { "@type": "City", name: "Huế", addressCountry: "VN" },
+        },
+    ],
 };
 
 export default function RootLayout({
@@ -108,6 +164,11 @@ export default function RootLayout({
                 <Toaster position="top-right" richColors />
             </ProgressProvider>
         </LanguageProvider>
+
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
 
         {/* Google Analytics 4 */}
         <Script
