@@ -1,7 +1,7 @@
 /**
  * DỮ LIỆU TRANG CHO CUỐN SÁCH CÂU CHUYỆN LÀNG NGHỀ
  *
- * Ưu tiên `village.storyPages` (nếu sau này thêm vào data/villages.ts).
+ * Ưu tiên `village.storyPages` (vd Làng Sình: data/storybook/sinhStoryPages.ts).
  * Nếu chưa có, dựng tự động từ nội dung sẵn có: historyHtml → history → process.
  * Không tự bịa nội dung: mọi chữ đều lấy từ dữ liệu làng.
  */
@@ -18,6 +18,10 @@ export interface StoryPageInput {
   text: LocalText;
   image?: string;
   imageCaption?: LocalText;
+  /** [rộng, cao] của ảnh, để giữ chỗ đúng tỉ lệ khi ảnh đang tải. Mặc định khổ ngang 3:2. */
+  imageSize?: [number, number];
+  /** Ảnh thứ hai cùng chủ đề, cùng khổ với ảnh đầu: khổ ngang xếp trên dưới, khổ dọc xếp cạnh nhau. */
+  secondImage?: { src: string; alt: LocalText; size?: [number, number] };
 }
 
 /** Trang đã xử lý ngôn ngữ + ảnh, sẵn sàng hiển thị. */
@@ -26,6 +30,8 @@ export interface StoryPage {
   text: string;
   image?: string;
   imageCaption?: string;
+  imageSize?: [number, number];
+  secondImage?: { src: string; alt: string; size?: [number, number] };
 }
 
 const MAX_CHARS = 560;
@@ -102,9 +108,9 @@ function paginate(paragraphs: string[]): string[] {
 }
 
 export function buildStoryPages(village: Village, lang: Lang): StoryPage[] {
-  const custom = (village as Village & { storyPages?: StoryPageInput[] }).storyPages;
+  const custom = village.storyPages;
   const L = LABELS[lang];
-  let raw: { title: string; text: string; image?: string; imageCaption?: string }[] = [];
+  let raw: StoryPage[] = [];
 
   if (custom?.length) {
     raw = custom.map((p) => ({
@@ -112,6 +118,8 @@ export function buildStoryPages(village: Village, lang: Lang): StoryPage[] {
       text: resolve(p.text, lang),
       image: p.image,
       imageCaption: p.imageCaption ? resolve(p.imageCaption, lang) : undefined,
+      imageSize: p.imageSize,
+      secondImage: p.secondImage && { ...p.secondImage, alt: resolve(p.secondImage.alt, lang) },
     }));
   } else {
     const html = (lang === 'en' ? village.historyHtml?.en : undefined) || (lang === 'vi' ? village.historyHtml?.vi : undefined);

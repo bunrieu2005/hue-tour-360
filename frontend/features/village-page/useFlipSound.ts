@@ -18,7 +18,7 @@
  * Lật dồn dập: tối đa 2 tiếng cùng lúc, tiếng cũ nhỏ dần trong 80 ms khi có tiếng mới.
  * Kéo tay (drag): nhấc + bay theo tốc độ kéo; thả tay hoàn tất → tiếng đáp; trang quay lại → tiếng nhẹ.
  *
- * AudioContext chỉ tạo/resume khi người dùng thao tác. Không phát khi tab ẩn.
+ * AudioContext chỉ tạo khi người dùng rê chuột vào sổ hoặc mở sổ, resume khi lật. Không phát khi tab ẩn.
  * Lựa chọn bật/tắt lưu ở localStorage (mặc định bật).
  */
 
@@ -256,6 +256,23 @@ export function useFlipSound(preload: boolean) {
     });
   }, [preload]);
 
+  /* ---------- tổng hợp sẵn tiếng giấy lúc rảnh, mỗi lượt một biến thể ----------
+     (làm một lần ngay khi lật sẽ chặn giao diện ~100 ms, trang bị khựng) */
+  useEffect(() => {
+    if (!preload || !enabled) return;
+    const offline = new OfflineAudioContext(1, 1, 44100);
+    let timer = 0;
+    const step = () => {
+      const pool = (synthRef.current ??= { forward: [], backward: [] });
+      const dir = pool.forward.length <= pool.backward.length ? 'forward' : 'backward';
+      if (pool[dir].length >= SYNTH_VARIANTS) return;
+      pool[dir].push(synthVariant(offline, dir === 'backward'));
+      timer = window.setTimeout(step, 60);
+    };
+    timer = window.setTimeout(step, 200);
+    return () => window.clearTimeout(timer);
+  }, [preload, enabled]);
+
   useEffect(
     () => () => {
       void ctxRef.current?.close().catch(() => undefined);
@@ -272,12 +289,10 @@ export function useFlipSound(preload: boolean) {
     const ctx = ctxRef.current ?? (ctxRef.current = new Ctor());
     if (ctx.state === 'suspended') void ctx.resume();
 
-    if (!synthRef.current) {
-      synthRef.current = {
-        forward: Array.from({ length: SYNTH_VARIANTS }, () => synthVariant(ctx, false)),
-        backward: Array.from({ length: SYNTH_VARIANTS }, () => synthVariant(ctx, true)),
-      };
-    }
+    // thường đã có sẵn; bấm quá nhanh thì chỉ tạo đủ một tiếng mỗi hướng
+    const pool = (synthRef.current ??= { forward: [], backward: [] });
+    if (!pool.forward.length) pool.forward.push(synthVariant(ctx, false));
+    if (!pool.backward.length) pool.backward.push(synthVariant(ctx, true));
     // giải mã file (nếu có) một lần, chạy nền
     if (!decodedRef.current && (rawRef.current.forward.length || rawRef.current.backward.length)) {
       decodedRef.current = true;
@@ -377,7 +392,7 @@ export function useFlipSound(preload: boolean) {
         const files = filesRef.current[dir];
         const buffer = files.length
           ? files[pickIndex(dir, files.length)]
-          : synthRef.current[dir][pickIndex(dir, SYNTH_VARIANTS)].full;
+          : synthRef.current[dir][pickIndex(dir, synthRef.current[dir].length)].full;
         voice(ctx, buffer, dir);
       } catch {
         /* âm thanh là phụ: không bao giờ làm hỏng việc lật trang */
@@ -394,7 +409,7 @@ export function useFlipSound(preload: boolean) {
         const ctx = getCtx();
         if (!ctx || !synthRef.current) return noop;
         const dir = direction === 1 ? 'forward' : 'backward';
-        const set = synthRef.current[dir][pickIndex(dir, SYNTH_VARIANTS)];
+        const set = synthRef.current[dir][pickIndex(dir, synthRef.current[dir].length)];
         voice(ctx, set.lift, dir, { delay: 0 });
         let whooshed = false;
         return {
@@ -417,5 +432,8 @@ export function useFlipSound(preload: boolean) {
     [getCtx, voice]
   );
 
-  return { enabled, toggle, play, startDrag };
+  /** Chuẩn bị AudioContext trước lần lật đầu (rê chuột vào sổ / vừa mở sổ); lần lật sẽ resume. */
+  const prime = useCallback(() => void getCtx(), [getCtx]);
+
+  return { enabled, toggle, prime, play, startDrag };
 }

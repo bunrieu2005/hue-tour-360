@@ -16,24 +16,187 @@
 
 .stage {
   --board: 10px;          /* độ dày viền bìa */
-  --flip: 650ms;          /* thời gian lật */
+  --flip: 760ms;          /* thời gian lật */
+  --ease: cubic-bezier(0.42, 0.02, 0.2, 1); /* nhấc nhẹ, đáp êm */
   --arrow: 44px;
   position: relative;
   width: 100%;
-  max-width: 1000px;
   margin: 0 auto;
   padding: 0 calc(var(--arrow) / 2 + 6px);
   container-type: inline-size;
   touch-action: pan-y;    /* cuộn dọc đi qua bình thường, vuốt ngang để lật */
 }
 
+/* ---------- 0a. Sổ đóng đặt trên trang ---------- */
+.closedBook {
+  position: relative;
+  /* chừa chỗ cho navbar phía trên và nút "Mở sổ" phía dưới */
+  width: min(430px, 100%, max(280px, calc((100svh - 210px) * 0.76)));
+  aspect-ratio: 0.76;
+  margin: 0 auto;
+  border-radius: 6px 12px 12px 6px;
+  box-shadow:
+    3px 3px 0 var(--book-paper-edge),
+    6px 6px 0 var(--book-cover),
+    0 30px 40px -20px color-mix(in srgb, var(--book-shadow) 75%, transparent);
+  transition: transform 0.35s ease;
+}
+.closedBook .paper { border-radius: inherit; }
+/* chữ trên bìa co theo bề rộng cuốn sổ */
+.closedBook .inner { container-type: inline-size; padding: 7% 8% 5%; }
+.closedBook .label { font-size: clamp(8px, 2.7cqw, 11px); letter-spacing: 0.16em; white-space: nowrap; }
+.stage .closedBook .coverName { font-size: min(11cqw, 2.9rem); margin-top: 10px; }
+/* đường gáy dập chìm */
+.closedBook::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 26px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent 60%, color-mix(in srgb, var(--book-shadow) 45%, transparent) 80%, transparent);
+}
+.closedBook:hover { transform: translateY(-6px) rotate(-0.6deg); }
+.openArea {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+.stage .openBtn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  margin: 34px auto 0;
+  padding: 0 26px;
+  border: 1px solid var(--book-accent);
+  border-radius: 999px;
+  background: var(--book-cover);
+  color: var(--book-paper);
+  font-family: var(--font-be-vietnam-pro), 'Segoe UI', system-ui, sans-serif !important;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.stage .openBtn:hover { transform: translateY(-2px); }
+
+/* ---------- 0b. Sổ mở toàn màn hình (<dialog>) ---------- */
+.reader,
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  background: transparent;
+}
+.reader[open],
+.lightbox[open] {
+  display: flex;
+  animation: rise 0.35s ease-out;
+}
+.reader::backdrop {
+  background: color-mix(in srgb, var(--book-shadow, #2a1a10) 62%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: fade 0.35s ease-out;
+}
+.lightbox::backdrop {
+  background: color-mix(in srgb, var(--book-shadow, #2a1a10) 78%, #000);
+  opacity: 0.94;
+}
+@keyframes rise { from { opacity: 0; transform: scale(0.95); } }
+
+.readerStage {
+  --bw: min(calc(100vw - 112px), 1560px);
+  --bh: min(calc(100dvh - 84px), calc(var(--bw) / 1.5));
+  width: var(--bw);
+  margin: auto;
+  padding: 0;
+}
+.readerStage .book {
+  height: var(--bh);
+  aspect-ratio: auto;
+}
+.readerStage .controls { margin-top: 12px; }
+/* nền tối phía sau: chấm và loa đổi sang màu giấy */
+.readerStage .dot::before { background: color-mix(in srgb, var(--book-paper) 45%, transparent); }
+.readerStage .dot:hover::before { background: var(--book-paper); }
+.readerStage .dotActive::before { background: var(--book-accent); }
+.readerStage .sound { color: var(--book-paper); }
+/* chữ co theo cả chiều cao để vừa trang trên laptop thấp */
+.readerStage .text p { font-size: clamp(13px, min(1.55cqw, 2.55dvh), 24px); }
+.readerStage .title { font-size: clamp(1.15rem, min(2.6cqw, 4.6dvh), 2.1rem); }
+
+.close {
+  position: fixed;
+  z-index: 10;
+  top: 8px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--book-paper) 45%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--book-shadow) 70%, transparent);
+  color: var(--book-paper);
+  cursor: pointer;
+}
+.close:hover { background: var(--book-cover); }
+
+/* ảnh tải sẵn: có trong trang nhưng không nhìn thấy */
+.preload {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- 0c. Ảnh phóng to ---------- */
+.zoomable { cursor: zoom-in; transition: transform 0.25s ease; }
+.zoomable:hover { transform: scale(1.012); }
+.lightbox { cursor: zoom-out; }
+.zoomFigure {
+  margin: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.zoomImg {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 84px);
+  border-radius: 4px;
+}
+.lightbox .zoomCaption {
+  font-family: var(--font-lora), Georgia, serif !important;
+  font-style: italic;
+  font-size: 15px;
+  text-align: center;
+  color: var(--book-paper);
+}
+
 /* ---------- 1. Khối sách ---------- */
 .book {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1.8;
   perspective: 2000px;
-  transition: transform var(--flip) ease-in-out;
+  transition: transform var(--flip) var(--ease);
 }
 
 /* sách đóng: dời nửa đang hiện vào giữa */
@@ -65,7 +228,7 @@
   width: 50%;
   background: var(--book-cover);
   box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--book-shadow) 60%, transparent);
-  transition: opacity var(--flip) ease-in-out;
+  transition: opacity var(--flip) var(--ease);
 }
 .sideLeft {
   left: 0;
@@ -161,7 +324,7 @@
     color-mix(in srgb, var(--book-shadow) 20%, transparent) 54%,
     transparent
   );
-  transition: opacity var(--flip) ease-in-out;
+  transition: opacity var(--flip) var(--ease);
 }
 .gutterHidden { opacity: 0; }
 
@@ -191,8 +354,8 @@
   transform-style: preserve-3d;
   will-change: transform;
 }
-.leafFwd { animation: flipFwd var(--flip) ease-in-out forwards; }
-.leafBack { animation: flipBack var(--flip) ease-in-out forwards; }
+.leafFwd { animation: flipFwd var(--flip) var(--ease) forwards; }
+.leafBack { animation: flipBack var(--flip) var(--ease) forwards; }
 
 @keyframes flipFwd {
   from { transform: rotateY(0deg); }
@@ -222,7 +385,7 @@
     color-mix(in srgb, var(--book-shadow) 34%, transparent),
     color-mix(in srgb, var(--book-shadow) 8%, transparent)
   );
-  animation: shade var(--flip) ease-in-out forwards;
+  animation: shade var(--flip) var(--ease) forwards;
 }
 @keyframes shade {
   0% { opacity: 0; }
@@ -252,23 +415,79 @@
 }
 .paperCover .label { color: var(--book-accent); }
 
-/* trang trái: ảnh viền trắng ngà mỏng, bóng nhẹ, không xoay */
+/* trang trái: ảnh + chú thích thành một khối, căn giữa trang */
+.figure {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ảnh giữ nguyên tỉ lệ gốc, không cắt; viền trắng ngà mỏng ôm sát ảnh */
 .photo {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photoImg {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  border: clamp(4px, 0.6cqw, 8px) solid var(--book-paper);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--book-ink) 12%, transparent),
+    0 12px 20px -12px color-mix(in srgb, var(--book-shadow) 55%, transparent);
+}
+
+/* trang có 2 ảnh cùng chủ đề: khổ ngang xếp trên dưới, khổ dọc xếp cạnh nhau */
+.pair {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2cqw, 14px);
+}
+.pairRow { flex-direction: row; }
+.pairRow .photo {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* trang bản đồ: Google Maps nhúng, phủ hết trang */
+.map {
   position: relative;
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  border: clamp(4px, 0.7cqw, 7px) solid var(--book-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--book-ink) 16%, transparent);
+  border-radius: 8px;
   background: var(--book-paper-edge);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--book-ink) 12%, transparent),
-    0 10px 18px -12px color-mix(in srgb, var(--book-shadow) 55%, transparent);
+  box-shadow: 0 12px 20px -14px color-mix(in srgb, var(--book-shadow) 55%, transparent);
 }
-.photoImg { object-fit: cover; }
-
-.empty {
+.map iframe {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.mapWait { color: var(--book-accent); }
+
+.empty {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: var(--book-paper-edge);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -277,7 +496,7 @@
   font-size: 13px;
   color: var(--book-muted);
 }
-.paperCover .empty { color: color-mix(in srgb, var(--book-paper) 70%, transparent); }
+.paperCover .empty { background: none; color: color-mix(in srgb, var(--book-paper) 70%, transparent); }
 
 .stage .caption {
   flex-shrink: 0;
@@ -332,32 +551,57 @@
 }
 .stage .text p {
   margin: 0;
-  font-size: clamp(13px, 1.6cqw, 17px);
-  line-height: 1.8;
+  font-size: clamp(13px, 1.5cqw, 19px);
+  line-height: 1.75;
   color: var(--book-ink);
 }
 .stage .text p + p { margin-top: 0.75em; }
+.stage .text p + .step { margin-top: 0.15em; }
 
-.stage .meta {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 1em;
+/* thông tin tham quan: biểu tượng | nhãn | nội dung, ngăn bằng đường kẻ mảnh */
+.visit { margin: clamp(10px, 1.6cqw, 20px) 0 0; }
+.visitRow {
+  display: grid;
+  grid-template-columns: 20px minmax(84px, 24%) 1fr;
+  column-gap: 12px;
+  align-items: baseline;
+  padding: clamp(6px, 0.7cqw, 11px) 0;
+  border-top: 1px solid color-mix(in srgb, var(--book-ink) 12%, transparent);
 }
-.metaIcon {
-  flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-  margin-top: 0.35em;
+.visitRow:last-child { border-bottom: 1px solid color-mix(in srgb, var(--book-ink) 12%, transparent); }
+.visitIcon {
+  align-self: start;
+  width: 17px;
+  height: 17px;
+  margin-top: 0.2em;
   color: var(--book-accent);
+}
+.stage .visitRow dt {
+  font-family: var(--font-be-vietnam-pro), 'Segoe UI', system-ui, sans-serif !important;
+  font-size: clamp(11px, 1.05cqw, 13px);
+  font-weight: 600;
+  color: var(--book-muted);
+}
+.stage .visitRow dd {
+  margin: 0;
+  font-family: var(--font-lora), Georgia, serif !important;
+  font-size: clamp(13px, 1.3cqw, 16px);
+  line-height: 1.5;
+  color: var(--book-ink);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(12px, 1.6cqw, 20px);
 }
 
 .stage .link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 1.1em;
-  padding: 7px 12px;
+  min-height: 40px;
+  padding: 0 16px;
   border: 1px solid var(--book-accent);
   border-radius: 8px;
   font-family: var(--font-be-vietnam-pro), 'Segoe UI', system-ui, sans-serif !important;
@@ -367,7 +611,12 @@
   text-decoration: none;
   transition: opacity 0.2s;
 }
-.stage .link:hover { opacity: 0.7; }
+.stage .link:hover { opacity: 0.75; }
+.stage .linkPrimary {
+  border-color: var(--book-cover);
+  background: var(--book-cover);
+  color: var(--book-paper);
+}
 
 .stage .pageNo {
   flex-shrink: 0;
@@ -395,7 +644,8 @@
   line-height: 1.2;
   color: var(--book-paper);
 }
-.paperCover .photo { border-color: var(--book-accent); border-width: 1px; }
+.paperCover .photo { flex: 1; }
+.paperCover .photoImg { border: 1px solid var(--book-accent); }
 
 .backInner {
   align-items: center;
@@ -452,6 +702,10 @@
 .arrow:hover,
 .arrow:focus-visible { opacity: 1; }
 .arrow:focus-visible,
+.close:focus-visible,
+.zoomable:focus-visible,
+.openArea:focus-visible,
+.stage .openBtn:focus-visible,
 .dot:focus-visible,
 .sound:focus-visible,
 .stage .link:focus-visible,
@@ -563,15 +817,39 @@
 .singlePage .paper,
 .singlePage .inner { position: relative; inset: auto; }
 .singlePage .inner { padding: 20px 18px 14px; }
-.singlePage .photo { flex: none; aspect-ratio: 4 / 3; }
+.singlePage .figure,
+.singlePage .pair,
+.singlePage .pair:not(.pairRow) .photo,
+.singlePage .figure > .photo { flex: none; }
+.singlePage .map { flex: none; aspect-ratio: 1; }
 .singlePage .text { overflow: visible; }
 .singlePage .textInner { margin-block: 0; }
 .singleCover .inner { min-height: 440px; }
-.singleCover .photo { flex: 1; aspect-ratio: auto; }
+.singleCover .photoImg { max-height: 460px; }
+
+/* laptop màn hình thấp: thu gọn khoảng trống để đủ chỗ cho chữ */
+@media (min-width: 768px) and (max-height: 780px) {
+  .readerStage .inner { padding: 20px 34px 12px; }
+  .readerStage .rule { margin: 8px 0; }
+  .readerStage .text p { line-height: 1.6; }
+  .readerStage .visit { margin-top: 8px; }
+  .readerStage .visitRow { padding: 5px 0; }
+  .readerStage .visitRow dd { font-size: 14px; line-height: 1.4; }
+  .readerStage .actions { margin-top: 10px; }
+  .readerStage .pageNo { margin-top: 6px; }
+}
+
+/* máy tính bảng: trang hẹp nên cho sách cao hơn để đủ chỗ cho chữ */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .readerStage { --bh: min(calc(100dvh - 84px), calc(var(--bw) / 0.95)); }
+}
 
 @media (max-width: 767px) {
+  .readerStage { width: 100%; padding: 60px 14px 16px; }
+  .readerStage .book { height: auto; }
   .section { padding: 40px 16px 48px; }
-  .stage { --arrow: 44px; padding: 0; }
+  .stage { --arrow: 44px; }
+  .stage:not(.readerStage) { padding: 0; }
   .arrow { top: 150px; margin-top: 0; }
   .arrowPrev { left: -10px; }
   .arrowNext { right: -10px; }
@@ -588,9 +866,14 @@
   .book,
   .side,
   .gutter { transition: none; }
+  .reader[open],
+  .lightbox[open],
+  .reader::backdrop,
   .bounce,
   .slideNext,
   .slidePrev { animation: none; }
   .arrow,
+  .closedBook,
+  .zoomable,
   .dot::before { transition: none; }
 }

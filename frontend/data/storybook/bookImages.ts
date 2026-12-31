@@ -12,35 +12,12 @@
 import type { Village } from '@/data/villages';
 
 export const BOOK_IMAGES: Record<string, string[]> = {
-  'sinh-painting': [
-    '/tranhlangsinh-img/bao-lang-sinh-1.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.2.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.1.png',
-    '/tranhlangsinh-img/bao-lang-sinh-2.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.3.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.4.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.2.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.6.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.3.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.7.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.4.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.8.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.5.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.9.png',
-    '/tranhlangsinh-img/tranhlangsinh-vr2.1.10.png',
-  ],
-  'thanh-tien-paper-flower': [
-    '/hoagiaythanhtien-img/bao-hgtt1.png',
-    '/hoagiaythanhtien-img/bao-hgtt2.png',
-    '/hoagiaythanhtien-img/bao-hgtt3.png',
-  ],
-  'thuy-xuan-incense': [
-    '/huongthuyxuan-img/bao1-htx.png',
-    '/huongthuyxuan-img/bao2-htx.png',
-    '/huongthuyxuan-img/bao3-htx.png',
-  ],
+  // Làng Sình: ảnh khai báo cùng nội dung từng trang trong sinhStoryPages.ts
+  'sinh-painting': [],
+  // Làng hoa giấy Thanh Tiên: ảnh khai báo cùng nội dung từng trang trong thanhTienStoryPages.ts
+  'thanh-tien-paper-flower': [],
+  // Làng hương Thủy Xuân: ảnh khai báo cùng nội dung từng trang trong thuyXuanStoryPages.ts
+  'thuy-xuan-incense': [],
   'phuoc-tich-pottery': [
     '/gomphuoctich-img/bao-gpt1.png',
     '/gomphuoctich-img/bao-gpt2.png',

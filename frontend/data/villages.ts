@@ -1,3 +1,8 @@
+import { SINH_STORY_PAGES } from './storybook/sinhStoryPages';
+import { THANH_TIEN_STORY_PAGES } from './storybook/thanhTienStoryPages';
+import { THUY_XUAN_STORY_PAGES } from './storybook/thuyXuanStoryPages';
+import type { StoryPageInput } from './storybook/storyPages';
+
 export type ActivityType = 'painting' | 'sequencing' | 'incense' | 'crafting' | 'pottery' | 'weaving';
 
 export interface ArtisanProfile {
@@ -9,6 +14,12 @@ export interface ArtisanProfile {
   isFemale?: boolean;
 }
 
+export interface VisitInfoItem {
+  icon: 'people' | 'distance' | 'activity' | 'season';
+  label: { vi: string; en: string };
+  value: { vi: string; en: string };
+}
+
 export interface Village {
   id: string;
   name: { vi: string; en: string };
@@ -16,6 +27,8 @@ export interface Village {
   history: { vi: string; en: string };
   // Tùy chọn: nội dung lịch sử dạng HTML giàu định dạng (để chèn ảnh/tiêu đề như bài báo)
   historyHtml?: { vi?: string; en?: string };
+  /** Tùy chọn: nội dung từng trang của cuốn sổ câu chuyện (thay cho phần dựng tự động). */
+  storyPages?: StoryPageInput[];
   artisan: ArtisanProfile;
   workshopArtisans?: ArtisanProfile[];
   process: {
@@ -31,6 +44,10 @@ export interface Village {
   mapImage?: string;
   mapUrl?: string;
   address?: string;
+  /** Từ khóa đúng tên địa điểm trên Google Maps → trang bản đồ của sổ nhúng Google Maps thật thay cho mapImage. */
+  mapQuery?: string;
+  /** Tùy chọn: các dòng thông tin ở trang "Thông tin tham quan" của sổ. */
+  visitInfo?: VisitInfoItem[];
 }
 
 export interface Quiz {
@@ -56,8 +73,9 @@ export const villages: Village[] = [
   {
     id: 'sinh-painting',
     name: { vi: 'Làng Tranh Sình', en: 'Sinh Painting Village' },
-    description: { vi: 'Làng nghề tranh dân gian Sình nổi tiếng với nghệ thuật tô màu tranh truyền thống đặc sắc, đã được UNESCO ghi nhận là di sản phi vật thể đại diện nhân loại.', en: 'Sinh folk painting village is renowned for its traditional coloring art, recognized by UNESCO as Representative Intangible Cultural Heritage of Humanity.' },
-    history: { vi: 'Làng tranh Sình thuộc xã Phú Mậu, huyện Phú Vang, có lịch sử hơn 400 năm. Làng từng là nơi cung cấp tranh trang trí cho Hoàng cung triều Nguyễn. Tranh Sình thường được in bằng bản khắc gỗ rồi tô màu thủ công từ màu tự nhiên — đỏ từ gạch son, vàng từ nghệ, xanh từ lá cây. Đây là loại tranh thờ cúng, phổ biến trong các dịp lễ Tết và cầu an. Tháng 12 năm 2021, UNESCO ghi danh nghề tranh dân gian Sình vào danh sách Di sản văn hóa phi vật thể đại diện nhân loại.', en: 'Sinh painting village in Phu Mau commune, Phu Vang district has over 400 years of history. It once supplied decorative paintings for the Nguyen Dynasty Royal Court. Sinh paintings are printed from carved wooden blocks then hand-colored with natural pigments — red from cinnabar, yellow from turmeric, green from leaves. They are ritual paintings used during Tet and blessing ceremonies. In December 2021, UNESCO inscribed Sinh folk painting art on the Representative List of Intangible Cultural Heritage of Humanity.' },
+    description: { vi: 'Làng nghề tranh dân gian hơn 400 năm bên sông Hương, nổi tiếng với dòng tranh thờ cúng in từ mộc bản và tô màu bằng tay.', en: 'A folk painting village more than 400 years old beside the Perfume River, known for ritual pictures printed from woodblocks and coloured by hand.' },
+    history: { vi: 'Làng Sình, tên chữ là Lại Ân, nay thuộc phường Dương Nỗ, TP. Huế. Nghề làm tranh được cho là có hơn 400 năm, chủ yếu phục vụ thờ cúng trong lễ cầu an, giải hạn và dịp Tết. Tranh in nét viền từ mộc bản rồi tô màu bằng tay; màu xưa lấy từ cây cỏ, gạch non và tro bếp. Tranh làng Sình được công nhận là nghề truyền thống năm 2016.', en: 'Sinh village, formally named Lai An, now belongs to Duong No ward, Hue City. Its picture-making is said to be more than 400 years old and mainly serves worship: rites for peace, warding off misfortune, and Lunar New Year. Outlines are printed from woodblocks and coloured by hand; the old colours came from plants, soft brick and hearth ash. It was recognised as a traditional craft in 2016.' },
+    storyPages: SINH_STORY_PAGES,
     // Bài viết trình bày như tờ báo với ảnh minh họa theo yêu cầu (VI)
     historyHtml: {
       vi: `
@@ -88,13 +106,21 @@ export const villages: Village[] = [
     image: 'sinh-painting',
     mapImage: '/maps/map-googlemap/langsinh-mapgg.png',
     mapUrl: 'https://www.google.com/maps/place/L%C3%A0ng+Tranh+S%C3%ACnh',
-    address: 'Thôn Lại Ân, TP. Huế, Việt Nam',
+    address: 'Lại Ân, phường Dương Nỗ, TP. Huế, Việt Nam',
+    mapQuery: 'Tranh làng Sình - nghệ nhân Kỳ Hữu Phước, Lại Ân, Dương Nỗ, Huế',
+    visitInfo: [
+      { icon: 'people', label: { vi: 'Chủ xưởng', en: 'Your hosts' }, value: { vi: 'Nghệ nhân Kỳ Hữu Phước và bà Trần Thị Gái', en: 'Artisan Ky Huu Phuoc and Mrs Tran Thi Gai' } },
+      { icon: 'distance', label: { vi: 'Khoảng cách', en: 'Distance' }, value: { vi: 'Khoảng 9–10 km từ trung tâm Huế', en: 'About 9–10 km from central Hue' } },
+      { icon: 'activity', label: { vi: 'Trải nghiệm', en: 'What to do' }, value: { vi: 'Xem mộc bản cổ, tự tay in và tô màu tranh', en: 'See old woodblocks, print and colour your own picture' } },
+      { icon: 'season', label: { vi: 'Thời điểm đẹp', en: 'Best time' }, value: { vi: 'Tháng 10 đến tháng Chạp âm lịch (mùa tranh Tết), hoặc mùng 10 tháng Giêng (hội vật)', en: 'Lunar months 10–12 (Tet prints), or the 10th of lunar January (wrestling festival)' } },
+    ],
   },
   {
     id: 'thanh-tien-paper-flower',
     name: { vi: 'Làng Hoa Giấy Thanh Tiên', en: 'Thanh Tien Paper Flower Village' },
-    description: { vi: 'Làng nghề hơn 300 năm tuổi ven sông Hương, nổi tiếng với những cành hoa làm từ tre và giấy nhuộm màu thảo mộc, dâng lên bàn thờ mỗi dịp Tết.', en: 'Thanh Tien village is famous for traditional paper flower making, especially Tet peach blossoms — a spring symbol of the ancient capital.' },
-    history: { vi: 'Nghề làm hoa giấy Thanh Tiên có từ thế kỷ 17, khởi nguồn từ gia đình họ Lương tại xã Phú Mậu. Ban đầu hoa giấy được làm để trang trí bàn thờ và cung đình trong các dịp lễ tết. Ngày nay, mỗi dịp Tết đến, cả làng cùng tất bật làm hoa giấy để bán khắp tỉnh Thừa Thiên Huế. Hoa giấy Thanh Tiên không chỉ là sản phẩm thủ công mà còn là vật phẩm tâm linh mang ý nghĩa cầu mong may mắn và bình an cho gia chủ.', en: 'Thanh Tien paper flower craft originated in the 17th century from the Luong family in Phu Mau commune. Originally made to decorate altars and royal courts during festivals. Today every Tet season, the whole village busily makes paper flowers sold throughout Thua Thien Hue province. Thanh Tien paper flowers are not just handicrafts but also spiritual objects symbolizing wishes for luck and peace.' },
+    description: { vi: 'Làng nghề hơn 300 năm tuổi ven sông Hương, nổi tiếng với những cành hoa làm từ tre và giấy màu dâng lên bàn thờ mỗi dịp Tết, cùng đóa sen giấy được phục dựng.', en: 'A riverside craft village more than 300 years old, known for the bamboo and paper flowers placed on altars at Tet and for its revived paper lotus.' },
+    history: { vi: 'Nghề làm hoa giấy Thanh Tiên đã hơn 300 năm tuổi, theo lời kể có từ thời các chúa Nguyễn. Hoa làm từ tre và giấy màu, trước hết để dâng lên bàn thờ và thay mới mỗi dịp Tết. Có lúc nghề gần như mai một và hoa sen giấy thất truyền hàng chục năm, cho đến khi họa sĩ Thân Văn Huy phục dựng thành công. Năm 2013, làng được công nhận là làng nghề truyền thống; năm 2019 trở thành điểm du lịch. Ngày nay hoa được làm quanh năm, vừa để thờ cúng vừa để trang trí.', en: 'Paper flower making in Thanh Tien is more than 300 years old and is said to date from the time of the Nguyen lords. Made of bamboo and coloured paper, the flowers were first of all altar offerings, renewed each Tet. The craft came close to dying out and the paper lotus was lost for decades, until painter Than Van Huy revived it. The village was recognised as a traditional craft village in 2013 and as a tourism site in 2019. Flowers are now made all year, for worship and for decoration.' },
+    storyPages: THANH_TIEN_STORY_PAGES,
     historyHtml: {
       vi: `
         <article class="prose prose-stone max-w-none">
@@ -132,19 +158,28 @@ export const villages: Village[] = [
         </article>
       `,
     },
-    artisan: { name: 'Trần Phú', age: 65, experience: '45 năm', isFemale: false, story: { vi: 'Nghệ nhân Trần Phú — 65 tuổi — là đại diện tiêu biểu của làng hoa giấy Thanh Tiên. Ông học nghề từ gia đình từ nhỏ và có hàng chục năm gắn bó với việc nhuộm màu thảo mộc, dập cánh và lắp ghép hoa truyền thống.', en: 'Artisan Tran Phu — 65 years old — is a representative craftsman of Thanh Tien paper flowers, dedicating decades to natural dyeing and traditional flower making.' } },
+    artisan: { name: 'Trần Phú', age: 65, experience: '45 năm', isFemale: false, story: { vi: 'Hơn 45 năm gắn bó với hoa giấy Thanh Tiên, nghệ nhân Trần Phú vẫn tự tay ghép từng bông hoa. Với ông, điều khó nhất không nằm ở kỹ thuật mà ở sự bền bỉ và tỉ mỉ của người làm nghề.', en: 'With more than 45 years devoted to Thanh Tien paper flowers, artisan Tran Phu still assembles each bloom by hand. For him, the hardest part is not technique but patience and care.' } },
     process: { title: { vi: 'Quy trình làm hoa giấy', en: 'Paper Flower Making Process' }, steps: { vi: ['Chọn giấy màu chất lượng tốt, cắt theo khuôn mẫu từng loại hoa', 'Nhuộm màu giấy thêm bằng màu thực vật để tạo sắc tự nhiên, chuyển màu mềm mại', 'Gấp và cuộn tỉ mỉ từng cánh hoa, tạo độ cong tự nhiên bằng que tre nhỏ', 'Lắp ráp các cánh hoa quanh nhị hoa bằng keo tự nhiên và chỉ buộc', 'Gắn hoa hoàn chỉnh vào cành tre đã được uốn và nhuộm màu', 'Hoàn thiện: thêm lá, nụ hoa và trình bày thành bó hoặc cành'], en: ['Select quality colored paper and cut according to templates for each flower type', 'Add plant-based dye to create natural shades with soft color transitions', 'Carefully fold and curl each petal using a small bamboo stick', 'Assemble petals around the flower center using natural glue and thread', 'Attach completed flowers to bamboo branches bent and colored appropriately', 'Finish: add leaves, flower buds, and arrange into bouquets or branches'] } },
     activity: { type: 'sequencing', title: { vi: 'Sắp xếp quy trình làm hoa', en: 'Arrange the Flower-Making Steps' }, description: { vi: 'Hãy sắp xếp các bước làm hoa giấy Thanh Tiên theo đúng thứ tự truyền thống!', en: 'Arrange the Thanh Tien paper flower making steps in the correct traditional order!' } },
     image: 'thanh-tien-paper-flower',
     mapImage: '/maps/map-googlemap/hoagiaythanhtien-mapgg.png',
-    mapUrl: 'https://www.google.com/maps/place/L%C3%A0ng+Hoa+Gi%E1%BB%9Bi+Thanh+Ti%C3%AAn',
-    address: 'Làng Thanh Tiên, phường Dương Nỗ (trước đây thuộc xã Phú Mậu), TP. Huế',
+    // Nhà nghệ nhân Trần Phú chưa có trên Google Maps: ghim gần đúng ở đầu làng, phía làng Sình.
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=16.5148,107.5807',
+    address: 'Đầu làng Thanh Tiên (phía gần làng Sình), phường Dương Nỗ, TP. Huế',
+    mapQuery: '16.5148,107.5807',
+    visitInfo: [
+      { icon: 'people', label: { vi: 'Nghệ nhân', en: 'Artisan' }, value: { vi: 'Nghệ nhân Trần Phú', en: 'Artisan Tran Phu' } },
+      { icon: 'distance', label: { vi: 'Khoảng cách', en: 'Distance' }, value: { vi: 'Khoảng 8–10 km từ trung tâm Huế, gần xưởng tranh Kỳ Hữu Phước ở làng Sình', en: 'About 8–10 km from central Hue, near Ky Huu Phuoc’s workshop in Sinh' } },
+      { icon: 'activity', label: { vi: 'Trải nghiệm', en: 'What to do' }, value: { vi: 'Xem làm hoa, tự tay ghép hoa giấy, chụp ảnh', en: 'Watch the craft, make a paper flower, take photos' } },
+      { icon: 'season', label: { vi: 'Thời điểm đẹp', en: 'Best time' }, value: { vi: 'Tháng 11 đến tháng Chạp âm lịch, khi làng vào vụ Tết', en: 'Lunar months 11–12, the Tet flower season' } },
+    ],
   },
   {
     id: 'thuy-xuan-incense',
     name: { vi: 'Làng Hương Thủy Xuân', en: 'Thuy Xuan Incense Village' },
-    description: { vi: 'Làng hương truyền thống ở Thủy Xuân, nổi tiếng với hương trầm và những bó hương xòe nhiều màu phục vụ thờ cúng và du lịch.', en: 'Thuy Xuan village is celebrated for its traditional incense making from natural herbs, carrying a distinctively pure fragrance of the Ancient Capital.' },
-    history: { vi: 'Làng hương Thủy Xuân thuộc phường Thủy Xuân, thành phố Huế, cách trung tâm khoảng 7 km về hướng Tây Nam. Theo lời kể truyền thống, nghề hình thành từ thời nhà Nguyễn để phục vụ thờ cúng của triều đình và người dân. Cuối năm 2021, nghề hương trầm Thủy Xuân được tỉnh công nhận là nghề truyền thống. Ngày nay, làng vừa giữ nghề vừa là điểm tham quan, nhiều cơ sở đồng thời sản xuất hương và phát triển trải nghiệm du lịch.', en: 'Thuy Xuan incense making has over 100 years of history, closely tied to the spiritual rituals of Hue people and the Nguyen Dynasty court. Hue incense is made from precious herbs such as agarwood, musk, cinnamon bark, star anise, and many local medicinal plants. No synthetic chemicals are used. Today, Thuy Xuan has become a famous attraction drawing thousands of visitors each year.' },
+    description: { vi: 'Làng hương dưới chân đồi Vọng Cảnh, nổi tiếng với hương trầm se tay và những bó chân hương xòe nhiều màu như hoa bên đường Huyền Trân Công Chúa.', en: 'At the foot of Vong Canh Hill, Thuy Xuan is known for its hand-rolled agarwood incense and for the colourful bundles fanned open like flowers along Huyen Tran Cong Chua road.' },
+    history: { vi: 'Làng hương Thủy Xuân thuộc phường Thủy Xuân, thành phố Huế, cách trung tâm khoảng 7 km về hướng tây nam. Chưa có tài liệu ghi chính xác nghề ra đời khi nào: nhiều lời kể nói khoảng 700 năm, các bậc cao niên lại nhắc đến thời vua Minh Mạng. Dưới triều Nguyễn, làng cung cấp hương cho cung đình, phủ quan và người dân. Cuối năm 2021, nghề được tỉnh Thừa Thiên Huế công nhận là nghề truyền thống. Ngày nay, nhiều hộ vừa làm hương vừa đón khách tham quan, trải nghiệm.', en: 'Thuy Xuan incense village lies in Thuy Xuan ward, about 7 km southwest of central Hue. No document records exactly when the craft began: many accounts say some 700 years ago, while village elders speak of Emperor Minh Mang’s reign. Under the Nguyen dynasty it supplied incense to the court, mandarins and local people. In late 2021 the province recognised it as a traditional craft. Today many households both make incense and welcome visitors.' },
+    storyPages: THUY_XUAN_STORY_PAGES,
     historyHtml: {
       vi: `
         <article class="prose prose-stone max-w-none">
@@ -177,26 +212,34 @@ export const villages: Village[] = [
 
           <h3 class="text-2xl font-bold mb-4">4. Vì sao hương có nhiều màu?</h3>
           <p>Ngày xưa hương chủ yếu có hai màu nâu và đỏ. Nay người làng nhuộm thêm nhiều màu để trưng bày và bắt mắt.</p>
-          <p>Cách xòe chân hương thành thảm màu không phải quy trình phơi truyền thống từ thời Nguyễn. Nghệ nhân Tôn Nữ Ánh Tuyết, hay mệ Tuyết, được nhắc đến là người đầu tiên sắp xếp theo cách nghệ thuật này.</p>
+          <p>Cách xòe chân hương thành thảm màu không phải quy trình phơi truyền thống từ thời Nguyễn. Theo báo chí, bà Tôn Nữ Mộng Hoa là người đầu tiên bày những bó chân hương nhiều màu trước quán, sau đó bà con trong làng làm theo.</p>
 
           <h3 class="text-2xl font-bold mb-4">5. Du lịch và trải nghiệm</h3>
           <p>Du khách có thể xem nghệ nhân se hương, nghe giải thích nguyên liệu, cách phối trộn, se hương và phơi hương. Một số nơi cho du khách tự tay làm hương từ khâu chọn nguyên liệu đến phơi.</p>
           <p>Những hoạt động khác gồm chụp ảnh với giàn hương nhiều màu, mua hương và quà lưu niệm trực tiếp tại hộ làm nghề, hướng dẫn tham quan, cho thuê trang phục và trải nghiệm làm hương.</p>
 
           <h3 class="text-2xl font-bold mb-4">6. Thông tin tham quan</h3>
-          <p>Địa chỉ: đường Huyền Trân Công Chúa, một số nguồn ghi số 84, phường Thủy Xuân, TP. Huế.</p>
+          <p>Địa chỉ: Quán Mệ Tuyết, 69 Huyền Trân Công Chúa, phường Thủy Xuân, TP. Huế.</p>
           <p>Điểm gần đó: lăng Tự Đức, đồi Vọng Cảnh và chùa Từ Hiếu.</p>
           <p>Gợi ý: đi ban ngày lúc trời nắng để thấy hương được phơi; hỏi ý chủ nhà trước khi chụp cận cảnh hoặc thuê trang phục.</p>
         </article>
       `,
     },
-    artisan: { name: 'Nghệ nhân Tôn Nữ Ánh Tuyết - Làng Hương', age: 58, experience: '35 năm', isFemale: true, story: { vi: 'Nghệ nhân Tôn Nữ Ánh Tuyết — gắn với làng hương Thủy Xuân — được biết đến như người đầu tiên sắp xếp giàn hương xòe thành thảm màu nghệ thuật, đồng thời gìn giữ kỹ thuật se hương truyền thống.', en: 'Artisan Ton Nu Anh Tuyet — associated with Thuy Xuan incense village — is known for artistically arranging incense displays and preserving traditional incense-making techniques.' } },
+    // Tuổi: báo Tuổi Trẻ 6/2022 ghi 72 tuổi. Vào nghề từ năm chín tuổi: báo Đại Đoàn Kết 11/2025.
+    artisan: { name: 'Nghệ nhân Tôn Nữ Ánh Tuyết - Làng Hương', age: 76, experience: 'Theo nghề từ năm chín tuổi', isFemale: true, story: { vi: 'Theo nghề từ năm chín tuổi, nghệ nhân Tôn Nữ Ánh Tuyết, thường gọi là mệ Tuyết, là một trong những người đầu tiên của làng đem nghề hương ra giới thiệu với du khách. Mệ mở quán hương nhỏ bên đường từ năm 1996 và dành tiền lời giúp đỡ bệnh nhân ung thư.', en: 'In the craft since the age of nine, artisan Ton Nu Anh Tuyet, fondly known as Me Tuyet, was among the first in the village to share incense making with visitors. She opened her small roadside shop in 1996 and gives its profits to help cancer patients.' } },
     process: { title: { vi: 'Quy trình làm hương Thủy Xuân', en: 'Thuy Xuan Incense Making Process' }, steps: { vi: ['Thu thập và phơi khô các loại thảo mộc: trầm, quế, hồi, xạ hương và thảo dược địa phương', 'Nghiền mịn từng loại thảo mộc riêng lẻ bằng cối đá truyền thống', 'Pha trộn bột thảo mộc theo tỉ lệ bí truyền, tạo hỗn hợp thơm đặc trưng', 'Trộn bột hỗn hợp với bột keo cây bời lời, nhào kỹ đến khi dẻo đều', 'Cán bột thành tấm mỏng đều, cắt và cuộn quanh que tre hoặc tăm hương', 'Phơi hương dưới ánh nắng tự nhiên 2–3 ngày cho đến khi khô hoàn toàn'], en: ['Collect and sun-dry herbs: agarwood, cinnamon, star anise, musk, and local medicinal plants', 'Grind each herb into fine powder using traditional stone mortars', 'Blend the herbal powders in secret proportions creating the characteristic fragrant mixture', 'Mix the blended powder with boi loi tree glue, kneading until uniformly pliable', 'Roll into thin sheets, cut and wrap around bamboo sticks or incense cores', 'Dry under natural sunlight for 2–3 days until completely dry'] } },
     activity: { type: 'incense', title: { vi: 'Trải nghiệm làm hương', en: 'Incense Making Experience' }, description: { vi: 'Trộn đúng các nguyên liệu thảo mộc để tạo ra cây hương thơm đặc trưng của Thủy Xuân!', en: 'Mix the right herbal ingredients to create the characteristic Thuy Xuan incense stick!' } },
     image: 'thuy-xuan-incense',
     mapImage: '/maps/map-googlemap/huongthuyxuan-mapgg.png',
-    mapUrl: 'https://www.google.com/maps/place/L%C3%A0ng+H%C6%B0%C6%A1ng+Th%E1%BB%9Di+Xu%C3%A2n',
-    address: 'Đường Huyền Trân Công Chúa (số 84), phường Thủy Xuân, TP. Huế',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=L%C3%A0ng%20H%C6%B0%C6%A1ng%20Hu%E1%BA%BF%20-%20Qu%C3%A1n%20M%E1%BB%87%20Tuy%E1%BA%BFt%2C%2069%20Huy%E1%BB%81n%20Tr%C3%A2n%20C%C3%B4ng%20Ch%C3%BAa%2C%20Hu%E1%BA%BF',
+    address: 'Quán Mệ Tuyết, 69 Huyền Trân Công Chúa, phường Thủy Xuân, TP. Huế',
+    mapQuery: 'Làng Hương Huế - Quán Mệ Tuyết, 69 Huyền Trân Công Chúa, Thủy Xuân, Huế',
+    visitInfo: [
+      { icon: 'people', label: { vi: 'Chủ quán', en: 'Your host' }, value: { vi: 'Nghệ nhân Tôn Nữ Ánh Tuyết (mệ Tuyết)', en: 'Artisan Ton Nu Anh Tuyet (Me Tuyet)' } },
+      { icon: 'distance', label: { vi: 'Khoảng cách', en: 'Distance' }, value: { vi: 'Khoảng 7 km từ trung tâm Huế, gần lăng Tự Đức', en: 'About 7 km from central Hue, near Tu Duc’s tomb' } },
+      { icon: 'activity', label: { vi: 'Trải nghiệm', en: 'What to do' }, value: { vi: 'Tham quan miễn phí, xem và thử se hương, chụp ảnh', en: 'Free entry; watch and try incense rolling, take photos' } },
+      { icon: 'season', label: { vi: 'Thời điểm đẹp', en: 'Best time' }, value: { vi: 'Ngày nắng ráo; nhộn nhịp nhất dịp cuối năm, trước Tết', en: 'Dry, sunny days; busiest at year-end, before Tet' } },
+    ],
   },
   {
     id: 'non-la-conical-hat',

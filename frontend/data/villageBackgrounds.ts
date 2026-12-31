@@ -23,12 +23,22 @@ export const SHARED_BACKGROUNDS: VillageBackgrounds = {
   suggested: `${DIR}/chung.webp`,
 };
 
-/** Hiện chỉ áp dụng cho Làng Sình ('sinh-painting'). */
+/** Hiện áp dụng cho Làng Sình (ls…), hoa giấy Thanh Tiên (hgtt…) và hương Thủy Xuân (htx…). */
 export const VILLAGE_BACKGROUNDS: Record<string, VillageBackgrounds> = {
   'sinh-painting': {
     hero: `${DIR}/ls(nghenhan).webp`,
     book: `${DIR}/ls(sach).webp`,
     materials: `${DIR}/ls(buocvaolangnge).webp`,
+  },
+  'thanh-tien-paper-flower': {
+    hero: `${DIR}/hgtt(nghenhan).webp`,
+    book: `${DIR}/hgtt(sach).webp`,
+    materials: `${DIR}/hgtt(buocvaolangnghe).webp`,
+  },
+  'thuy-xuan-incense': {
+    hero: `${DIR}/htx(nghenhan).webp`,
+    book: `${DIR}/htx(sach).webp`,
+    materials: `${DIR}/htx(buocvaolangnghe).webp`,
   },
 };
 

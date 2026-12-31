@@ -16,8 +16,8 @@ const BUILDERS: Record<string, (village: Village) => VillageEditorial> = {
 
 /** Ảnh nghệ nhân đã có sẵn trong dự án (trước đây khai báo trong VillageTour). */
 const PORTRAITS: Record<string, Omit<EditorialImage, 'alt'>> = {
-  'thanh-tien-paper-flower': { src: '/hoagiaythanhtien-img/nghenhanvoice-hgtt.png', width: 621, height: 768, focus: '50% 20%' },
-  'thuy-xuan-incense': { src: '/huongthuyxuan-img/nghenhanvoice-htx.png', width: 429, height: 564, focus: '50% 20%' },
+  'thanh-tien-paper-flower': { src: '/hoagiaythanhtien-img/nghenhanvoice-hoa-giay.webp', width: 1200, height: 1200, focus: '50% 20%' },
+  'thuy-xuan-incense': { src: '/huongthuyxuan-img/nghenhanvoice-huong-thuy-xuan.webp', width: 1200, height: 1200, focus: '50% 20%' },
   'phuoc-tich-pottery': { src: '/gomphuoctich-img/nghenhanvoice-gpt.png', width: 406, height: 361, focus: '50% 25%' },
   'a-luoi-weaving': { src: '/detaluoi-img/nghenhanvoice-aluoi.png', width: 609, height: 699, focus: '50% 20%' },
 };
