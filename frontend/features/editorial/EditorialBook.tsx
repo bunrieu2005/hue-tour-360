@@ -5,7 +5,6 @@ import { ArrowLeft } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { useLanguage } from '@/context/LanguageContext';
 import { villages } from '@/data/villages';
-import { canAccessVillageMap, getVillageMap } from '@/data/villageMaps';
 import { CHAPTER_KEYS, getVillageEditorial, type VillageEditorial } from '@/data/editorial';
 import BookClosing, { type OtherVolume } from './BookClosing';
 import BookCover, { type ChapterLink } from './BookCover';
@@ -74,9 +73,6 @@ export default function EditorialBook({ book, mode, onModeChange, onItinerary, o
         .filter((v): v is OtherVolume => v !== null),
     [book.villageId, language],
   );
-
-  const villageMap = getVillageMap(book.villageId);
-  const mapHref = canAccessVillageMap(villageMap) ? `/map/${book.villageId}` : undefined;
 
   const scrollToId = useCallback(
     (id: string) => {
@@ -212,7 +208,6 @@ export default function EditorialBook({ book, mode, onModeChange, onItinerary, o
           onBackToTop={() => jump('book-cover')}
           onBooking={onBooking}
           onVR={book.hasVR360 ? () => setVrOpen(true) : undefined}
-          mapHref={mapHref}
         />
       )}
 

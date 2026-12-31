@@ -11,7 +11,8 @@ import { pick } from '@/features/editorial/i18n';
 import ArtisanHero from '@/features/village-page/ArtisanHero';
 import StoryBook from '@/features/village-page/StoryBook';
 import ExperienceBlock from '@/features/village-page/ExperienceBlock';
-import VillageSuggest from '@/features/village-page/VillageSuggest';
+import MapReturn from '@/features/village-map/MapReturn';
+import { MAP_PATH } from '@/features/village-map/mapData';
 import FooterHueCraft from '@/features/landingpage/footer/FooterHueCraft';
 import pageStyles from '@/features/village-page/VillagePage.module.css';
 import ExperienceTab from './ExperienceTab';
@@ -20,7 +21,7 @@ import ItineraryModal from './ItineraryModal';
 
 const COPY = {
   vi: {
-    back: 'Quay lại',
+    back: 'Về bản đồ',
     notFound: 'Không tìm thấy làng nghề',
     quiz: 'Làm bài kiểm tra',
     done: 'Hoạt động hoàn thành!',
@@ -28,7 +29,7 @@ const COPY = {
     age: (n: number) => `${n} tuổi`,
   },
   en: {
-    back: 'Back',
+    back: 'Back to map',
     notFound: 'Village not found',
     quiz: 'Take Quiz',
     done: 'Activity complete!',
@@ -76,7 +77,7 @@ export default function VillageTour() {
         villageName={village.name[lang].normalize('NFC')}
         artisanName={navbarArtisan}
         backLabel={copy.back}
-        onBack={() => router.push('/home')}
+        onBack={() => router.push(`${MAP_PATH}?village=${village.id}`)}
       />
 
       <main>
@@ -108,8 +109,8 @@ export default function VillageTour() {
           }
         />
 
-        {/* 5. Làng gợi ý */}
-        <VillageSuggest currentId={village.id} lang={lang} />
+        {/* 5. Đóng dấu "Đã ghé", về bản đồ hoặc sang làng kế bên */}
+        <MapReturn villageId={village.id} lang={lang} />
       </main>
 
       <FooterHueCraft language={language} />

@@ -92,10 +92,10 @@ export default function StreetViewControls({
           <button
             onClick={() => router.push('/home')}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-900/85 hover:bg-stone-800 text-white text-xs font-semibold backdrop-blur-md border border-white/15 shadow-xl transition-all hover:scale-105 active:scale-95 shrink-0"
-            title="Quay về Trang chủ"
+            title="Về bản đồ làng nghề"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span className="hidden md:inline">Trang Chủ</span>
+            <span className="hidden md:inline">Bản đồ làng nghề</span>
           </button>
 
           {/* Location Title Card */}

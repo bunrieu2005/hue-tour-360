@@ -1,7 +1,6 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 
-import Home from "@/features/landingpage/Home";
+import VillageMap from "@/features/village-map/VillageMap";
 
 export const metadata: Metadata = {
   title: { absolute: "Làng nghề Huế – 6 làng nghề truyền thống qua tour 360° | HueCraft" },
@@ -9,9 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return (
-    <Suspense fallback={null}>
-      <Home />
-    </Suspense>
-  );
+  return <VillageMap />;
 }

@@ -1,0 +1,136 @@
+/* Khối "Về bản đồ" ở cuối trang làng. Font theo .page của trang làng, chỉ đổi tiêu đề. */
+
+.wrap {
+  position: relative;
+  isolation: isolate;
+  padding: 40px 16px 80px;
+}
+.paper {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px 1fr 180px;
+  align-items: center;
+  gap: 36px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 44px;
+  color: #2a1b12;
+  background: linear-gradient(rgba(253, 246, 227, 0.84), rgba(253, 246, 227, 0.84)), url('/ban-do/nen.webp') 62% 40% / 1700px auto;
+  border: 2px solid #2a1b12;
+  border-radius: 6px;
+  box-shadow: 0 18px 40px -22px rgba(48, 28, 8, 0.7);
+}
+.here {
+  position: relative;
+}
+.here img,
+.there {
+  width: 100%;
+  height: auto;
+}
+.seal {
+  position: absolute;
+  right: -10px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #fdf6e3;
+  outline: 3px solid #b5382a;
+  background: #b5382a;
+  color: #fff6e2;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  opacity: 0;
+  transform: rotate(14deg) scale(2.4);
+}
+.seal[data-on] {
+  opacity: 1;
+  transform: rotate(-13deg);
+  transition: opacity 0.2s 0.35s, transform 0.5s 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.text h2 {
+  font-family: var(--font-playfair-display), Georgia, serif !important;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.2;
+  font-weight: 800;
+  color: #8f2a1f;
+  text-wrap: balance;
+}
+.text p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.back,
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.back {
+  background: #b5382a;
+  color: #fff8e8;
+}
+.back:hover {
+  background: #8f2a1f;
+}
+.go {
+  border: 2px solid rgba(42, 27, 18, 0.45);
+  background: #fdf6e3;
+}
+.go:hover {
+  border-color: #2a1b12;
+}
+.back:focus-visible,
+.go:focus-visible {
+  outline: 3px solid #28466a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 899px) {
+  .paper {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 20px;
+  }
+  .here {
+    width: 170px;
+    margin: 0 auto;
+  }
+  .seal {
+    width: 72px;
+    font-size: 15px;
+  }
+  .there {
+    display: none;
+  }
+  .text {
+    text-align: center;
+  }
+  .actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal[data-on] {
+    transition: none;
+  }
+}

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { Compass, Gift, Home, Send, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Compass, Gift, Home, Map as MapIcon, Send, X } from "lucide-react";
 
 const MAI_QUOTES = [
   "Chào bạn! Cần Mai dẫn đi thăm làng nghề nào không? ✨",
@@ -45,6 +45,8 @@ const MOCK_ANSWERS = [
 
 export default function ChatBox() {
   const router = useRouter();
+  // Trang bản đồ làng nghề trên điện thoại có thẻ làng ở dưới, Mai đứng sẽ che mất nút
+  const hideOnPhone = usePathname() === "/home";
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -95,7 +97,7 @@ export default function ChatBox() {
   }
 
   return (
-    <div className="fixed bottom-0 right-6 z-50 flex flex-col items-end pointer-events-none">
+    <div className={`fixed bottom-0 right-6 z-50 flex flex-col items-end pointer-events-none ${hideOnPhone ? "max-[899px]:hidden" : ""}`}>
       {isOpen && (
         <div role="dialog" aria-label="Khung trò chuyện với hướng dẫn viên ảo Mai" className="pointer-events-auto mb-2 w-80 sm:w-96 flex flex-col h-[450px] bg-[#120703]/95 backdrop-blur-xl border border-amber-500/40 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.8)] overflow-hidden text-white animate-in fade-in slide-in-from-bottom-4 duration-300">
           <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-amber-900/50 to-stone-900 border-b border-amber-500/20">
@@ -115,8 +117,9 @@ export default function ChatBox() {
 
           <div className="flex items-center gap-1.5 px-3 py-2 bg-stone-950/70 border-b border-white/5 overflow-x-auto text-[11px]">
             <span className="text-stone-400 text-[10px] shrink-0">Đến nhanh:</span>
-            <button onClick={() => router.push('/home')} className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition-all shrink-0 cursor-pointer"><Home className="w-3 h-3" /> Trang Chủ</button>
-            <button onClick={() => router.push('/map')} className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition-all shrink-0 cursor-pointer"><Compass className="w-3 h-3" /> Bản Đồ</button>
+            <button onClick={() => router.push('/')} className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition-all shrink-0 cursor-pointer"><Home className="w-3 h-3" /> Trang Chủ</button>
+            <button onClick={() => router.push('/home')} className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition-all shrink-0 cursor-pointer"><MapIcon className="w-3 h-3" /> Bản Đồ Làng</button>
+            <button onClick={() => router.push('/map')} className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition-all shrink-0 cursor-pointer"><Compass className="w-3 h-3" /> Tour 360°</button>
             <button onClick={() => router.push('/rewards')} className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition-all shrink-0 cursor-pointer"><Gift className="w-3 h-3" /> Phần Thưởng</button>
           </div>
 

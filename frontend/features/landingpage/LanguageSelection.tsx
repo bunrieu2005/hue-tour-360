@@ -9,13 +9,12 @@ import NenSection from './nen/NenSection';
 import { NEN_TRANG_CHU } from './nen/nenTrangChu';
 import dynamic from 'next/dynamic';
 import PosterCarousel from '@/components/PosterCarousel';
-import VillagePosterGrid from '@/components/VillagePosterGrid';
 import HeroVongXoay from './hero-vong-xoay/HeroVongXoay';
 import ViSaoChonHueCraft from './vi-sao-chon-huecraft/ViSaoChonHueCraft';
 import FooterHueCraft from './footer/FooterHueCraft';
 import DuongNganCach from './DuongNganCach';
-
-import { villages } from '@/data/villages';
+import MoBanDo from './mo-ban-do/MoBanDo';
+import LangNgheLuot from './lang-nghe-luot/LangNgheLuot';
 
 const VillageVRTour = dynamic(
     () => import('@/components/VillageVRTour'),
@@ -51,7 +50,7 @@ export default function LanguageSelection() {
                 'Mỗi làng nghề là một câu chuyện, một nếp sống được nghệ nhân gìn giữ qua bao thế hệ. HueCraft đưa bạn bước vào từng không gian ấy — qua trải nghiệm 360° sống động như đang có mặt tại xưởng nghề.',
 
             section_villages_title:
-                'Khám Phá Các Làng Nghề Truyền Thống',
+                'Khám Phá Nét Đẹp Làng Nghề',
 
             btn_start:
                 'Tìm hiểu làng nghề',
@@ -81,7 +80,7 @@ export default function LanguageSelection() {
                 'Every village holds a story and a way of life preserved by artisans across generations. HueCraft invites you into these spaces through vivid 360° experiences that bring you right into the workshop.',
 
             section_villages_title:
-                `Explore ${villages.length} Traditional Craft Villages`,
+                'Discover the Beauty of Hue’s Craft Villages',
 
             btn_start:
                 'Begin Craft Experience',
@@ -109,7 +108,7 @@ export default function LanguageSelection() {
             hero_title_bottom: 'フエの文化を体験',
             hero_subtitle:
                 '一つひとつの工芸村には、職人たちが何世代にもわたって守り続けてきた物語と暮らしがあります。HueCraftの臨場感あふれる360°体験で、工房を訪れたようなひとときをお楽しみください。',
-            section_villages_title: `${villages.length}つの伝統工芸村を巡る`,
+            section_villages_title: '工芸村の美しさにふれる',
             btn_start: '工芸村を体験する',
             btn_revisit: '村をもう一度見る',
             btn_360: '360°体験',
@@ -128,7 +127,7 @@ export default function LanguageSelection() {
                 'Mỗi làng nghề là một câu chuyện, một nếp sống được nghệ nhân gìn giữ qua bao thế hệ. HueCraft đưa bạn bước vào từng không gian ấy — qua trải nghiệm 360° sống động như đang có mặt tại xưởng nghề.',
 
             section_villages_title:
-                `Khám Phá ${villages.length} Làng Nghề Huế`,
+                'Khám Phá Nét Đẹp Làng Nghề',
 
             btn_start:
                 'Bắt đầu làm nghề',
@@ -304,12 +303,13 @@ export default function LanguageSelection() {
                         </span>
                     </header>
 
-                    <VillagePosterGrid
-                        villages={villages}
+                    <LangNgheLuot
                         language={currentLang}
                         completedVillages={completedVillages}
                         onOpenVR={setActiveVR}
                     />
+
+                    <MoBanDo language={currentLang} />
                 </section>
                 </NenSection>
 

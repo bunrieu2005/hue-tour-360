@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { BookOpen, CheckCircle2, Compass, MapPin, X } from 'lucide-react';
-import VillageMapButton from '@/components/VillageMapButton';
 import { VILLAGE_POSTERS } from '@/data/villageDisplay';
 import type { Village } from '@/data/villages';
 
@@ -141,7 +140,7 @@ export default function VillageQuickView({
                         </div>
                     )}
 
-                    <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         <button
                             type="button"
                             onClick={() => onDetail(village.id)}
@@ -158,10 +157,6 @@ export default function VillageQuickView({
                             <Compass className="h-4 w-4" aria-hidden="true" />
                             Trải nghiệm 360°
                         </button>
-                        <VillageMapButton
-                            villageId={village.id}
-                            villageName={village.name[langKey]}
-                        />
                     </div>
                 </div>
             </motion.div>

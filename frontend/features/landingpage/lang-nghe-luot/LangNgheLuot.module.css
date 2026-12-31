@@ -1,0 +1,176 @@
+/* Hai lượt card nằm chồng lên nhau trong cùng một ô lưới nên chiều cao trang không nhảy khi đổi lượt. */
+
+.san {
+  display: grid;
+}
+.luot {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 32px);
+}
+
+/* từng card vào/ra lệch nhau một nhịp */
+.o {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(64px, 0, 0) rotate(1.2deg);
+  transition:
+    opacity 0.4s ease-in calc(var(--j) * 70ms),
+    transform 0.5s cubic-bezier(0.5, 0, 0.8, 0.4) calc(var(--j) * 70ms),
+    visibility 0s linear 0.7s;
+}
+.luot[data-vitri='truoc'] .o {
+  transform: translate3d(-64px, 0, 0) rotate(-1.2deg);
+}
+.khung[data-hien] .luot[data-vitri='dang'] .o {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.55s ease-out calc(380ms + var(--j) * 130ms),
+    transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) calc(380ms + var(--j) * 130ms),
+    visibility 0s;
+}
+
+.card {
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(120, 53, 15, 0.15);
+  background: #fbf5e8;
+  box-shadow: 0 10px 18px -4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s, border-color 0.3s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.7);
+}
+.anh {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  background: #eee1c5;
+}
+.anh img {
+  object-fit: cover;
+}
+.nut {
+  display: flex;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-top: 1px solid rgba(120, 53, 15, 0.15);
+}
+.nut > * {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #b45309;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.nut > *:hover {
+  background: #fef3c7;
+}
+.anh:focus-visible,
+.nut > *:focus-visible,
+.vach button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: -3px;
+}
+
+/* vạch chỉ lượt, chạy đầy thì sang lượt kế */
+.vach {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 20px;
+}
+.vach button {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 40px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.vach span {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 244, 220, 0.32);
+}
+.vach button:hover span {
+  background: rgba(255, 244, 220, 0.55);
+}
+.vach i {
+  position: absolute;
+  inset: 0;
+  background: #f5b942;
+  transform-origin: 0 50%;
+  animation: day linear both paused;
+}
+.khung[data-chay] .vach i {
+  animation-play-state: running;
+}
+.khung:has(.san:hover) .vach i,
+.khung:has(:focus-visible) .vach i {
+  animation-play-state: paused;
+}
+@keyframes day {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* điện thoại: cả sáu card thành một dải vuốt ngang */
+@media (max-width: 639px) {
+  .san {
+    display: flex;
+    gap: 14px;
+    margin: 0 -16px;
+    padding: 4px 9vw 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .san::-webkit-scrollbar {
+    display: none;
+  }
+  .luot {
+    display: contents;
+  }
+  .o,
+  .luot[data-vitri='truoc'] .o,
+  .khung[data-hien] .luot[data-vitri='dang'] .o {
+    flex: 0 0 82vw;
+    scroll-snap-align: center;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  .vach {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .o,
+  .luot[data-vitri='truoc'] .o,
+  .khung[data-hien] .luot[data-vitri='dang'] .o {
+    transform: none;
+    transition: none;
+  }
+  .vach i {
+    animation: none;
+  }
+  .card {
+    transition: none;
+  }
+}

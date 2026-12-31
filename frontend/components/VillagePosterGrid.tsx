@@ -3,7 +3,6 @@
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
 import { BookOpen, CheckCircle2, Compass } from 'lucide-react';
-import VillageMapButton from '@/components/VillageMapButton';
 import { VILLAGE_POSTERS } from '@/data/villageDisplay';
 import type { Village } from '@/data/villages';
 
@@ -90,11 +89,6 @@ export default function VillagePosterGrid({
                                 >
                                     <Compass aria-hidden="true" className="h-5 w-5" />
                                 </button>
-                                <VillageMapButton
-                                    villageId={village.id}
-                                    villageName={village.name[langKey]}
-                                    iconOnly
-                                />
                             </div>
                         )}
                     </motion.article>
