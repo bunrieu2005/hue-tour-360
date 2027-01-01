@@ -1,0 +1,269 @@
+/* globals.css ép font bằng !important → ở đây cũng cần !important.
+   Mọi kích thước trong poster tính theo bề ngang khung (cqw) nên thu nhỏ vẫn giữ nguyên bố cục. */
+
+.vo {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+.khung {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 28px;
+  container-type: inline-size;
+  touch-action: pan-y;
+}
+
+.tam {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  color: var(--mau);
+  background: var(--nen);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0.5s;
+}
+.tam[data-dang] {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease;
+}
+.tam:focus-visible {
+  outline: 3px solid var(--mau);
+  outline-offset: -6px;
+}
+
+/* chữ */
+.chu {
+  position: absolute;
+  z-index: 1;
+}
+.chu strong {
+  display: block;
+  font-family: var(--font-be-vietnam-pro), Arial, sans-serif !important;
+  font-size: 6.7cqw;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.nut {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 3cqw;
+  font-family: var(--font-be-vietnam-pro), Arial, sans-serif !important;
+  font-size: max(13px, 3.4cqw);
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.nut svg {
+  width: 1.1em;
+  height: 1.1em;
+  transition: transform 0.25s;
+}
+.tam:hover .nut svg {
+  transform: translateX(4px);
+}
+
+/* điện thoại */
+.may {
+  position: absolute;
+  padding: 1.5cqw;
+  border-radius: 7.4cqw;
+  background: #26211f;
+  box-shadow: 0 5cqw 10cqw -3cqw color-mix(in srgb, var(--mau) 45%, transparent);
+  transform: translateY(5cqw);
+  transition: transform 0.5s ease;
+}
+.tam[data-dang] .may {
+  transform: none;
+  transition: transform 0.9s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+.man {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6cqw;
+  background: #fff;
+}
+.man img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* bốn cách xếp */
+.tam[data-kieu='ngang'] .chu {
+  top: 8cqw;
+  left: 8cqw;
+  width: 80cqw;
+}
+.tam[data-kieu='ngang'] .may {
+  top: 42cqw;
+  left: 8cqw;
+  width: 104cqw;
+  height: 50.5cqw;
+}
+.tam[data-kieu='phai'] .chu {
+  top: 11cqw;
+  left: 8cqw;
+  width: 35cqw;
+}
+.tam[data-kieu='phai'] .may {
+  top: 11cqw;
+  right: 7cqw;
+  width: 46cqw;
+  height: 96cqw;
+}
+.tam[data-kieu='trai'] .chu {
+  top: 11cqw;
+  left: 60cqw;
+  width: 34cqw;
+}
+.tam[data-kieu='trai'] .may {
+  top: 11cqw;
+  left: 7cqw;
+  width: 46cqw;
+  height: 96cqw;
+}
+.tam[data-kieu='giua'] .chu {
+  top: 8cqw;
+  left: 10cqw;
+  width: 80cqw;
+  text-align: center;
+}
+.tam[data-kieu='giua'] .may {
+  top: 40cqw;
+  left: 21cqw;
+  width: 58cqw;
+  height: 96cqw;
+}
+
+/* màn hình fanpage */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #2b211c;
+}
+.bia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1047 / 340;
+}
+.logo {
+  position: relative;
+  width: 17cqw;
+  height: 17cqw;
+  margin-top: -7cqw;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.9cqw #fff;
+}
+.page b {
+  margin: 1.8cqw 0 3cqw;
+  font-family: var(--font-be-vietnam-pro), Arial, sans-serif !important;
+  font-size: 4.6cqw;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.luoi {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6cqw;
+}
+.luoi > span {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+/* chấm chỉ tấm, chấm đang mở dài ra và chạy đầy rồi sang tấm kế */
+.cham {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+.cham button {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 36px;
+  padding: 0 5px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.cham button:focus-visible {
+  outline: 2px solid #fff6e2;
+  outline-offset: -2px;
+}
+.cham span {
+  position: relative;
+  display: block;
+  width: 8px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 246, 226, 0.45);
+  transition: width 0.35s ease;
+}
+.cham button:hover span {
+  background: rgba(255, 246, 226, 0.7);
+}
+.cham button[aria-pressed='true'] span {
+  width: 32px;
+}
+.cham i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff6e2;
+  animation: day linear both paused;
+}
+.vo[data-chay] .cham i {
+  animation-play-state: running;
+}
+.vo:has(.khung:hover) .cham i,
+.vo:has(:focus-visible) .cham i {
+  animation-play-state: paused;
+}
+@keyframes day {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* cảm ứng không có "rê chuột": đừng để :hover dính lại làm dừng mãi */
+@media (hover: none) {
+  .vo[data-chay]:has(.khung:hover):not(:has(:focus-visible)) .cham i {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tam,
+  .tam[data-dang],
+  .may,
+  .tam[data-dang] .may,
+  .nut svg,
+  .cham span {
+    transition: none;
+  }
+  .may {
+    transform: none;
+  }
+  .cham i {
+    animation: none;
+  }
+}

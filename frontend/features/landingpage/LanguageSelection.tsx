@@ -8,7 +8,7 @@ import Navbar from '@/components/Navbar';
 import NenSection from './nen/NenSection';
 import { NEN_TRANG_CHU } from './nen/nenTrangChu';
 import dynamic from 'next/dynamic';
-import PosterCarousel from '@/components/PosterCarousel';
+import KhungGioiThieu from './khung-gioi-thieu/KhungGioiThieu';
 import HeroVongXoay from './hero-vong-xoay/HeroVongXoay';
 import ViSaoChonHueCraft from './vi-sao-chon-huecraft/ViSaoChonHueCraft';
 import FooterHueCraft from './footer/FooterHueCraft';
@@ -219,11 +219,11 @@ export default function LanguageSelection() {
                         </div>
 
                         <h1 className="mb-6 flex w-full flex-col items-start font-hero-heading font-bold leading-[1.05] text-white">
-                            <span className="whitespace-nowrap text-[clamp(2rem,6.6vw,4rem)]">
+                            <span className="whitespace-nowrap text-[clamp(2rem,6.6vw,4rem)] lg:text-[clamp(2.8rem,4.6vw,4rem)]">
                                 {copy.hero_title_top}
                             </span>
                             <span
-                                className={`${currentLang === 'ja' ? 'font-hero-heading' : 'font-hero-script'} font-normal normal-case whitespace-nowrap bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-[clamp(3.2rem,10vw,6.1rem)] leading-[1.1] text-transparent`}
+                                className={`${currentLang === 'ja' ? 'font-hero-heading' : 'font-hero-script'} font-normal normal-case whitespace-nowrap bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-[clamp(3.2rem,10vw,6.1rem)] lg:text-[clamp(4.4rem,7vw,6.1rem)] leading-[1.1] text-transparent`}
                                 style={{
                                     fontFamily:
                                         currentLang === 'ja'
@@ -233,7 +233,7 @@ export default function LanguageSelection() {
                             >
                                 {copy.hero_title_script}
                             </span>
-                            <span className="whitespace-nowrap text-[clamp(2rem,6.6vw,4rem)]">
+                            <span className="whitespace-nowrap text-[clamp(2rem,6.6vw,4rem)] lg:text-[clamp(2.8rem,4.6vw,4rem)]">
                                 {copy.hero_title_bottom}
                             </span>
                         </h1>
@@ -245,7 +245,7 @@ export default function LanguageSelection() {
                         </p>
                     </motion.div>
 
-                    {/* HERO RIGHT - POSTER CAROUSEL */}
+                    {/* HERO RIGHT - KHUNG GIỚI THIỆU */}
 
                     <motion.div
                         initial={{
@@ -263,19 +263,7 @@ export default function LanguageSelection() {
                         className="lg:col-span-5 relative"
                     >
 
-                        <div
-                            aria-hidden="true"
-                            className="absolute -inset-1.5 rounded-3xl bg-gradient-to-r from-amber-500/40 via-red-600/30 to-amber-600/40 blur-xl opacity-70 animate-pulse"
-                        />
-
-                        <PosterCarousel
-                            images={[
-                                '/poster-home/poster1.png',
-                                '/poster-home/poster2.png',
-                                '/poster-home/poster3.png',
-                                '/poster-home/poster4.png',
-                            ]}
-                        />
+                        <KhungGioiThieu language={currentLang} />
                     </motion.div>
 
                 </div>

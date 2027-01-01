@@ -4,6 +4,9 @@ import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Compass, Gift, Home, Map as MapIcon, Send, X } from "lucide-react";
 
+/** Mai tự hiện bong bóng lời chào. Đang tạm tắt; đổi thành true để bật lại. */
+const MAI_TU_NOI: boolean = false;
+
 const MAI_QUOTES = [
   "Chào bạn! Cần Mai dẫn đi thăm làng nghề nào không? ✨",
   "Đừng quên ghé Kho Báu đổi voucher ưu đãi nhé! 🎁",
@@ -56,6 +59,7 @@ export default function ChatBox() {
   const [messages, setMessages] = useState([{ role: "ai", text: "Xin chào 👋 Tôi là Mai, hướng dẫn viên AI Huế. Bạn muốn tôi dẫn đi khám phá trang nào?" }]);
 
   useEffect(() => {
+    if (!MAI_TU_NOI) return;
     const triggerRandomBubble = () => {
       if (!isOpen) {
         setCurrentQuote(MAI_QUOTES[Math.floor(Math.random() * MAI_QUOTES.length)]);
