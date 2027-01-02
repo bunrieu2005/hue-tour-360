@@ -288,7 +288,7 @@ export const villages: Village[] = [
     process: { title: { vi: 'Quy trình làm nón', en: 'Conical Hat Making Process' }, steps: { vi: ['Chọn lá: chọn lá cọ non, lá chuối hoặc lá sen tươi, không rách nát', 'Xử lý lá: phơi sương hoặc phơi nắng nhẹ cho lá mềm và dẻo', 'Gấp lá: gấp đôi lá theo chiều dài, dùng chỉ buộc chặt lại', 'Làm khung nón: dùng tre hoặc dây nhựa dẻo để tạo khung, kích thước tùy ý', 'Đính lá vào khung: xếp lớp lá đã gấp lên khung, đính bằng chỉ hoặc keo', 'Hoàn thiện: cắt tỉa lá thừa, trang trí thêm nếu muốn'], en: ['Select leaves: choose young nipa palm leaves, banana leaves, or fresh lotus leaves, intact'] } },
     activity: { type: 'crafting', title: { vi: 'Làm nón lá Huế', en: 'Make Hue Conical Hat' }, description: { vi: 'Trải nghiệm làm nón lá truyền thống của Huế, từ khâu chọn lá đến hoàn thiện sản phẩm!', en: 'Experience making the traditional Hue conical hat, from selecting leaves to completing the product!' } },
     image: 'non-la-conical-hat',
-    mapImage: '/maps/map-googlemap/nonlahue-mapgg.png',
+    mapImage: '/maps/map-googlemap/langnon-mapgg.png',
     mapUrl: 'https://www.google.com/maps/place/L%C3%A0ng+N%C3%B3n+L%C3%A1+Hu%E1%BA%BF',
     address: 'Thôn Vân Thê, phường Thanh Thủy, TP. Huế',
   },
