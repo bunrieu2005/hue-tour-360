@@ -1,0 +1,55 @@
+/* Khung nghe lời kể, nằm trong thẻ đỏ của HoSoNgheNhan.module.css */
+
+.khung { display: flex; flex-direction: column; height: 100%; }
+
+/* ---------- danh sách đoạn ---------- */
+.doan { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.doan button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-align: left;
+  color: #fff3d6;
+  background: rgb(42 27 18 / 0.3);
+  cursor: pointer;
+}
+.doan button:hover { background: rgb(42 27 18 / 0.5); }
+.khung .doan span { font-family: var(--font-tay), 'Yu Gothic', sans-serif !important; font-size: 1.0625rem; line-height: 1.2; }
+.doan small { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.doan button[aria-current='true'] { color: #2b1a10; background: #fbefd0; }
+
+/* ---------- phụ đề: câu đang đọc và câu kế tiếp; giữ chỗ sẵn để khung không nhảy ---------- */
+.phuDe { display: grid; flex: 1; align-content: center; gap: 6px; min-height: 170px; padding: 8px 0; }
+.khung .phuDe p { max-width: 34em; font-family: var(--font-tay), 'Yu Gothic', sans-serif !important; font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem); line-height: 1.3; text-wrap: pretty; }
+.khung .phuDe .sau { overflow: hidden; max-width: none; font-size: 1.125rem; white-space: nowrap; text-overflow: ellipsis; color: #eebd9f; }
+.phuDe > * { min-width: 0; }
+
+/* ---------- nút phát và thanh tua ---------- */
+.dieuKhien { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 16px; }
+.nut { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: #2b1a10; background: #f2b544; box-shadow: 0 0 0 2px #2a1b12; cursor: pointer; }
+.nut:hover { background: #ffc95f; }
+.nut svg { width: 22px; height: 22px; fill: currentColor; }
+.dieuKhien input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  appearance: none;
+  background: linear-gradient(90deg, #f6cf73 var(--da-nghe), rgb(42 27 18 / 0.55) var(--da-nghe)) center / 100% 6px no-repeat;
+  cursor: pointer;
+}
+.dieuKhien input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border: 2px solid #2a1b12; border-radius: 50%; background: #fbefd0; }
+.dieuKhien input::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid #2a1b12; border-radius: 50%; background: #fbefd0; }
+.gio { font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 640px) {
+  .doan { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .doan button { padding: 5px 14px; }
+  .khung .doan span { font-size: 1.25rem; }
+  .phuDe { min-height: 122px; }
+}

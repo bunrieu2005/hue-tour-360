@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Poster HueCraft</title>
+<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=block&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--hong:#fbc9cb;--do:#a5142c;--kem:#fff6dd;--muc:#2a1a12;--la:#1f6a43}
+*{box-sizing:border-box;margin:0}
+body{width:1240px;height:1754px;position:relative;overflow:hidden;background:var(--hong);color:#4a1420;font-family:'Be Vietnam Pro',sans-serif}
+h1{position:absolute;color:var(--do);left:64px;top:128px;font:700 92px/1.29 'Lemonada',sans-serif;white-space:nowrap}
+h1 span{display:block}
+.nam{position:relative;z-index:0;font-size:176px;line-height:1.3;color:#ffc91f;-webkit-text-stroke:12px var(--muc);paint-order:stroke fill;stroke-linejoin:round;filter:drop-shadow(0 7px 5px #7a1f3055)}
+.nam::before{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;-webkit-text-stroke:0;color:#fffaf0;text-shadow:15.0px 0.0px 0 #fffaf0,14.7px 2.9px 0 #fffaf0,13.9px 5.7px 0 #fffaf0,12.5px 8.3px 0 #fffaf0,10.6px 10.6px 0 #fffaf0,8.3px 12.5px 0 #fffaf0,5.7px 13.9px 0 #fffaf0,2.9px 14.7px 0 #fffaf0,0.0px 15.0px 0 #fffaf0,-2.9px 14.7px 0 #fffaf0,-5.7px 13.9px 0 #fffaf0,-8.3px 12.5px 0 #fffaf0,-10.6px 10.6px 0 #fffaf0,-12.5px 8.3px 0 #fffaf0,-13.9px 5.7px 0 #fffaf0,-14.7px 2.9px 0 #fffaf0,-15.0px 0.0px 0 #fffaf0,-14.7px -2.9px 0 #fffaf0,-13.9px -5.7px 0 #fffaf0,-12.5px -8.3px 0 #fffaf0,-10.6px -10.6px 0 #fffaf0,-8.3px -12.5px 0 #fffaf0,-5.7px -13.9px 0 #fffaf0,-2.9px -14.7px 0 #fffaf0,-0.0px -15.0px 0 #fffaf0,2.9px -14.7px 0 #fffaf0,5.7px -13.9px 0 #fffaf0,8.3px -12.5px 0 #fffaf0,10.6px -10.6px 0 #fffaf0,12.5px -8.3px 0 #fffaf0,13.9px -5.7px 0 #fffaf0,14.7px -2.9px 0 #fffaf0}
+.moi{font-size:73px;line-height:1.4;margin-top:-4px}
+.logo{position:absolute;left:62px;top:28px;width:108px;height:108px;border-radius:50%}
+#stage{position:absolute;left:0;top:500px;width:1240px;height:740px}
+#persp{position:absolute;inset:0;perspective:2300px;perspective-origin:50% 0}
+#world{position:absolute;left:50%;top:0;width:1600px;height:1000px;margin-left:-800px;transform-origin:50% 0;transform:scale(.685) rotateX(27deg);}
+#world img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 26px 22px #7a1f3066)}
+#world svg{position:absolute;inset:0}
+.mk{position:absolute;width:0;height:0}
+.p{position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(0 5px 4px #2a1a1255)}
+.p img{display:block;width:100%}
+.lb{position:absolute;transform:translate(-50%,0);background:#fffaf0;border:2.5px solid var(--muc);color:var(--muc);padding:3px 14px 8px;text-align:center;white-space:nowrap;box-shadow:0 4px 0 #2a1a1230}
+.lb b{display:block;font:700 23px/1.45 'Lemonada',sans-serif}
+.lb span{display:block;font-size:18px;line-height:1.2;font-weight:600;color:#8c2c1c}
+.dai{position:absolute;left:0;top:1272px;width:1240px;display:flex;gap:6px}
+.dai div{flex:none}
+.dai img{display:block;height:242px;width:100%;object-fit:cover}
+.dai h2{color:var(--do);font:700 31px/1.4 'Lemonada',sans-serif;margin:14px 0 0}
+.dai p{font-size:20px;line-height:1.42;font-weight:500;color:#4a1420}
+.dai .t{padding-right:18px}
+.dai div:first-child .t{padding-left:64px}
+.dai div:last-child .t{padding-right:64px}
+footer{position:absolute;left:0;right:0;bottom:0;height:158px;background:var(--la);color:var(--kem);display:flex;align-items:center;justify-content:space-between;padding:0 64px}
+footer .a{font-size:25px;font-weight:600}
+footer .b{font:700 52px/1.3 'Lemonada',sans-serif;margin-top:-2px}
+footer .q{display:flex;align-items:center;gap:22px;font-size:22px;line-height:1.35;font-weight:600;text-align:right}
+footer .q img{width:130px;height:130px;display:block}
+#mai{position:absolute;left:0;top:-14px;width:1240px;height:1754px;pointer-events:none;z-index:5;filter:drop-shadow(0 5px 4px #7a1f3044)}
+</style></head><body>
+<h1><span class="nam" data-t="Xuân 2027">Xuân 2027</span><span class="moi">hẹn nhau ở làng nghề Huế</span></h1>
+<img class="logo" src="../frontend/public/trang-chu-gioi-thieu/fanpage-logo.webp">
+<div id="stage"><div id="persp"><div id="world"><img src="../frontend/public/ban-do/nen.webp"><svg viewBox="0 0 1600 1000" id="duong"></svg></div></div><div id="vat"></div></div>
+<svg id="mai" viewBox="0 0 1240 1754"></svg>
+<section class="dai">
+<div style="width:363px"><img src="../frontend/public/huongthuyxuan-img/bao-huong-thuy-xuan-12.webp"><div class="t"><h2>Gặp nghệ nhân</h2></div></div>
+<div style="width:363px"><img src="../frontend/public/tranhlangsinh-img/bao-lang-sinh-9.webp"><div class="t"><h2>Đọc chuyện làng</h2></div></div>
+<div style="width:502px"><img src="../frontend/public/trang-chu-gioi-thieu/man-360.webp"><div class="t"><h2>Dạo xưởng 360°</h2></div></div>
+</section>
+<footer><div><div class="a">Mở bản đồ làng nghề tại</div><div class="b">huecraft.vn</div></div><div class="q"><span>Quét mã<br>để bắt đầu</span><img src="qr-xuan.svg"></div></footer>
+<script>
+// Vị trí trên tờ bản đồ 1600×1000. Làng: [hình, x, y, rộng, tên, nghề]
+const LANG=[['phuoctich',470,318,176,'Phước Tích','Gốm cổ'],['sinh',985,300,178,'Làng Sình','Tranh khắc gỗ'],['thanhtien',1275,468,180,'Thanh Tiên','Hoa giấy'],['aluoi',262,700,196,'A Lưới','Dệt zèng'],['thuyxuan',715,838,196,'Thủy Xuân','Hương trầm'],['nonla',1275,812,196,'Vân Thê','Nón lá']];
+const CANH=[['nui2',150,480,215],['nui1',395,560,200],['nui1',105,640,160],['nui2',440,915,215],['nui1',165,945,215],['thong',475,735,48],['thong',520,765,40],['thong',905,905,46],['ngomon',800,560,205],['thienmu',590,600,58],['tre',640,330,52],['nha',745,300,64],['tre',985,520,50],['cau',1470,560,50],['nha',1060,660,66],['cau',1000,690,48],['nha',1470,720,66],['nha',985,900,66],['cau',1075,925,48],['do',1012,455,70],['do',1395,395,62],['thuyen',1470,205,62],['may1',255,235,165],['may2',1290,150,120]];
+const C=[905,592],W=document.getElementById('world'),V=document.getElementById('vat');
+const svg=document.getElementById('duong');
+svg.innerHTML=LANG.map(([,x,y])=>{const mx=(x+C[0])/2+(y-C[1])*.16,my=(y+C[1])/2-(x-C[0])*.16;return `<path d="M${C} Q${mx} ${my} ${x} ${y}" fill="none" stroke="#b3261e" stroke-width="6" stroke-dasharray="4 15" stroke-linecap="round"/>`}).join('');
+const o=V.getBoundingClientRect();
+const pos=(x,y)=>{const m=document.createElement('i');m.className='mk';m.style.cssText=`left:${x}px;top:${y}px`;W.append(m);const r=m.getBoundingClientRect();m.remove();return [r.left-o.left,r.top-o.top]};
+const ve=(h,x,y,w,z)=>{const[a,b]=pos(x,y);const k=.86+.2*y/1000;V.insertAdjacentHTML('beforeend',`<div class="p" style="left:${a}px;top:${b}px;width:${w*k}px;z-index:${z}"><img src="../frontend/public/ban-do/${h}.webp"></div>`);return[a,b]};
+CANH.forEach(([h,x,y,w])=>ve(h,x,y,w,y));
+LANG.forEach(([h,x,y,w,t,n])=>{const[a,b]=ve(h,x,y,w,y+2);V.insertAdjacentHTML('beforeend',`<div class="lb" style="left:${a}px;top:${b-4}px;z-index:${y+1000}"><b>${t}</b><span>${n}</span></div>`)});
+
+// Cành hoàng mai: nét mực + viền giấy kem giống hình trên bản đồ
+const M='#2a1a12',K='#fffaf0';
+const canh=[['M1260 30C1150 78 1050 52 930 84S760 96 668 62',15],['M1120 62C1085 100 1075 120 1030 140',9],['M935 84C900 50 880 36 842 22',8],['M1262 120C1215 160 1205 220 1212 290',11]];
+const hoa=[[1180,62,44,10],[1062,58,36,40],[1034,126,29,20],[945,80,34,65],[838,26,29,5],[800,92,33,30],[690,68,27,50],[1216,178,38,25],[1206,284,30,0]];
+const nu=[[742,86,-20],[890,46,-50],[1092,104,200],[1128,40,20],[655,56,-80],[1213,234,70]];
+const la=[[1118,82,120],[1000,62,-70],[985,82,110],[870,92,100],[765,92,-60],[722,80,140],[905,62,-20],[1240,140,-110],[1190,240,160]];
+const canhHoa=a=>`<path transform="rotate(${a})" d="M0 -6C-22 -14 -27 -40 -11 -49C-5 -52 -2 -47 0 -45C3 -49 8 -52 13 -47C27 -36 20 -13 0 -6Z"/>`;
+const bong=([x,y,r,g])=>{const p=[0,72,144,216,288].map(canhHoa).join('');const nhi=[...Array(10)].map((_,i)=>{const a=i*36*Math.PI/180,d=i%2?17:13;return `<path d="M0 0L${Math.cos(a)*d} ${Math.sin(a)*d}" stroke="#b4511c" stroke-width="2.4"/><circle cx="${Math.cos(a)*d}" cy="${Math.sin(a)*d}" r="2.9" fill="#b3261e"/>`}).join('');
+return `<g transform="translate(${x} ${y}) rotate(${g}) scale(${r/50})"><g fill="${K}" stroke="${K}" stroke-width="15" stroke-linejoin="round">${p}</g><g fill="#ffc91f" stroke="${M}" stroke-width="3.6" stroke-linejoin="round">${p}</g>${[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M0 -22V-35" stroke="#e08a12" stroke-width="3" stroke-linecap="round"/>`).join('')}${nhi}<circle r="5.5" fill="#8fb63a" stroke="${M}" stroke-width="2"/></g>`};
+const lop=(d,f)=>`<path d="${d}" fill="${f}" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`,vien=d=>`<path d="${d}" fill="${K}" stroke="${K}" stroke-width="12" stroke-linejoin="round"/>`;
+const L='M0 0C-13 -14 -11 -34 0 -46C11 -34 13 -14 0 0Z',N='M0 0C-13 -6 -12 -24 0 -32C12 -24 13 -6 0 0Z';
+const dat=(ds,d,f,k)=>ds.map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${f(d)}</g>`).join('');
+const net=(c,t)=>canh.map(([d,w])=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w+t}" stroke-linecap="round"/>`).join('');
+// cánh rơi: [x, y, xoay]
+const roi=[[596,118,70],[1206,452,30],[1120,498,110],[30,520,200],[1216,560,60],[22,470,20]];
+document.getElementById('mai').innerHTML=net(K,15)+dat(la,L,vien,.95)+dat(nu,N,vien,.9)+net(M,5)+net('#7b4a2b',-1)+dat(la,L,d=>lop(d,'#86b53d')+'<path d="M0 -6V-34" stroke="#3f6b22" stroke-width="2"/>',.95)+dat(nu,N,d=>lop(d,'#ffd84d')+lop('M-10 -6C-8 -16 8 -16 10 -6C6 2 -6 2 -10 -6Z','#86b53d'),.9)+hoa.map(bong).join('')+roi.map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(.55)" fill="#ffc91f" stroke="${M}" stroke-width="4">${canhHoa(0)}</g>`).join('');
+</script></body></html>

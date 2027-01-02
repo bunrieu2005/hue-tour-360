@@ -17,6 +17,8 @@ import s from './VillagePage.module.css';
 import SectionBackdrop from './SectionBackdrop';
 import InkFrame from './InkFrame';
 import { getSectionBackground } from '@/data/villageBackgrounds';
+import { HO_SO_NGHE_NHAN } from '@/data/ngheNhan';
+import HoSoNgheNhan from './HoSoNgheNhan';
 
 const COPY = {
   vi: {
@@ -56,7 +58,15 @@ interface ArtisanHeroProps {
   lang: 'vi' | 'en';
 }
 
+/** Làng có hồ sơ trong data/ngheNhan.ts dùng giao diện mới, các làng khác giữ giao diện cũ. */
 export default function ArtisanHero({ book, lang }: ArtisanHeroProps) {
+  const hoSo = HO_SO_NGHE_NHAN[book.villageId];
+  if (!hoSo) return <ArtisanHeroCu book={book} lang={lang} />;
+  const { name, portrait } = book.artisan;
+  return <HoSoNgheNhan villageId={book.villageId} hoSo={hoSo} ten={name} chanDung={portrait} lang={lang} />;
+}
+
+function ArtisanHeroCu({ book, lang }: ArtisanHeroProps) {
   const { language } = useLanguage();
   const t = COPY[lang];
   const reduce = useReducedMotion();

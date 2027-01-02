@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Poster HueCraft</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=block&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--tim:#35245f;--tim-dam:#271a4a;--kem:#fdf0d0;--muc:#2a1a12;--vang:#f4b73f}
+*{box-sizing:border-box;margin:0}
+body{width:1240px;height:1754px;position:relative;overflow:hidden;background:var(--tim);color:var(--kem);font-family:'Be Vietnam Pro',sans-serif}
+h1{position:absolute;left:64px;top:52px;font:900 128px/1.13 'Playfair Display',serif;letter-spacing:-.022em;white-space:nowrap}
+.sub{position:absolute;left:70px;top:362px;font-size:29px;line-height:1.45;font-weight:500}
+.logo{position:absolute;right:64px;top:42px;width:122px;height:122px;border-radius:50%}
+#stage{position:absolute;left:0;top:436px;width:1240px;height:740px}
+#persp{position:absolute;inset:0;perspective:2300px;perspective-origin:50% 0}
+#world{position:absolute;left:50%;top:0;width:1600px;height:1000px;margin-left:-800px;transform-origin:50% 0;transform:scale(.7) rotateX(27deg);}
+#world img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 26px 22px #140b2c99)}
+#world svg{position:absolute;inset:0}
+.mk{position:absolute;width:0;height:0}
+.p{position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(0 5px 4px #2a1a1255)}
+.p img{display:block;width:100%}
+.lb{position:absolute;transform:translate(-50%,0);background:#fffaf0;border:2.5px solid var(--muc);color:var(--muc);padding:3px 14px 8px;text-align:center;white-space:nowrap;box-shadow:0 4px 0 #2a1a1230}
+.lb b{display:block;font:800 27px/1.25 'Playfair Display',serif}
+.lb span{display:block;font-size:18px;line-height:1.2;font-weight:600;color:#8c2c1c}
+.dai{position:absolute;left:0;top:1216px;width:1240px;display:flex;gap:6px}
+.dai div{flex:none}
+.dai img{display:block;height:242px;width:100%;object-fit:cover}
+.dai h2{font:800 31px/1.2 'Playfair Display',serif;margin:18px 0 5px}
+.dai p{font-size:20px;line-height:1.42;font-weight:500;color:#e6d9ef}
+.dai .t{padding-right:18px}
+.dai div:first-child .t{padding-left:64px}
+.dai div:last-child .t{padding-right:64px}
+footer{position:absolute;left:0;right:0;bottom:0;height:158px;background:var(--vang);color:var(--tim-dam);display:flex;align-items:center;justify-content:space-between;padding:0 64px}
+footer .a{font-size:25px;font-weight:600}
+footer .b{font:900 66px/1.1 'Playfair Display',serif;letter-spacing:-.01em;margin-top:-4px}
+footer .q{display:flex;align-items:center;gap:22px;font-size:22px;line-height:1.35;font-weight:600;text-align:right}
+footer .q img{width:130px;height:130px;display:block}
+</style></head><body>
+<h1>Đi một vòng<br>sáu làng nghề Huế</h1>
+<img class="logo" src="../frontend/public/trang-chu-gioi-thieu/fanpage-logo.webp">
+<p class="sub">Mở bản đồ, chọn một làng, rồi bước vào xưởng gặp người giữ nghề.</p>
+<div id="stage"><div id="persp"><div id="world"><img src="../frontend/public/ban-do/nen.webp"><svg viewBox="0 0 1600 1000" id="duong"></svg></div></div><div id="vat"></div></div>
+<section class="dai">
+<div style="width:363px"><img src="../frontend/public/huongthuyxuan-img/bao-huong-thuy-xuan-12.webp"><div class="t"><h2>Gặp nghệ nhân</h2><p>Mệ Tuyết và nghề làm hương ở Thủy Xuân.</p></div></div>
+<div style="width:363px"><img src="../frontend/public/tranhlangsinh-img/bao-lang-sinh-9.webp"><div class="t"><h2>Đọc chuyện làng</h2><p>Mỗi làng một cuốn sổ, lật từng trang để xem.</p></div></div>
+<div style="width:502px"><img src="../frontend/public/trang-chu-gioi-thieu/man-360.webp"><div class="t"><h2>Dạo xưởng 360°</h2><p>Đứng giữa xưởng tranh Làng Sình,<br>xoay một vòng để ngắm.</p></div></div>
+</section>
+<footer><div><div class="a">Mở bản đồ làng nghề tại</div><div class="b">huecraft.vn</div></div><div class="q"><span>Quét mã<br>để bắt đầu</span><img src="qr.svg"></div></footer>
+<script>
+// Vị trí trên tờ bản đồ 1600×1000. Làng: [hình, x, y, rộng, tên, nghề]
+const LANG=[['phuoctich',470,318,176,'Phước Tích','Gốm cổ'],['sinh',985,300,178,'Làng Sình','Tranh khắc gỗ'],['thanhtien',1275,468,180,'Thanh Tiên','Hoa giấy'],['aluoi',262,700,196,'A Lưới','Dệt zèng'],['thuyxuan',715,838,196,'Thủy Xuân','Hương trầm'],['nonla',1275,812,196,'Vân Thê','Nón lá']];
+const CANH=[['nui2',150,480,215],['nui1',395,560,200],['nui1',105,640,160],['nui2',440,915,215],['nui1',165,945,215],['thong',475,735,48],['thong',520,765,40],['thong',905,905,46],['ngomon',800,560,205],['thienmu',590,600,58],['tre',640,330,52],['nha',745,300,64],['tre',985,520,50],['cau',1470,560,50],['nha',1060,660,66],['cau',1000,690,48],['nha',1470,720,66],['nha',985,900,66],['cau',1075,925,48],['do',1012,455,70],['do',1395,395,62],['thuyen',1470,205,62],['may1',255,235,165],['may2',1290,150,120]];
+const C=[905,592],W=document.getElementById('world'),V=document.getElementById('vat');
+const svg=document.getElementById('duong');
+svg.innerHTML=LANG.map(([,x,y])=>{const mx=(x+C[0])/2+(y-C[1])*.16,my=(y+C[1])/2-(x-C[0])*.16;return `<path d="M${C} Q${mx} ${my} ${x} ${y}" fill="none" stroke="#b3261e" stroke-width="6" stroke-dasharray="4 15" stroke-linecap="round"/>`}).join('');
+const o=V.getBoundingClientRect();
+const pos=(x,y)=>{const m=document.createElement('i');m.className='mk';m.style.cssText=`left:${x}px;top:${y}px`;W.append(m);const r=m.getBoundingClientRect();m.remove();return [r.left-o.left,r.top-o.top]};
+const ve=(h,x,y,w,z)=>{const[a,b]=pos(x,y);const k=.86+.2*y/1000;V.insertAdjacentHTML('beforeend',`<div class="p" style="left:${a}px;top:${b}px;width:${w*k}px;z-index:${z}"><img src="../frontend/public/ban-do/${h}.webp"></div>`);return[a,b]};
+CANH.forEach(([h,x,y,w])=>ve(h,x,y,w,y));
+LANG.forEach(([h,x,y,w,t,n])=>{const[a,b]=ve(h,x,y,w,y+2);V.insertAdjacentHTML('beforeend',`<div class="lb" style="left:${a}px;top:${b-4}px;z-index:${y+1000}"><b>${t}</b><span>${n}</span></div>`)});
+</script></body></html>
