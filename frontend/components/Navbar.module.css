@@ -1,0 +1,50 @@
+/* THANH ĐIỀU HƯỚNG THU GỌN: lướt xuống co thành thanh nhỏ, lướt lên bung lại (xem useThuGon.ts).
+   .an = phần ẩn khi thu gọn. Kiểu dáng đầy đủ nằm ở class Tailwind trong Navbar.tsx. */
+.thanh { --t: 0.32s cubic-bezier(0.3, 0.8, 0.3, 1); transition: padding var(--t); }
+.khung { transition: max-width var(--t), padding var(--t), border-radius var(--t); }
+.logo { transition: width var(--t), height var(--t), transform 0.15s; }
+.giua button,
+.giua > div,
+.nut { transition: padding var(--t), min-height var(--t), color 0.15s, background-color 0.15s, border-color 0.15s; }
+.an {
+  max-width: 30rem;
+  max-height: 64px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  transition: max-width var(--t), max-height var(--t), opacity 0.2s, visibility 0s;
+}
+
+.thanh[data-gon] { padding-top: 6px; }
+.thanh[data-gon] .khung { max-width: 580px; padding: 4px 8px; border-radius: 999px; gap: 8px; justify-content: center; }
+.thanh[data-gon] .logo { width: 30px; height: 30px; }
+.thanh[data-gon] .an {
+  max-width: 0;
+  max-height: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden; /* phím Tab bỏ qua phần đang ẩn */
+  transition: max-width var(--t), max-height var(--t), opacity 0.2s, visibility 0s 0.2s;
+}
+.thanh[data-gon] .giua { padding: 0; border-color: transparent; background: none; box-shadow: none; backdrop-filter: none; }
+.thanh[data-gon] :is(.giua button, .giua > div, .nut) { min-height: 32px; padding-block: 4px; }
+
+/* trang làng: một hàng gồm logo, tên làng, nút về bản đồ */
+.thanh[data-gon] .khungLang { max-width: 480px; flex-wrap: nowrap; justify-content: space-between; }
+.thanh[data-gon] .khungLang .giua { order: 0; width: auto; }
+
+/* điện thoại, máy tính bảng: chỉ còn hàng menu */
+@media (max-width: 1023px) {
+  .thanh[data-gon] .khung:not(.khungLang) { row-gap: 0; }
+  .thanh[data-gon] .khung:not(.khungLang) .logoCum { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thanh,
+  .khung,
+  .logo,
+  .an,
+  .nut,
+  .giua button,
+  .giua > div,
+  .thanh[data-gon] .an { transition: none; }
+}

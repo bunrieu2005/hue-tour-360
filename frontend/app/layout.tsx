@@ -4,7 +4,6 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { ProgressProvider } from "@/context/ProgressContext";
 import { Toaster } from "sonner";
 import Script from "next/script";
-import ChatBox from "@/components/AITourGuide/ChatBox";
 import {
     Alex_Brush,
     Be_Vietnam_Pro,
@@ -12,6 +11,8 @@ import {
     Lora,
     Playfair_Display,
     Merriweather,
+    Patrick_Hand,
+    Protest_Revolution,
 } from "next/font/google";
 import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
@@ -46,10 +47,19 @@ const backToBlack = localFont({
     display: "swap",
 });
 
-const lienxo = localFont({
-    src: "./fonts/font-lienxo.ttf",
+// Tiêu đề trang chủ: nét cọ khô như in từ ván khắc
+const netCo = Protest_Revolution({
+    subsets: ["latin", "vietnamese"],
     weight: "400",
-    variable: "--font-lienxo",
+    variable: "--font-co",
+    display: "swap",
+});
+
+// Menu và câu mô tả trang chủ: chữ viết tay
+const vietTay = Patrick_Hand({
+    subsets: ["latin", "vietnamese"],
+    weight: "400",
+    variable: "--font-tay",
     display: "swap",
 });
 
@@ -150,16 +160,11 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="vi">
-        <body className={`${cormorantGaramond.variable} ${alexBrush.variable} ${backToBlack.variable} ${lienxo.variable} ${playfairDisplay.variable} ${lora.variable} ${merriweather.variable} ${beVietnamPro.variable} ${GeistSans.variable} ${GeistSerif.variable} ${conten.variable} bg-[#0E0602] text-white antialiased`}>
+        <body className={`${cormorantGaramond.variable} ${alexBrush.variable} ${backToBlack.variable} ${netCo.variable} ${vietTay.variable} ${playfairDisplay.variable} ${lora.variable} ${merriweather.variable} ${beVietnamPro.variable} ${GeistSans.variable} ${GeistSerif.variable} ${conten.variable} bg-[#0E0602] text-white antialiased`}>
         <LanguageProvider>
             <ProgressProvider>
                 {/* Nội dung các trang */}
                 {children}
-
-                {/* 🔥 ĐẶT CHATBOX Ở ĐÂY ĐỂ NÓ NỔI GÓC DƯỚI BÊN PHẢI MỌI TRANG */}
-                <div className="fixed bottom-6 right-6 z-50 w-80 sm:w-96 shadow-2xl">
-                    <ChatBox />
-                </div>
 
                 <Toaster position="top-right" richColors />
             </ProgressProvider>

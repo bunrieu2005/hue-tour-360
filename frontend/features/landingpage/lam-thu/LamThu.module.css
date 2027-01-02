@@ -1,0 +1,11 @@
+/* GIỚI THIỆU LÀM THỬ – tranh treo: xem components/tranh-treo */
+.khung h2 {
+  margin-bottom: 22px;
+  font-family: var(--font-co), 'Yu Mincho', 'Hiragino Mincho ProN', serif !important;
+  font-size: clamp(2.7rem, 1.8rem + 3.6vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  word-spacing: 0.16em;
+  text-align: center;
+  color: #f6cf73;
+}

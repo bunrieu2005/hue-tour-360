@@ -1,0 +1,133 @@
+/* BƯỚC VÀO LÀNG NGHỀ – nền nâu đậm; sổ bên trái, bốn tranh treo sào tre bên phải (xem components/tranh-treo) */
+
+.section {
+  --le: 16px;
+  position: relative;
+  isolation: isolate;
+  padding: 56px var(--le) 64px;
+  color: #fff9ef;
+  background: #2b1a10;
+}
+
+/* Ảnh nền của làng vẫn dùng chung SectionBackdrop, chỉ đổi lớp phủ kem → nâu cho riêng phần này */
+.backdrop {
+  --bg-overlay-strong: #24140b;
+  --bg-text-scrim: #24140b;
+  --bg-tint-opacity: 1;
+  --bg-fade: #2b1a10;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  isolation: isolate;
+}
+
+.layout {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.section .heading {
+  margin-bottom: 22px;
+  font-family: var(--font-co), serif !important;
+  font-size: clamp(2.5rem, 1.7rem + 3.4vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  word-spacing: 0.14em;
+  text-align: center;
+  text-wrap: balance;
+  color: #f6cf73;
+}
+
+.layout { display: grid; gap: 20px; }
+.layout .heading { margin-bottom: 8px; }
+.tranh { width: 100%; min-width: 0; max-width: 720px; margin: 0 auto; }
+
+/* Sổ cao --so / 0.76; bốn tranh cao 2 × cạnh + 130px.
+   Chọn bề ngang sổ sao cho hai bên cao bằng nhau và vừa khít bề ngang trang. */
+@media (min-width: 1024px) {
+  .layout {
+    --so: calc((min(100vw - 84px, 1300px) - 4px) / 2.316);
+    grid-template-columns: var(--so) calc(var(--so) / 0.76 - 52px);
+    gap: 24px 56px;
+    justify-content: center;
+    align-items: start;
+  }
+  .layout .heading { grid-column: 1 / -1; }
+  .tranh { max-width: none; }
+  /* cuộn tới thì vẫn thấy tiêu đề phía trên */
+  .section .layout > [id]:not(h2) { scroll-margin-top: 230px; }
+}
+
+/* nút trong thông báo */
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #2b1a10;
+  background: #f2b544;
+}
+.primary:hover { background: #ffc95f; }
+.primary svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- Thông báo chưa mở ---------- */
+.lock {
+  width: min(440px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border-radius: 20px;
+  color: #21150f;
+  background: #fff9ef;
+}
+.lock::backdrop { background: rgb(20 10 4 / 0.7); }
+.lockBody { padding: 28px 24px 24px; }
+.lockIcon { width: 28px; height: 28px; color: #9a5a12; }
+.lockTitle {
+  margin: 12px 0 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.lockText { line-height: 1.6; color: #5d4d38; }
+.lockActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.lockClose {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #68432c;
+}
+.lockClose:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lock :focus-visible { outline: 3px solid #9a5a12; outline-offset: 2px; }
+
+/* ---------- Trò làm thử, phủ toàn màn hình ---------- */
+.game {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.game[open] { animation: moGame 0.35s cubic-bezier(0.22, 0.8, 0.24, 1); }
+@keyframes moGame { from { opacity: 0; transform: translateY(40px) scale(0.97); } }
+.game::backdrop { background: rgb(20 10 4 / 0.7); }
+
+@media (min-width: 640px) {
+  .section { --le: 32px; padding-block: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game[open] { animation: none; }
+}

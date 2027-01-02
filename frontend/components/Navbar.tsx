@@ -8,6 +8,8 @@ import { useProgress } from '@/context/ProgressContext';
 import { Globe, LogIn, X, ArrowLeft } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import AuthForm, { type AuthPayload } from '@/components/auth/AuthForm';
+import { useThuGon } from './useThuGon';
+import n from './Navbar.module.css';
 
 interface NavbarProps {
   currentPage?: 'landing' | 'home' | 'map' | 'rewards';
@@ -52,6 +54,7 @@ export default function Navbar({
   const pathname = usePathname();
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [userName, setUserName] = useState<string | null>(null);
+  const [gon, setGon] = useThuGon();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const { language, setLanguage } = useLanguage();
@@ -116,7 +119,7 @@ export default function Navbar({
 
   /** Bộ chuyển ngôn ngữ VI/EN/JP – kiểu trang chủ, dùng chung cho trang làng. */
   const langSwitch = (
-    <div className="flex items-center p-1 rounded-xl bg-[#100803]/60 border border-amber-500/15 shadow-inner gap-0.5">
+    <div className={`${variant === 'village' ? n.an : ''} flex items-center p-1 rounded-xl bg-[#100803]/60 border border-amber-500/15 shadow-inner gap-0.5`}>
       <div className="hidden px-1 text-amber-200/70 sm:block">
         <Globe className="w-3.5 h-3.5" />
       </div>
@@ -141,7 +144,7 @@ export default function Navbar({
 
   /** Cụm phải của trang chủ (đăng nhập · Facebook · ngôn ngữ). */
   const renderRight = () => (
-    <div className="flex items-center gap-2.5">
+    <div className={`${n.an} flex shrink-0 items-center gap-2 sm:gap-2.5`}>
       {userName ? (
         <div className="flex items-center gap-2 rounded-xl border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold text-[#493326] shadow-sm sm:px-3" aria-label={`Đã đăng nhập với tài khoản ${userName}`}>
           <span className="flex h-6 w-6 items-center justify-center rounded-md bg-amber-800 text-xs font-bold text-amber-50">{userName.charAt(0)}</span>
@@ -178,7 +181,7 @@ export default function Navbar({
         rel="noopener noreferrer"
         aria-label="Mở trang Facebook"
         title="Facebook"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/25 bg-[#100803]/60 transition-colors hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/25 sm:flex bg-[#100803]/60 transition-colors hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
       >
         <Image
           src="/icon/fb.png"
@@ -189,43 +192,28 @@ export default function Navbar({
         />
       </a>
 
-      <div className="flex items-center p-1 rounded-xl bg-[#100803]/60 border border-amber-500/15 shadow-inner gap-0.5">
-
-        <div className="px-1 text-amber-200/70">
-          <Globe className="w-3.5 h-3.5" />
-        </div>
-
-        {LANG_OPTIONS.map((item) => (
-          <button
-            key={item.code}
-            onClick={() => setLanguage(item.code)}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              currentLang === item.code
-                ? 'bg-amber-500 text-stone-950 shadow-sm'
-                : 'text-stone-300 hover:text-white hover:bg-white/5'
-            }`}
-            title={item.label}
-          >
-            {item.shortLabel}
-          </button>
-        ))}
-      </div>
+      {langSwitch}
     </div>
   );
 
   return (
     <>
-    <header className="fixed top-0 inset-x-0 z-50 w-full px-3 sm:px-6 lg:px-8 pt-3 transition-all pointer-events-none">
+    <header
+      data-gon={gon || undefined}
+      // dùng phím Tab vào thanh thì bung ra để tới được mọi nút
+      onFocusCapture={(e) => e.target.matches(':focus-visible') && setGon(false)}
+      className={`${n.thanh} fixed top-0 inset-x-0 z-50 w-full px-2 sm:px-6 lg:px-8 pt-2 sm:pt-3 pointer-events-none`}
+    >
       {variant === 'village' ? (
         /* Trang làng: NGUYÊN khung navbar trang chủ, nội dung riêng (quay lại + tên làng) */
-        <div className={`${NAVBAR_GLASS_PILL_CLASS} pointer-events-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-4`}>
+        <div className={`${n.khung} ${n.khungLang} ${NAVBAR_GLASS_PILL_CLASS} pointer-events-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 sm:gap-4`}>
 
         {/* LOGO */}
         <div
           onClick={() => router.push('/')}
-          className="flex items-center gap-3 cursor-pointer group shrink-0"
+          className={`${n.logoCum} flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0`}
         >
-          <div className="relative h-9 w-9 shrink-0 transition-transform group-hover:scale-105 sm:h-11 sm:w-11">
+          <div className={`${n.logo} relative h-9 w-9 shrink-0 group-hover:scale-105 sm:h-11 sm:w-11`}>
             <Image
               src="/icon/icon-page.png"
               alt=""
@@ -235,7 +223,7 @@ export default function Navbar({
             />
           </div>
 
-          <div className="hidden flex-col sm:flex">
+          <div className={`${n.an} flex flex-col max-[359px]:hidden`}>
             <div className="flex items-center gap-2">
               <span
                 className="font-alex-brush text-[1.7rem] leading-none text-amber-300 group-hover:text-amber-200 transition-colors sm:text-[2rem]"
@@ -247,8 +235,8 @@ export default function Navbar({
         </div>
 
         {/* GIỮA: cụm tối giống menu trang chủ, tên làng hiển thị như tab đang chọn */}
-        <div className="flex min-w-0 items-center px-1.5 py-1 rounded-xl bg-[#100803]/55 border border-amber-500/10 backdrop-blur-md shadow-inner sm:px-2">
-          <div className="min-w-0 rounded-lg border border-amber-500/40 bg-amber-500/20 px-3 py-1.5 text-center shadow-sm sm:px-5">
+        <div className={`${n.giua} order-last flex w-full min-w-0 items-center rounded-xl sm:order-none sm:w-auto sm:border sm:border-amber-500/10 sm:bg-[#100803]/55 sm:px-2 sm:py-1 sm:shadow-inner sm:backdrop-blur-md`}>
+          <div className="flex w-full min-w-0 items-baseline justify-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/20 px-3 py-1.5 text-center shadow-sm sm:block sm:px-5">
             <h1
               className="truncate font-navbar-script text-[15px] leading-tight text-amber-300 sm:text-base"
               style={{ textTransform: 'none' }}
@@ -257,7 +245,7 @@ export default function Navbar({
               {villageName?.normalize('NFC')}
             </h1>
             {artisanName && (
-              <p className="truncate font-navbar-script text-[11px] leading-tight text-stone-300 sm:text-xs">
+              <p className={`${n.an} hidden truncate font-navbar-script sm:block text-[12px] leading-tight text-stone-300`}>
                 {artisanName}{typeof artisanAge === 'number' ? ` • ${artisanAge} tuổi` : ''}
               </p>
             )}
@@ -270,7 +258,7 @@ export default function Navbar({
             type="button"
             onClick={onBack}
             aria-label={backLabel}
-            className="flex items-center gap-1.5 rounded-xl border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold tracking-wide text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:px-3"
+            className={`${n.nut} flex items-center gap-1.5 rounded-xl border border-[#D8C39C] bg-[#F6EBD7] px-2.5 py-2 text-sm font-semibold tracking-wide text-[#493326] shadow-sm transition-colors hover:border-[#C79A54] hover:bg-[#FFF7E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:px-3`}
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-amber-800" />
             <span className="hidden sm:inline">{backLabel}</span>
@@ -279,14 +267,14 @@ export default function Navbar({
         </div>
         </div>
       ) : (
-      <div className={`${NAVBAR_GLASS_PILL_CLASS} pointer-events-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 sm:gap-4`}>
+      <div className={`${n.khung} ${NAVBAR_GLASS_PILL_CLASS} pointer-events-auto px-3 sm:px-6 lg:px-8 py-2 lg:py-2.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 lg:gap-4`}>
 
         {/* LOGO */}
         <div
           onClick={() => router.push('/')}
-          className="flex items-center gap-3 cursor-pointer group shrink-0"
+          className={`${n.logoCum} flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0`}
         >
-          <div className="relative h-9 w-9 shrink-0 transition-transform group-hover:scale-105 sm:h-11 sm:w-11">
+          <div className={`${n.logo} relative h-9 w-9 shrink-0 group-hover:scale-105 sm:h-11 sm:w-11`}>
             <Image
               src="/icon/icon-page.png"
               alt=""
@@ -296,7 +284,7 @@ export default function Navbar({
             />
           </div>
 
-          <div className="flex flex-col">
+          <div className={`${n.an} flex flex-col max-[359px]:hidden`}>
             <div className="flex items-center gap-2">
               <span
                 className="font-alex-brush text-[1.7rem] leading-none text-amber-300 group-hover:text-amber-200 transition-colors sm:text-[2rem]"
@@ -307,16 +295,17 @@ export default function Navbar({
           </div>
         </div>
 
-        {/* CENTER NAV LINKS - DESKTOP */}
-        <nav className="hidden md:flex items-center gap-1 px-2 py-1 rounded-xl bg-[#100803]/55 border border-amber-500/10 backdrop-blur-md shadow-inner">
+        {/* MENU: máy tính nằm giữa; điện thoại và máy tính bảng thành hàng thứ hai, luôn hiện đủ ba mục */}
+        <nav className={`${n.giua} order-last flex w-full items-center gap-1 rounded-xl border border-amber-500/10 bg-[#100803]/55 p-1 shadow-inner lg:order-none lg:w-auto lg:px-2 lg:backdrop-blur-md`}>
 
           {/* TRANG CHỦ */}
           <button
             onClick={() => router.push('/')}
-            className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+            aria-current={activePage === 'landing' ? 'page' : undefined}
+            className={`flex min-h-9 flex-auto cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-semibold transition-all max-[389px]:px-1 max-[389px]:text-[13px] max-[359px]:text-xs lg:px-3 lg:py-2.5 xl:px-5 ${
               activePage === 'landing'
                 ? 'text-amber-300 bg-amber-500/20 border border-amber-500/40 shadow-sm'
-                : 'text-stone-300 hover:text-white hover:bg-white/5'
+                : 'border border-transparent text-stone-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <Image
@@ -324,9 +313,9 @@ export default function Navbar({
               alt=""
               width={18}
               height={18}
-              className="shrink-0 object-contain"
+              className="hidden shrink-0 object-contain lg:block"
             />
-            <span className="font-navbar-script">
+            <span className="font-navbar-script" data-ja={currentLang === 'ja' || undefined}>
               {currentLang === 'en'
                 ? 'Home'
                 : currentLang === 'ja'
@@ -338,10 +327,11 @@ export default function Navbar({
           {/* KHÁM PHÁ LÀNG NGHỀ */}
           <button
             onClick={() => router.push('/home')}
-            className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+            aria-current={activePage === 'home' ? 'page' : undefined}
+            className={`flex min-h-9 flex-auto cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-semibold transition-all max-[389px]:px-1 max-[389px]:text-[13px] max-[359px]:text-xs lg:px-3 lg:py-2.5 xl:px-5 ${
               activePage === 'home'
                 ? 'text-amber-300 bg-amber-500/20 border border-amber-500/40 shadow-sm'
-                : 'text-stone-300 hover:text-white hover:bg-white/5'
+                : 'border border-transparent text-stone-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <Image
@@ -349,9 +339,9 @@ export default function Navbar({
               alt=""
               width={18}
               height={18}
-              className="shrink-0 object-contain"
+              className="hidden shrink-0 object-contain lg:block"
             />
-            <span className="font-navbar-script">
+            <span className="font-navbar-script" data-ja={currentLang === 'ja' || undefined}>
               {currentLang === 'en'
                 ? 'Explore Villages'
                 : currentLang === 'ja'
@@ -369,10 +359,11 @@ export default function Navbar({
           {/* VÉ CỦA TÔI */}
           <button
             onClick={() => router.push('/rewards')}
-            className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+            aria-current={activePage === 'rewards' ? 'page' : undefined}
+            className={`flex min-h-9 flex-auto cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-semibold transition-all max-[389px]:px-1 max-[389px]:text-[13px] max-[359px]:text-xs lg:px-3 lg:py-2.5 xl:px-5 ${
               activePage === 'rewards'
                 ? 'text-amber-300 bg-amber-500/20 border border-amber-500/40 shadow-sm'
-                : 'text-stone-300 hover:text-white hover:bg-white/5'
+                : 'border border-transparent text-stone-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <Image
@@ -380,10 +371,10 @@ export default function Navbar({
               alt=""
               width={18}
               height={18}
-              className="shrink-0 object-contain"
+              className="hidden shrink-0 object-contain lg:block"
             />
 
-            <span className="font-navbar-script">
+            <span className="font-navbar-script" data-ja={currentLang === 'ja' || undefined}>
               {currentLang === 'en'
                 ? 'Voucher'
                 : currentLang === 'ja'

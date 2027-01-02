@@ -1,0 +1,49 @@
+/* Cỡ chữ và khoảng cách tính theo bề ngang bìa (cqw). Font cần !important vì trang làng ép font. */
+.bia { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; border-radius: inherit; }
+.don { position: relative; aspect-ratio: 0.76; }
+.van { position: absolute; inset: 0; width: 100%; height: 100%; color: color-mix(in srgb, var(--book-cover) 80%, #000); }
+.vien {
+  position: absolute;
+  inset: 4cqw 4cqw 4cqw 9cqw; /* bên trái chừa gáy sách */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6cqw 4cqw 3cqw;
+  border: 0.7cqw solid #f6cf73;
+  border-radius: 2cqw;
+  outline: 0.3cqw solid #f6cf73;
+  outline-offset: -2cqw;
+  text-align: center;
+}
+.bia .ten {
+  margin: 0;
+  font-family: var(--font-co), serif !important;
+  font-size: 13.5cqw;
+  font-weight: 400;
+  line-height: 1.12;
+  word-spacing: 0.08em;
+  text-wrap: balance;
+  color: #fdf0cf;
+}
+.bia .bo { margin: 2cqw 0 0; font-family: var(--font-tay), sans-serif !important; font-size: 5cqw; line-height: 1.2; color: #f6cf73; }
+.hinh { position: relative; flex: 1; width: 100%; min-height: 0; margin-top: 5cqw; container-type: size; }
+.lon,
+.dan { position: absolute; filter: drop-shadow(0 2cqw 2cqw rgb(20 10 4 / 0.45)); }
+.lon { inset: 0; }
+.dan { left: -3cqw; bottom: -1cqh; width: min(52cqw, 64cqh); aspect-ratio: 1; }
+.lon img,
+.dan img { object-fit: contain; }
+/* ảnh 3:2 hiện trọn để giữ dấu HueCraft */
+.anh {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(96cqw, 134cqh); /* sổ thấp thì ảnh thu theo chiều cao, không tràn viền */
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1.8cqw solid #fbefd0;
+  border-radius: 1.2cqw;
+  box-shadow: 0 0 0 0.6cqw #2a1b12, 0 3cqw 4cqw rgb(20 10 4 / 0.45);
+  transform: translateX(-50%) rotate(1.2deg);
+}
+.anh img { object-fit: cover; }

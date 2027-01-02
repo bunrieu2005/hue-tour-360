@@ -53,10 +53,9 @@ import {
 } from 'lucide-react';
 import type { VisitInfoItem, Village } from '@/data/villages';
 import { buildStoryPages, type StoryPage } from '@/data/storybook/storyPages';
-import { getVillagePoster } from '@/data/storybook/bookImages';
 import { useFlipSound } from './useFlipSound';
 import st from './StoryBook.module.css';
-import SectionBackdrop from './SectionBackdrop';
+import BiaSo, { mauBia } from './BiaSo';
 
 /** Sự kiện phát ra mỗi lần lật trang (khối nghệ nhân nghe để dừng audio). */
 export const STORY_FLIP_EVENT = 'huecraft:story-flip';
@@ -81,7 +80,7 @@ type Side = 'left' | 'right' | 'single';
 const COPY = {
   vi: {
     kicker: 'Câu chuyện làng nghề',
-    series: 'HueCraft · Câu chuyện làng nghề',
+    series: 'Câu chuyện làng nghề',
     noImage: 'Chưa có ảnh',
     prev: 'Trang trước',
     next: 'Trang sau',
@@ -105,7 +104,7 @@ const COPY = {
   },
   en: {
     kicker: 'The village story',
-    series: 'HueCraft · Craft village stories',
+    series: 'Craft village stories',
     noImage: 'No image yet',
     prev: 'Previous page',
     next: 'Next page',
@@ -362,9 +361,7 @@ export default function StoryBook({ village, lang }: StoryBookProps) {
   );
 
   return (
-    <section id="cau-chuyen" aria-label={t.kicker} className={st.section}>
-      <SectionBackdrop villageId={village.id} part="book" />
-
+    <section id="cau-chuyen" aria-label={t.kicker} className={st.section} style={mauBia(village.id)}>
       {/* ================= Trên trang: sổ đóng ================= */}
       <div ref={stageRef} className={st.stage}>
         {/* khởi động âm thanh mất tới ~250 ms ở lần đầu: làm khi rê chuột tới, không đợi lúc bấm */}
@@ -777,11 +774,7 @@ function PageView({ page, no, side, village, name, lang, fade, still }: PageView
   if (page.kind === 'cover') {
     return (
       <div className={`${st.paper} ${paperSide} ${st.paperCover} ${fadeClass}`}>
-        <div className={`${st.inner} ${st.coverInner}`}>
-          <p className={st.label}>{t.series}</p>
-          <Photo src={getVillagePoster(village)} alt={name} empty={t.noImage} sizes={sizes} size={[1587, 2245]} />
-          <h3 className={st.coverName}>{name}</h3>
-        </div>
+        <BiaSo villageId={village.id} name={name} series={t.series} don={side === 'single'} />
       </div>
     );
   }

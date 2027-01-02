@@ -244,40 +244,38 @@ h6,
   font-family: var(--font-heading) !important;
 }
 
-.font-lienxo-hero,
-.font-lienxo-hero :not(.font-hero-script) {
-  font-family: var(--font-lienxo), sans-serif !important;
-}
-
-h1 .font-hero-script {
-  font-family: var(--font-script), cursive !important;
+/* Hai font mộc mạc của trang chủ (khai báo ở app/layout.tsx):
+   .font-co = nét cọ khô cho tiêu đề, .font-tay = viết tay cho câu chữ và menu.
+   Tiếng Nhật không có trong hai font này nên rơi về font sẵn trên máy. */
+.font-co,
+.font-co * {
+  font-family: var(--font-co), 'Yu Mincho', 'Hiragino Mincho ProN', serif !important;
   font-weight: 400 !important;
-  text-transform: none !important;
+  letter-spacing: 0;
+  word-spacing: 0.1em;
 }
 
+.font-tay,
 .font-navbar-script {
-  font-family: var(--font-script), cursive !important;
+  font-family: var(--font-tay), 'Yu Gothic', 'Hiragino Sans', sans-serif !important;
   font-weight: 400 !important;
 }
 
-.font-hero-body {
-  font-family: var(--font-copy) !important;
+/* chữ viết tay nhỏ hơn font thường cùng cỡ nên phóng lên một chút */
+button > .font-navbar-script:not([data-ja]) {
+  font-size: 1.2em;
+}
+
+h1.font-navbar-script {
+  font-size: 1.15rem;
+}
+
+p.font-navbar-script {
+  font-size: 0.9rem;
 }
 
 .font-hero-ui {
   font-family: var(--font-ui) !important;
-}
-
-/* Hero homepage: đoạn mô tả, 2 nút CTA và dòng thống kê dùng font dễ đọc
-   thay vì font-lienxo (rule .font-lienxo-hero :not(...) ở trên có specificity cao hơn) */
-.font-lienxo-hero .font-hero-body,
-.font-lienxo-hero .font-hero-body * {
-  font-family: var(--font-lora), Georgia, serif !important;
-}
-
-.font-lienxo-hero .font-hero-ui,
-.font-lienxo-hero .font-hero-ui * {
-  font-family: var(--font-be-vietnam-pro), Arial, sans-serif !important;
 }
 
 button,

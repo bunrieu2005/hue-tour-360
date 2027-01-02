@@ -1,108 +1,141 @@
 'use client';
 
+/**
+ * LỘ TRÌNH MỘT BUỔI SÁNG – con đường giấy qua năm chặng, hình dựng 2.5D
+ * Nội dung ở data/itinerary.ts. Màn hình rộng: đường chạy ngang; điện thoại: đường chạy dọc bên trái.
+ */
+
 import { useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
-import { CalendarDays, X } from 'lucide-react';
-import { ITINERARY_STEPS } from '@/data/itinerary';
+import Image from 'next/image';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowRight, X } from 'lucide-react';
+import { getItinerary } from '@/data/itinerary';
+import type { MapVillage } from '@/features/village-map/mapData';
+import s from './ItineraryModal.module.css';
 
 const COPY = {
-  vi: { title: 'Lộ trình chi tiết', duration: '7h30 – 11h30 · Hành trình 4 tiếng trải nghiệm', cta: 'Liên hệ đặt lịch', close: 'Đóng lộ trình' },
-  en: { title: 'Detailed itinerary', duration: '7:30 – 11:30 · A 4-hour experience', cta: 'Book this experience', close: 'Close itinerary' },
+  vi: {
+    title: (v: string) => `Một buổi sáng ở ${v}`,
+    time: 'Từ 7h30 đến 11h30, đi và về trong buổi.',
+    cta: 'Đặt lịch buổi này',
+    close: 'Đóng lộ trình',
+  },
+  en: {
+    title: (v: string) => `A morning in ${v}`,
+    time: '7:30 to 11:30, there and back in one morning.',
+    cta: 'Book this morning',
+    close: 'Close itinerary',
+  },
 };
 
 interface ItineraryModalProps {
   open: boolean;
   lang: 'vi' | 'en';
+  place: MapVillage;
   onClose: () => void;
   onBook: () => void;
 }
 
-export default function ItineraryModal({ open, lang, onClose, onBook }: ItineraryModalProps) {
-  const t = COPY[lang];
-  const closeRef = useRef<HTMLButtonElement>(null);
+export default function ItineraryModal(props: ItineraryModalProps) {
+  return props.open ? <Bang {...props} /> : null;
+}
 
+const DUONG = 'M-20 236C60 262 130 262 216 222S400 150 540 214S760 262 864 206S1020 170 1100 196';
+
+function Bang({ lang, place, onClose, onBook }: ItineraryModalProps) {
+  const t = COPY[lang];
+  const calm = useReducedMotion();
+  const ref = useRef<HTMLDialogElement>(null);
+
+  // <dialog> gốc của trình duyệt lo sẵn phím Esc và giữ phím Tab ở trong khung
   useEffect(() => {
-    if (!open) return;
+    const before = document.activeElement as HTMLElement | null;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
+    const dialog = ref.current;
+    dialog?.showModal();
     return () => {
+      dialog?.close();
       document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onKey);
+      before?.focus?.({ preventScroll: true });
     };
-  }, [open, onClose]);
-
-  if (!open) return null;
+  }, []);
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-black/70 px-4 py-8 backdrop-blur-sm">
-      <motion.div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="itinerary-title"
-        initial={{ opacity: 0, scale: 0.97 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.2 }}
-        className="relative my-auto w-full max-w-[1400px] rounded-3xl border border-amber-200 bg-white p-6 shadow-2xl md:p-10"
-      >
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={onClose}
-          aria-label={t.close}
-          className="absolute right-4 top-4 z-20 rounded-full bg-stone-100 p-2 text-stone-500 transition-colors hover:bg-red-100 hover:text-red-600 md:right-6 md:top-6"
-        >
-          <X className="h-6 w-6" />
-        </button>
+    <dialog
+      ref={ref}
+      aria-labelledby="itinerary-title"
+      className={s.dialog}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onPointerDown={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <div className={s.sheet}>
+        <button type="button" onClick={onClose} aria-label={t.close} className={s.close}><X aria-hidden="true" size={22} /></button>
 
-        <div className="relative z-10 mb-8 text-center">
-          <h3
-            id="itinerary-title"
-            className="inline-block rounded-full border-2 border-emerald-500/40 bg-emerald-500/10 px-10 py-3 text-3xl font-bold uppercase text-emerald-800 md:text-4xl"
-          >
-            {t.title}
-          </h3>
-          <p className="mt-4 text-lg font-bold text-amber-800">🕒 {t.duration}</p>
-        </div>
+        <header className={s.head}>
+          <h3 id="itinerary-title" className={s.title}>{t.title(place.name[lang])}</h3>
+          <p>{t.time}</p>
+        </header>
 
-        <div className="relative mt-12 grid grid-cols-1 gap-6 lg:grid-cols-5">
-          <div className="absolute left-[10%] right-[10%] top-[16px] z-0 hidden h-[3px] rounded-full bg-stone-200 lg:block" />
-          {ITINERARY_STEPS.map((step, idx) => (
-            <div key={idx} className="group relative flex flex-col pt-10 lg:pt-0">
-              <div className="mt-5 flex h-full flex-col rounded-2xl border border-stone-200 bg-white shadow-md transition-all hover:-translate-y-2 hover:shadow-xl">
-                <div className={`${step.headerColor} relative flex flex-col items-center justify-center gap-1 rounded-t-2xl p-4`}>
-                  <div className="absolute -top-7 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full border-[5px] border-white bg-[inherit] shadow-sm">
-                    {step.icon}
+        <div className={s.land}>
+          <div className={s.view} aria-hidden="true">
+            <Image src="/ban-do/nui2.webp" alt="" width={877} height={525} className={s.hillA} />
+            <Image src="/ban-do/nui1.webp" alt="" width={877} height={525} className={s.hillB} />
+            <Image src="/ban-do/may1.webp" alt="" width={621} height={285} className={s.cloud} />
+            <div className={s.space}><div className={s.ground} /></div>
+            <svg viewBox="0 0 1080 300" preserveAspectRatio="none" className={s.road}>
+              <path d={DUONG} stroke="#2a1b12" strokeWidth="42" />
+              <path d={DUONG} stroke="#f3dfae" strokeWidth="36" />
+              <path d={DUONG} stroke="#a77b3c" strokeWidth="3" strokeDasharray="16 13" />
+            </svg>
+            <Image src="/ban-do/tre.webp" alt="" width={413} height={541} className={s.treeA} />
+            <Image src="/ban-do/cau.webp" alt="" width={413} height={541} className={s.treeB} />
+          </div>
+
+          <ol className={s.steps}>
+            {getItinerary(place.id).map((step, i) => {
+              const art = step.art ?? { src: `/ban-do/${place.art}.webp`, w: 685, h: 685 };
+              return (
+                <li key={step.title.vi}>
+                  <div className={s.stand} aria-hidden="true">
+                    <motion.div
+                      className={s.pop}
+                      style={{ transformPerspective: 800 }}
+                      initial={calm ? false : { rotateX: -80, opacity: 0 }}
+                      animate={{ rotateX: 0, opacity: 1 }}
+                      transition={{ delay: 0.15 + i * 0.13, type: 'spring', stiffness: 140, damping: 14 }}
+                    >
+                      <Image src={art.src} alt="" width={art.w} height={art.h} />
+                    </motion.div>
                   </div>
-                  <span className="mt-4 text-xl font-black text-white">{step.time}</span>
-                </div>
-                <div className={`${step.color} flex flex-1 flex-col gap-3 rounded-b-2xl p-6`}>
-                  <h4 className="text-center text-xl font-bold text-stone-900">{step.title}</h4>
-                  <div className="mx-auto h-1 w-12 rounded-full bg-black/10" />
-                  <p className="mt-2 text-justify text-base leading-relaxed text-stone-700">• {step.desc}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+                  <div className={s.text}>
+                    <p className={s.time}>{step.time[lang]}</p>
+                    <h4>{step.title[lang]}</h4>
+                    <p>{step.desc[lang]}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
 
-        <div className="relative z-10 mb-2 mt-12 flex justify-center">
+        <footer className={s.foot}>
           <button
             type="button"
+            className={s.main}
             onClick={() => {
               onClose();
               onBook();
             }}
-            className="flex items-center gap-3 rounded-full px-10 py-4 text-lg font-bold text-stone-950 shadow-xl transition-all hover:-translate-y-1 hover:shadow-2xl"
-            style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)' }}
           >
-            <CalendarDays className="h-6 w-6" />
             {t.cta}
+            <ArrowRight aria-hidden="true" size={19} />
           </button>
-        </div>
-      </motion.div>
-    </div>
+        </footer>
+      </div>
+    </dialog>
   );
 }

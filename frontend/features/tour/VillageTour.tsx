@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type ComponentType } from 'react';
+import dynamic from 'next/dynamic';
 import { useParams, useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { useProgress } from '@/context/ProgressContext';
@@ -12,28 +13,30 @@ import ArtisanHero from '@/features/village-page/ArtisanHero';
 import StoryBook from '@/features/village-page/StoryBook';
 import ExperienceBlock from '@/features/village-page/ExperienceBlock';
 import MapReturn from '@/features/village-map/MapReturn';
-import { MAP_PATH } from '@/features/village-map/mapData';
+import { getMapVillage, MAP_PATH, MAP_VILLAGES } from '@/features/village-map/mapData';
 import FooterHueCraft from '@/features/landingpage/footer/FooterHueCraft';
 import pageStyles from '@/features/village-page/VillagePage.module.css';
-import ExperienceTab from './ExperienceTab';
+import type { Village } from '@/data/villages';
+import type { TroProps } from '@/features/activities/khung/KhungTro';
 import BookingModal from './BookingModal';
 import ItineraryModal from './ItineraryModal';
+
+/** Trò làm thử của từng loại nghề; chỉ tải khi khách mở. */
+const TRO: Partial<Record<Village['activity']['type'], ComponentType<TroProps>>> = {
+  painting: dynamic(() => import('@/features/activities/PaintingActivity'), { ssr: false }),
+  sequencing: dynamic(() => import('@/features/activities/FlowerActivity'), { ssr: false }),
+  incense: dynamic(() => import('@/features/activities/IncenseActivity'), { ssr: false }),
+};
 
 const COPY = {
   vi: {
     back: 'Về bản đồ',
     notFound: 'Không tìm thấy làng nghề',
-    quiz: 'Làm bài kiểm tra',
-    done: 'Hoạt động hoàn thành!',
-    quizHint: 'Bạn đã sẵn sàng làm bài kiểm tra để nhận phần thưởng',
     age: (n: number) => `${n} tuổi`,
   },
   en: {
     back: 'Back to map',
     notFound: 'Village not found',
-    quiz: 'Take Quiz',
-    done: 'Activity complete!',
-    quizHint: 'You are ready to take the quiz for your reward',
     age: (n: number) => `age ${n}`,
   },
 };
@@ -43,9 +46,8 @@ export default function VillageTour() {
   const villageId = Array.isArray(params.villageId) ? params.villageId[0] : (params.villageId ?? '');
   const router = useRouter();
   const { language } = useLanguage();
-  const { completedVillages } = useProgress();
+  const { completedVillages, markVillageComplete } = useProgress();
 
-  const [currentStep, setCurrentStep] = useState(0);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isItineraryOpen, setIsItineraryOpen] = useState(false);
 
@@ -66,6 +68,7 @@ export default function VillageTour() {
     );
   }
 
+  const Tro = TRO[village.activity.type];
   const isActivityDone = (completedVillages || []).includes(villageId);
   const artisanLine = [pick(book.artisan.title, language), book.artisan.name].filter(Boolean).join(' ');
   const navbarArtisan = book.artisan.age ? `${artisanLine} • ${copy.age(book.artisan.age)}` : artisanLine;
@@ -84,28 +87,29 @@ export default function VillageTour() {
         {/* 2. Nghệ nhân */}
         <ArtisanHero book={book} lang={lang} />
 
-        {/* 3. Cuốn sách câu chuyện */}
-        <StoryBook village={village} lang={lang} />
-
-        {/* 4. Trải nghiệm */}
+        {/* 3. Bước vào làng nghề: cuốn sổ câu chuyện + bốn trải nghiệm */}
         <ExperienceBlock
           village={village}
           lang={lang}
+          book={<StoryBook village={village} lang={lang} />}
           hasVR360={Boolean(book.hasVR360)}
           activityDone={isActivityDone}
           onItinerary={() => setIsItineraryOpen(true)}
           onBooking={openBooking}
           activity={
-            <ExperienceTab
-              village={village}
-              villageId={villageId}
-              lang={lang}
-              copy={copy}
-              currentStep={currentStep}
-              setCurrentStep={setCurrentStep}
-              isActivityDone={isActivityDone}
-              sceneColor="#68432C"
-            />
+            Tro
+              ? (close) => (
+                  <Tro
+                    lang={lang}
+                    onDone={() => markVillageComplete(villageId)}
+                    onItinerary={() => {
+                      close();
+                      setIsItineraryOpen(true);
+                    }}
+                    onClose={close}
+                  />
+                )
+              : undefined
           }
         />
 
@@ -115,7 +119,7 @@ export default function VillageTour() {
 
       <FooterHueCraft language={language} />
 
-      <ItineraryModal open={isItineraryOpen} lang={lang} onClose={closeItinerary} onBook={openBooking} />
+      <ItineraryModal open={isItineraryOpen} lang={lang} place={getMapVillage(village.id) ?? MAP_VILLAGES[0]} onClose={closeItinerary} onBook={openBooking} />
       <BookingModal open={isBookingOpen} lang={lang} village={village} onClose={closeBooking} />
     </div>
   );

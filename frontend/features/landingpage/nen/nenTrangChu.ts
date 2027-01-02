@@ -44,7 +44,7 @@ export const NEN_TRANG_CHU: {
     doMo: 0.5,
     hoaTron: 'normal',
     anhSangTren: true,
-    mepTren: '8rem', // phủ cả vùng sau Navbar (bằng padding-top của <main>)
+    mepTren: '10rem', // phủ cả vùng sau Navbar (bằng padding-top của <main>)
     mepDuoi: '4rem',
   },
 

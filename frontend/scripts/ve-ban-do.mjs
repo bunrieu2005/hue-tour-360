@@ -2,7 +2,7 @@
  * VẼ BẢN ĐỒ LÀNG NGHỀ (nền giấy + các hình dựng 2.5D)
  * Chạy:  node scripts/ve-ban-do.mjs            → vẽ lại tất cả
  *        node scripts/ve-ban-do.mjs sinh nui   → chỉ vẽ vài hình
- * Kết quả nằm ở public/ban-do/*.webp
+ * Kết quả nằm ở public/ban-do/*.webp; đồ nghề của trò làm tranh nằm ở public/game/lam-tranh/*.webp
  *
  * Lối vẽ theo tranh làng Sình: nét mực đậm, mảng màu phẳng, giấy dó ngả vàng.
  */
@@ -10,9 +10,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { KHUNG, NET_PHU, VIEN_KHUNG, VUNG, MAT } from '../features/activities/lam-tranh/netGa.ts';
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'ban-do');
 fs.mkdirSync(OUT, { recursive: true });
+
+const DO_NGHE = path.join(OUT, '..', 'game', 'lam-tranh');
+fs.mkdirSync(DO_NGHE, { recursive: true });
+
+const LO_TRINH = path.join(OUT, '..', 'lo-trinh');
+fs.mkdirSync(LO_TRINH, { recursive: true });
+const LAM_HOA = path.join(OUT, '..', 'game', 'lam-hoa');
+const LAM_HUONG = path.join(OUT, '..', 'game', 'lam-huong');
+for (const d of [LAM_HOA, LAM_HUONG]) fs.mkdirSync(d, { recursive: true });
 
 const C = {
   ink: '#2a1b12', paper: '#f5ead0', cream: '#fdf6e3', red: '#c0392b', deep: '#8f2a1f', yellow: '#e9b23a',
@@ -357,11 +367,303 @@ function may(v) {
     : P('M20 112C6 92 34 74 56 84C62 52 110 46 126 74C150 44 206 52 210 84C240 74 268 98 246 116C180 130 74 130 20 112Z', C.cream, 5) + L('M56 86C72 86 78 98 70 106M126 76C146 78 152 94 140 102C130 106 122 98 130 90M210 86C224 92 224 104 214 108', 4);
 }
 
+/* ---- Đồ nghề cho trò làm tranh (features/activities/lam-tranh) ---- */
+
+/** Mộc bản 260×330. Nét khắc NGƯỢC chiều với tờ tranh, đúng như bản gỗ thật. */
+function mocban(muc) {
+  const net = muc ? '#0b0706' : '#e2b077';
+  const s = [...VUNG.map((v) => v.d), ...NET_PHU, VIEN_KHUNG].map((d) => L(d, 5, net)).join('') + `<circle cx="${MAT.x}" cy="${MAT.y}" r="4.5" fill="${net}"/>`;
+  const van = [30, 62, 96, 140, 176, 214, 250, 282].map((y, i) => L(`M14 ${y}C70 ${y + (i % 2 ? 9 : -7)} 170 ${y + (i % 2 ? -8 : 8)} 246 ${y + 2}`, 1.8, muc ? '#4a3a30' : '#6b4223', 'opacity=".7"')).join('');
+  return [
+    P('M6 300L254 300L254 328L6 328Z', '#5a351c', 5.5), L('M20 312L110 312M140 318L236 318', 2.4, '#2f1a0d'),
+    P('M6 4L254 4L254 304L6 304Z', muc ? '#855430' : '#9a6336', 5.5), van,
+    P('M20 18L240 18L240 290L20 290Z', muc ? '#5c3a22' : '#7d4c28', 3), 
+    G(`translate(130 154) scale(-0.9 0.9) translate(${-(KHUNG.x + KHUNG.w / 2)} ${-(KHUNG.y + KHUNG.h / 2)})`, muc ? G('translate(0 2.5)', s.replaceAll(net, '#c9a27a')) + s : G('translate(0 3)', s.replaceAll(net, '#3c2111')) + s),
+  ].join('');
+}
+/** Bát mực – 200×150 */
+function batmuc() {
+  return [
+    P('M14 52C18 110 52 140 100 140C148 140 182 110 186 52Z', C.cream, 5.5),
+    L('M30 84C66 100 134 100 170 84M46 112C50 104 62 104 66 112M92 118C96 110 108 110 112 118M136 110C140 102 152 102 156 110', 4, C.blue),
+    O(100, 50, 88, 26, C.cream, 5.5), O(100, 53, 72, 18, '#17110e', 3.5), L('M58 50C76 42 104 42 120 46', 4, '#6f625a'),
+  ].join('');
+}
+/** Chổi quét mực – 110×240 */
+function choimuc() {
+  return [
+    P('M46 10C46 2 64 2 64 10L68 118L42 118Z', C.wood, 5), O(55, 18, 4, 4, C.cream, 3),
+    P('M26 114L84 114L90 150L20 150Z', C.red, 5), L('M24 126L87 126M22 138L89 138', 3.5),
+    P('M20 148L90 148C94 180 96 206 92 230C76 222 66 236 54 228C42 236 30 224 18 230C14 204 16 178 20 148Z', '#1d1613', 5),
+    L('M36 156L32 214M55 156L55 218M74 156L78 214', 3, '#7a6a5e'),
+  ].join('');
+}
+/** Miếng xoa giấy (bọc vải) – 170×130 */
+function miengxoa() {
+  return [
+    P('M10 92C14 56 46 46 62 44C60 22 74 10 88 12C104 10 114 26 110 44C130 48 156 60 160 92C156 122 120 122 85 122C48 122 12 122 10 92Z', '#d9c08c', 5.5),
+    P('M60 46C78 54 96 54 112 46L110 34C96 42 76 42 62 34Z', C.red, 4.5),
+    L('M70 60C58 74 48 88 46 106M86 62L86 112M102 60C114 74 122 88 126 106M78 22L80 32M96 22L94 32', 3.2, '#7d6030'),
+  ].join('');
+}
+/** Chồng giấy dó – 220×170 */
+function chonggiay() {
+  return [5, 4, 3, 2, 1, 0].map((i) => P(`M${12 + (i % 2) * 5} ${74 + i * 14}L${66 + (i % 2) * 4} ${16 + i * 14}L${206 - (i % 2) * 5} ${20 + i * 14}L${164 - (i % 2) * 3} ${84 + i * 14}Z`, i % 2 ? '#ead9ae' : C.cream, 4.5)).join('') +
+    L('M60 56L80 36M110 62l12 -5M146 40l10 -8M92 70l14 2M130 30l12 1', 2.6, C.gold);
+}
+/** Bút tre tô màu – 60×230 */
+function buttre() {
+  return [
+    P('M22 6L38 6L41 168L19 168Z', '#c9a24a', 5), L('M21 52Q30 56 39 52M20 108Q30 112 40 108', 4),
+    P('M16 164L44 164L42 184L18 184Z', C.red, 4.5), P('M18 182C10 200 24 214 30 228C38 212 50 200 42 182Z', '#3a2a20', 4.5), L('M30 190L30 212', 3, '#a08a78'),
+  ].join('');
+}
+/** Khung tre treo tranh – 400×450 */
+function khungtre() {
+  const doc = (x) => P(`M${x - 9} 444L${x - 8} 22L${x + 8} 22L${x + 9} 444Z`, '#c9a24a', 5) + [96, 176, 256, 336, 410].map((y) => L(`M${x - 9} ${y}Q${x} ${y + 5} ${x + 9} ${y}`, 4)).join('');
+  return [
+    doc(26), doc(374), P('M4 34L396 30L396 48L4 52Z', '#b98f3c', 5), L('M110 32L112 49M200 31L201 49M292 30L294 48', 3.5),
+    ...[26, 374].map((x) => L(`M${x - 13} 30L${x + 13} 52M${x + 13} 30L${x - 13} 52`, 5, C.deep)),
+    L('M112 50L112 74M288 48L288 74', 5, C.deep),
+  ].join('');
+}
+
+/** Bác thợ làng Sình – 260×360. noi: đang nói (há miệng, tay giơ lên). Nhân vật vẽ chung chung, không vẽ theo ai. */
+function bactho(noi) {
+  const da = '#dba273', toc = '#b9b3a8', ao = '#fbf5e6';
+  const ke = [84, 104, 124, 144, 164].map((x) => L(`M${x} 200L${x - (124 - x) * 0.12} 300`, 1.8, '#9fb0bd')).join('') + [216, 236, 256, 276].map((y) => L(`M70 ${y}L180 ${y}`, 1.8, '#9fb0bd')).join('');
+  return [
+    // quần, dép
+    P('M78 290L170 290L172 344L130 344L125 312L118 344L74 344Z', '#5b4636', 5), P('M66 344C66 334 112 334 116 346L116 352L66 352ZM134 346C138 334 182 334 182 344L182 352L134 352Z', C.brown, 4.5),
+    // tay trái cầm chổi
+    P('M70 196C48 212 36 244 44 272L64 270C62 250 70 236 84 226Z', ao, 5), 
+    G('translate(18 196) rotate(-8) scale(.52)', choimuc()),
+    P('M40 264C36 280 48 290 60 284C70 278 68 264 62 260Z', da, 4.5),
+    // thân áo
+    P('M90 182C74 186 66 200 66 222L66 300L184 300L184 222C184 200 176 186 160 182L125 192Z', ao, 5.5), ke, L('M66 222L66 300L184 300L184 222', 5.5),
+    L('M125 196L125 300', 3.2), ...[222, 248, 274].map((y) => O(132, y, 2.6, 2.6, C.ink, 0)),
+    P('M100 178L125 204L150 178L160 184L138 214L125 200L112 214L90 184Z', ao, 4.5),
+    // tay phải
+    noi
+      ? P('M180 196C206 196 222 176 226 148L206 142C202 158 192 168 172 172Z', ao, 5) + P('M204 146C196 130 204 112 214 110C216 104 222 104 224 110C234 110 240 124 236 136C234 146 230 152 226 152Z', da, 4.5) + L('M214 112L216 126M224 112L225 126', 2.8)
+      : P('M180 196C202 210 212 240 206 268L186 268C188 248 182 236 168 226Z', ao, 5) + P('M186 264C180 280 190 292 200 288C212 284 212 270 207 264Z', da, 4.5),
+    // cổ, tai, mặt
+    P('M108 164L142 164L142 186L125 200L108 186Z', '#c98f62', 4.5),
+    P('M72 112C58 104 54 126 66 138L76 136ZM178 112C192 104 196 126 184 138L174 136Z', da, 4.5),
+    P('M72 100C72 60 98 46 125 46C152 46 178 60 178 100C180 142 158 174 125 174C92 174 70 142 72 100Z', da, 5.5),
+    // tóc bạc
+    P('M68 108C56 66 84 30 126 30C168 30 194 64 182 108C178 92 172 82 162 76C142 82 108 82 90 74C78 82 72 94 68 108Z', toc, 5), L('M92 46C88 54 86 60 86 66M112 38C110 48 110 58 112 66M136 38C138 48 138 58 136 66M158 46C162 54 164 60 164 66', 3, '#7d766b'),
+    // mày, mắt cười, nếp nhăn
+    L('M88 98C94 92 102 92 108 97M142 97C148 92 156 92 162 98', 5, '#8d867a'),
+    L('M90 113C95 106 102 106 107 113M143 113C148 106 155 106 160 113', 4.5), L('M82 116l-5 5M83 122l-5 7M168 116l5 5M167 122l5 7M104 88Q125 84 146 88', 2.4, '#9a6238'),
+    L('M125 108C121 120 117 127 121 131C125 134 130 133 132 130', 3.6, '#8f5a34'), L('M100 128C94 136 94 144 98 150M150 128C156 136 156 144 152 150', 2.4, '#9a6238'),
+    // ria, miệng
+    noi ? P('M109 146C116 142 134 142 141 146C142 162 134 168 125 168C116 168 108 162 109 146Z', '#7a2a20', 4) + F('M113 147L137 147L136 152L114 152Z', C.cream) : L('M106 146C114 158 136 158 144 146', 4.5),
+    P('M104 142C112 134 120 135 125 139C130 135 138 134 146 142C138 143 131 142 125 144C119 142 112 143 104 142Z', toc, 3.4),
+  ].join('');
+}
+
+/* --- bốn hình của bảng lộ trình (features/tour/ItineraryModal) --- */
+function xe() {
+  const wheel = (x) => O(x, 176, 25, 25, '#3b2a20', 5) + O(x, 176, 11, 11, C.stone, 4);
+  return [
+    // đồ trên nóc
+    P('M84 40L92 12L150 12L156 40Z', '#b98f3c', 4.5), L('M90 24L152 24M108 13L106 39M130 13L132 39', 2.8, '#6d4a1c'),
+    hat(204, 36, 42, 30, 0, '#f2e2b6'),
+    P('M60 40L254 40L254 48L60 48Z', C.brown, 4),
+    P('M18 172L18 74C18 54 30 46 50 46L264 46C286 46 296 58 302 82L310 116C322 120 326 130 326 146L326 172Z', C.red, 5.5),
+    P('M18 126L312 122C322 126 326 134 326 146L326 152L18 152Z', C.cream, 4),
+    P('M34 62L88 62L88 108L34 108Z', C.sky, 4.5), P('M100 62L154 62L154 108L100 108Z', C.sky, 4.5), P('M166 62L214 62L214 108L166 108Z', C.sky, 4.5),
+    P('M228 62L264 62C276 62 281 68 285 80L293 110L228 110Z', C.sky, 4.5),
+    // khách ngồi trong xe
+    P('M48 108C48 92 76 92 76 108Z', C.yellow, 3.5), O(62, 86, 10, 11, '#e8b98a', 3.5), L('M52 82C54 72 70 72 72 82', 6),
+    P('M114 108C114 92 142 92 142 108Z', C.green, 3.5), O(128, 87, 10, 11, '#e8b98a', 3.5), P('M110 82L128 66L146 82Q128 88 110 82Z', '#f2e2b6', 3.5),
+    P('M238 110C238 94 264 94 264 110Z', C.blue, 3.5), O(252, 86, 10, 11, '#e8b98a', 3.5), L('M242 82C244 72 260 72 262 82', 6),
+    L('M222 54L222 168', 3), L('M30 139L210 138', 3, C.deep, 'stroke-dasharray="14 9"'),
+    O(314, 138, 7, 8, C.yellow, 4), P('M296 160L334 160L334 174L296 174Z', C.stone, 4),
+    wheel(80), wheel(256),
+  ].join('');
+}
+function khaytra() {
+  const chen = (x, y) => P(`M${x - 24} ${y}C${x - 22} ${y + 30} ${x + 22} ${y + 30} ${x + 24} ${y}Z`, C.cream, 4.5) + O(x, y, 24, 7, '#b9c46a', 4) + L(`M${x - 15} ${y + 13}Q${x} ${y + 20} ${x + 15} ${y + 13}`, 3, C.blue);
+  return [
+    L('M92 44C80 32 102 22 90 8M112 42C102 30 122 20 112 6', 4, '#9a7f55'),
+    P('M14 150C14 178 76 196 150 196C224 196 286 178 286 150Z', C.deep, 5),
+    O(150, 148, 136, 36, C.wood, 5), O(150, 146, 118, 28, '#c48d57', 3),
+    // ấm
+    P('M62 92C40 84 30 92 26 76L16 80C16 108 38 122 64 124Z', C.cream, 4.5),
+    L('M138 84C172 74 174 122 138 124', 13), L('M138 84C168 76 170 120 138 124', 5, C.cream),
+    P('M60 84C48 108 56 146 80 150L124 150C148 146 154 108 142 84C122 74 80 74 60 84Z', C.cream, 5),
+    P('M68 82C74 62 128 62 134 82C118 90 84 90 68 82Z', C.cream, 4.5), O(101, 62, 8, 7, C.red, 4),
+    L('M78 122C84 104 98 106 101 120C104 106 118 104 124 122C112 134 90 134 78 122ZM101 120L101 136M62 94Q101 104 140 94', 3.6, C.blue),
+    // đĩa bánh
+    O(222, 128, 50, 16, C.cream, 4.5), L('M184 132Q222 148 260 132', 3, C.blue),
+    P('M186 122L190 100L216 100L218 122Q202 128 186 122Z', C.green, 4), L('M203 100L203 124M188 111L217 111', 3, C.yellow),
+    P('M222 124L226 102L252 102L254 124Q238 130 222 124Z', C.pink, 4), L('M239 102L239 126M224 113L253 113', 3, C.red),
+    P('M204 102L210 82L234 82L238 102Q220 108 204 102Z', C.yellow, 4), L('M221 82L221 104M207 92L236 92', 3, C.red),
+    chen(122, 158), chen(184, 160),
+  ].join('');
+}
+function bannghe() {
+  return [
+    P('M38 150L54 150L48 218L32 218Z', C.brown, 4.5), P('M268 150L284 150L290 218L274 218Z', C.brown, 4.5),
+    P('M44 112L278 112L312 150L10 150Z', '#c48d57', 5), P('M10 150L312 150L312 168L10 168Z', C.wood, 5),
+    L('M60 124L176 124M40 140L120 140M214 141L286 141', 2.6, '#7f4f28'),
+    // tờ giấy đang vẽ
+    P('M106 104C130 100 176 106 200 102L216 144C182 148 134 142 96 146Z', C.cream, 4.5), G('translate(156 134) scale(.42 .34)', lotus(0, 0)),
+    // ống bút
+    L('M52 84L40 26M66 82L66 14M80 84L92 30', 6, C.wood), L('M52 84L40 26M66 82L66 14M80 84L92 30', 2),
+    P('M34 30C30 16 36 8 38 2C46 10 48 20 46 28Z', C.red, 3.6), P('M60 18C58 6 64 -2 67 -8C72 0 75 8 72 18Z', '#3b2a20', 3.6), P('M87 32C88 20 94 12 99 6C102 16 102 26 97 34Z', C.blue, 3.6),
+    P('M42 78L90 78L86 130L46 130Z', '#c9a24a', 4.5), L('M44 92L88 92M45 116L87 116', 4),
+    // chén màu, kéo
+    P('M222 110C224 134 264 134 266 110Z', C.cream, 4.5), O(244, 110, 22, 7, C.red, 4),
+    P('M246 126C248 148 286 148 288 126Z', C.cream, 4.5), O(267, 126, 21, 7, C.yellow, 4),
+  ].join('');
+}
+function tuiqua() {
+  return [
+    // tranh cuộn, hoa, nón ló khỏi túi
+    G('rotate(-14 66 90)', P('M48 20L84 20L84 150L48 150Z', C.cream, 4.5) + O(66, 20, 18, 7, '#ead29a', 4) + P('M47 66L85 66L85 80L47 80Z', C.red, 4)),
+    L('M128 130L126 66', 7, C.leaf), L('M168 130L176 84', 7, C.leaf),
+    flower(126, 48, 36, C.red, C.yellow, 9), flower(180, 76, 30, C.violet, C.cream, 8, 0.2),
+    L('M72 122C72 78 148 78 148 122', 9), L('M72 122C72 78 148 78 148 122', 4, C.gold),
+    P('M24 116L198 116L206 254L16 254Z', '#d9a860', 5.5), P('M24 116L198 116L199 134L23 134Z', '#c08c43', 4),
+    P('M170 134L199 134L206 254L176 254Z', '#c08c43', 3.5),
+    G('translate(96 212) scale(.66)', lotus(0, 0)),
+    hat(196, 246, 50, 48, 10, '#f3e0aa'),
+  ].join('');
+}
+
+/* --- trò làm hoa giấy Thanh Tiên và lăn hương Thủy Xuân --- */
+/** Thân người dùng chung, 260×356. Hai nhân vật vẽ chung chung, không vẽ theo ai. */
+function nguoi(noi, k) {
+  const da = '#e0a87c';
+  const tay = noi
+    ? P('M180 196C206 196 222 176 226 148L206 142C202 158 192 168 172 172Z', k.ao, 5) + P('M204 146C196 130 204 112 214 110C216 104 222 104 224 110C234 110 240 124 236 136C234 146 230 152 226 152Z', da, 4.5) + L('M214 112L216 126M224 112L225 126', 2.8)
+    : P('M180 196C202 210 212 240 206 268L186 268C188 248 182 236 168 226Z', k.ao, 5) + P('M186 264C180 280 190 292 200 288C212 284 212 270 207 264Z', da, 4.5);
+  return [
+    k.sau ?? '',
+    P('M78 290L170 290L172 344L130 344L125 312L118 344L74 344Z', k.quan, 5), P('M66 344C66 334 112 334 116 346L116 352L66 352ZM134 346C138 334 182 334 182 344L182 352L134 352Z', C.brown, 4.5),
+    P('M70 196C48 212 36 244 44 272L64 270C62 250 70 236 84 226Z', k.ao, 5),
+    k.cam, P('M40 264C36 280 48 290 60 284C70 278 68 264 62 260Z', da, 4.5),
+    P('M90 182C74 186 66 200 66 222L62 302L188 302L184 222C184 200 176 186 160 182L125 192Z', k.ao, 5.5), k.than,
+    tay,
+    P('M108 164L142 164L142 186L125 200L108 186Z', '#cd9468', 4.5), k.co ?? '',
+    P('M72 112C58 104 54 126 66 138L76 136ZM178 112C192 104 196 126 184 138L174 136Z', da, 4.5),
+    P('M72 100C72 60 98 46 125 46C152 46 178 60 178 100C180 142 158 174 125 174C92 174 70 142 72 100Z', da, 5.5),
+    k.toc,
+    L('M90 113C95 106 102 106 107 113M143 113C148 106 155 106 160 113', 4.5), L('M125 108C121 120 117 127 121 131C125 134 130 133 132 130', 3.6, '#8f5a34'),
+    k.mat,
+    noi ? P('M109 146C116 142 134 142 141 146C142 162 134 168 125 168C116 168 108 162 109 146Z', '#7a2a20', 4) + F('M113 147L137 147L136 152L114 152Z', C.cream) : L('M106 146C114 158 136 158 144 146', 4.5),
+  ].join('');
+}
+/** Chú làm hoa giấy: tóc muối tiêu, áo xanh, tạp dề, tay cầm bông hoa */
+const chuhoa = (noi) => nguoi(noi, {
+  ao: '#4f8a94', quan: '#4a3d33',
+  than: P('M92 222L158 222L166 302L84 302Z', '#e9d3a0', 4.5) + L('M92 222L104 186M158 222L146 186', 4.5) + P('M106 250L144 250L142 282L108 282Z', '#dcc07e', 3.5) + flower(125, 262, 13, C.red, C.yellow, 7),
+  co: P('M100 178L125 204L150 178L160 184L140 210L125 200L110 210L90 184Z', '#4f8a94', 4.5),
+  cam: L('M50 292L34 186', 7, C.leaf) + flower(33, 172, 32, C.red, C.yellow, 9) + P('M42 240C28 230 16 232 12 240C22 250 34 250 43 246Z', C.green, 3.5),
+  toc: P('M70 106C58 62 88 30 126 30C166 30 192 62 180 106C176 92 172 84 166 78C150 66 122 84 88 72C78 82 74 92 70 106Z', '#4b4540', 5) + L('M96 42C90 50 88 56 88 62M118 36C114 46 112 54 114 64M142 36C142 46 140 54 138 66M164 50C164 58 164 64 162 70', 3, '#a59d92'),
+  mat: L('M86 98C94 91 102 91 109 96M141 96C148 91 156 91 164 98', 5.5, '#3c3631') + L('M84 118C84 106 112 106 112 118C112 130 84 130 84 118ZM138 118C138 106 166 106 166 118C166 130 138 130 138 118ZM112 116Q125 110 138 116M84 114L74 110M166 114L176 110', 3.2) + L('M100 132C96 138 95 144 98 150M150 132C154 138 155 144 152 150', 2.4, '#9a6238'),
+});
+/** Mệ làm hương: tóc bạc búi, áo bà ba tím, tay cầm bó hương */
+const mehuong = (noi) => nguoi(noi, {
+  ao: '#8a5fa8', quan: '#2f2724',
+  sau: P('M96 34C92 6 158 6 154 34Z', '#d8d2c6', 5) + L('M108 20Q125 12 142 20', 3, '#8f877b'),
+  than: L('M125 200L125 302', 3.4) + [222, 246, 270, 292].map((y) => O(125, y, 4, 4, C.cream, 2.6)).join('') + P('M78 262L112 262L110 294L80 294ZM138 262L172 262L170 294L140 294Z', '#7b5298', 3.4),
+  co: P('M104 180L125 204L146 180L156 184L125 214L94 184Z', '#8a5fa8', 4.5),
+  cam: G('translate(52 268) rotate(-10)', [-28, -20, -12, -4, 4, 12, 20, 28].map((a) => L(`M0 34L${n(a * 1.15)} -78`, 6.5) + L(`M0 34L${n(a * 1.15)} -78`, 3, a % 8 ? C.red : C.pink)).join('') + P('M-12 2L12 2L11 15L-11 15Z', C.yellow, 4)),
+  toc: P('M70 104C60 62 88 32 125 32C162 32 190 62 180 104C172 78 150 62 125 60C100 62 78 78 70 104Z', '#d8d2c6', 5) + L('M125 34L125 58M104 38C98 46 92 54 86 66M146 38C152 46 158 54 164 66', 3, '#8f877b'),
+  mat: L('M88 98C94 93 102 93 108 97M142 97C148 93 156 93 162 98', 4.5, '#8f877b') + L('M82 116l-5 5M83 122l-5 7M168 116l5 5M167 122l5 7M104 84Q125 79 146 84M108 76Q125 72 142 76', 2.4, '#a86d42') + L('M98 130C92 138 92 146 97 152M152 130C158 138 158 146 153 152', 2.6, '#a86d42') + O(66, 142, 4.5, 4.5, C.yellow, 3) + O(184, 142, 4.5, 4.5, C.yellow, 3) + F('M84 130a9 6 0 1 0 18 0a9 6 0 1 0 -18 0M148 130a9 6 0 1 0 18 0a9 6 0 1 0 -18 0', C.red, 'opacity=".28"'),
+});
+
+/** Chậu nước màu – 260×150, mặt nước ở y=44 */
+const chau = (mau) => () => [
+  P('M12 44C18 106 48 142 78 142L182 142C212 142 242 106 248 44Z', C.clay, 5.5), L('M28 84C90 100 170 100 232 84', 4, '#6e3217'), L('M40 108C96 122 164 122 220 108', 3, '#6e3217'),
+  O(130, 44, 118, 30, '#c9774a', 5.5), O(130, 47, 102, 22, mau, 4), L('M66 44C86 36 120 34 142 36M160 54C176 54 190 50 198 46', 3.4, '#fff3d8'),
+].join('');
+/** Thớt gỗ có khuôn cánh hoa – 300×250 */
+const khuonduc = () => [
+  P('M20 30L280 30L296 206L4 206Z', C.wood, 6), P('M4 206L296 206L296 236L4 236Z', C.brown, 6),
+  L('M30 60Q90 52 150 62T276 58M22 120Q60 114 90 122M210 128Q250 120 286 126M16 180Q100 170 170 182T288 176', 3, '#7f4f28'),
+].join('');
+/** Cái đục sắt – 90×200 */
+const duc = () => [
+  P('M26 8C26 0 64 0 64 8L60 82L30 82Z', C.wood, 5), L('M28 26L62 26M29 66L61 66', 4, '#7f4f28'),
+  P('M34 82L56 82L54 132L36 132Z', '#8f9aa0', 5), P('M20 190C22 156 30 136 36 130L54 130C60 136 68 156 70 190Q45 204 20 190Z', '#b9c3c6', 5), L('M34 178C36 160 40 148 42 142', 3, C.cream),
+].join('');
+/** Que gỗ vuốt cánh – 60×210 */
+const quego = () => [P('M22 8C22 0 38 0 38 8L42 150L18 150Z', '#c48d57', 5), P('M18 150L42 150C44 176 38 196 30 204C22 196 16 176 18 150Z', C.wood, 5), L('M28 20L26 140', 2.8, '#7f4f28'), P('M17 122L43 122L43 134L17 134Z', C.red, 4)].join('');
+/** Bình sứ men lam – 150×130 */
+const binhsu = () => [
+  P('M38 8C42 26 24 34 20 52C10 84 30 122 50 124L100 124C120 122 140 84 130 52C126 34 108 26 112 8C90 16 60 16 38 8Z', C.cream, 5),
+  O(75, 9, 37, 8, '#e8dcc0', 4.5), L('M24 46C54 56 96 56 126 46M28 104C56 112 94 112 122 104', 4, C.blue),
+  L('M42 82C50 66 64 68 66 82C58 92 48 92 42 82ZM84 82C92 66 106 68 108 82C100 92 90 92 84 82ZM75 60L75 98', 4, C.blue),
+].join('');
+
+/** Chén gia vị – 150×120, phần ruột thay theo từng vị */
+const chen = (ruot) => () => [
+  P('M10 50C14 96 46 114 75 114C104 114 136 96 140 50Z', C.cream, 5), L('M26 80C54 92 96 92 124 80', 3.6, C.blue), O(75, 50, 65, 20, '#eadfc4', 5), ruot,
+].join('');
+const que = chen([[36, 52, -16], [56, 36, 8], [78, 50, -8], [98, 38, 20]].map(([x, y, a]) => G(`translate(${x} ${y}) rotate(${a})`, P('M0 -8L50 -8L50 8L0 8Z', '#a4562f', 4) + O(0, 0, 6, 8, '#7a3a1c', 3.4) + L('M10 -2L42 -2', 2.4, '#6e3217'))).slice(0, 3).join('') + G('translate(44 24) rotate(6)', P('M0 -7L56 -7L56 7L0 7Z', '#b9683a', 4) + O(0, 0, 5.5, 7, '#7a3a1c', 3.4)));
+const sao = (x, y, r, a) => G(`translate(${x} ${y}) rotate(${a})`, [...Array(8)].map((_, i) => G(`rotate(${i * 45})`, P(`M0 0C${-r * 0.34} ${-r * 0.4} ${-r * 0.2} ${-r * 0.9} 0 ${-r}C${r * 0.2} ${-r * 0.9} ${r * 0.34} ${-r * 0.4} 0 0Z`, '#8a5a34', 3.2) + O(0, -r * 0.55, 2.6, 4, '#d9a860', 1.6))).join(''));
+const hoi = chen(sao(48, 42, 24, 10) + sao(100, 44, 24, 30) + sao(75, 28, 26, 0));
+const dinh = chen([[30, 52, 70], [50, 58, 40], [98, 56, -40], [116, 48, -66], [62, 40, 20], [86, 40, -16], [74, 54, 0]].map(([x, y, a]) => G(`translate(${x} ${y}) rotate(${a})`, L('M0 6L0 -24', 8) + L('M0 6L0 -24', 3.4, '#8a4a28') + O(0, -28, 7, 7, '#a4562f', 3.2))).join(''));
+const thaoqua = chen([[38, 46, -20], [112, 46, 24], [60, 32, 10], [92, 32, -12], [75, 50, 0]].map(([x, y, a]) => G(`translate(${x} ${y}) rotate(${a})`, O(0, 0, 21, 14, '#7d4a2c', 4) + L('M-15 -3Q0 -9 15 -3M-16 4Q0 0 16 4', 2.6, '#4b2815'))).join(''));
+const hoabuoi = chen([[40, 46], [108, 46], [74, 30], [75, 52]].map(([x, y], i) => G(`translate(${x} ${y}) rotate(${i * 20})`, [...Array(5)].map((_, j) => G(`rotate(${j * 72})`, P('M0 0C-10 -6 -9 -22 0 -24C9 -22 10 -6 0 0Z', '#fff6df', 3.2))).join('') + O(0, 0, 5, 5, C.yellow, 2.6))).join(''));
+/** Khay bột trầm – 260×150 */
+const khaybot = () => [
+  P('M8 62L24 126C26 138 234 138 236 126L252 62Z', C.wood, 5.5), L('M24 100Q130 116 236 100', 3, '#7f4f28'), O(130, 62, 122, 32, '#c48d57', 5.5), O(130, 64, 106, 24, '#6b4327', 4),
+  P('M36 64C64 30 96 18 130 16C164 18 198 32 224 64C196 84 66 84 36 64Z', '#a06a3c', 4.5), L('M88 44q8 -6 16 -6M132 34q10 0 16 6M108 60q12 -6 24 0M160 56q10 -4 18 2', 3, '#70451f'),
+].join('');
+/** Ván lăn hương – 460×180 */
+const vanlan = () => [
+  P('M40 20L420 20L452 130L8 130Z', '#b57c48', 6), P('M8 130L452 130L452 162L8 162Z', C.brown, 6),
+  L('M56 46Q160 38 260 48T404 44M40 86Q120 78 200 88M270 92Q350 82 430 92', 3, '#7f4f28'),
+].join('');
+/** Bàn lăn cầm tay – 190×130 */
+const banlan = () => [
+  P('M8 78C20 62 170 62 182 78L182 92C170 108 20 108 8 92Z', '#7d5230', 5.5), O(95, 78, 87, 15, C.wood, 5), L('M34 76Q90 70 156 77', 3, '#7f4f28'),
+  P('M72 76C72 50 64 42 70 24C76 10 114 10 120 24C126 42 118 50 118 76Q95 86 72 76Z', '#4a3022', 5.5), O(95, 24, 22, 9, '#6b4327', 4),
+].join('');
+/** Hai bàn nghề cho bảng lộ trình – 322×222 */
+const chanban = () => P('M38 150L54 150L48 218L32 218Z', C.brown, 4.5) + P('M268 150L284 150L290 218L274 218Z', C.brown, 4.5) + P('M44 112L278 112L312 150L10 150Z', '#c48d57', 5) + P('M10 150L312 150L312 168L10 168Z', C.wood, 5);
+const banhoa = () => [
+  chanban(), L('M58 128L50 52M82 128L84 34M108 128L118 58', 6, C.leaf),
+  flower(50, 44, 27, C.red, C.yellow, 8), flower(84, 24, 27, C.yellow, C.orange, 8, 0.2), flower(120, 52, 27, C.violet, C.cream, 8, 0.1),
+  P('M40 104L126 104L118 144L48 144Z', C.cream, 4.5), L('M46 116Q84 124 122 116', 3.4, C.blue),
+  P('M150 118L196 114L204 138L154 142Z', C.pink, 4), P('M164 126L210 120L220 142L170 147Z', C.yellow, 4), flower(252, 130, 21, C.orange, C.red, 8),
+].join('');
+const banhuong = () => [
+  chanban(), G('translate(92 88) scale(.62)', bundle(0, 62, 130, 190, C.red, '#5e140c')),
+  L('M128 136L280 126', 11), L('M128 136L236 129', 7, '#8a5a34'), L('M236 129L280 126', 4, C.red), G('translate(150 82) scale(.5)', banlan()),
+].join('');
+
+/** Sào tre treo tranh ở phần làm thử trên trang chủ – 1200×34 */
+const saotre = () => P('M4 8L1196 5L1196 27L4 30Z', '#c9a24a', 5) + L('M14 15L1186 12', 3, '#ecd08a') + [118, 262, 395, 548, 690, 838, 985, 1110].map((x) => L(`M${x} 5Q${x + 6} 17 ${x} 30`, 4.5) + L(`M${x + 7} 6Q${x + 13} 17 ${x + 7} 29`, 2.4, '#8a6a2c')).join('');
+
 const ICONS = {
   sinh: [400, 400, sinh], thanhtien: [400, 400, thanhtien], thuyxuan: [400, 400, thuyxuan], nonla: [400, 400, nonla], phuoctich: [400, 400, phuoctich], aluoi: [400, 400, aluoi],
   ngomon: [560, 360, ngomon], thienmu: [220, 440, thienmu], nui1: [520, 300, () => nui(0)], nui2: [520, 300, () => nui(1)],
   tre: [230, 310, tree.tre], thong: [230, 310, tree.thong], cau: [230, 310, tree.cau], nha: [280, 200, nha], do: [300, 170, do_], thuyen: [240, 260, thuyen],
   may1: [360, 150, () => may(1)], may2: [270, 140, () => may(0)],
+  // hai mộc bản phải cùng số hạt giống để chồng khít lên nhau
+  mocban: [260, 332, () => mocban(false), DO_NGHE, 50], 'mocban-muc': [260, 332, () => mocban(true), DO_NGHE, 50],
+  // bảng lộ trình
+  xe: [340, 206, xe, LO_TRINH], khaytra: [300, 200, khaytra, LO_TRINH], bannghe: [322, 222, bannghe, LO_TRINH], tuiqua: [250, 262, tuiqua, LO_TRINH],
+  banhoa: [322, 222, banhoa, LO_TRINH], banhuong: [322, 222, banhuong, LO_TRINH],
+  saotre: [1200, 34, saotre, path.join(OUT, '..', 'game')],
+  // trò làm hoa giấy
+  chuhoa: [260, 356, () => chuhoa(false), LAM_HOA, 90], 'chuhoa-noi': [260, 356, () => chuhoa(true), LAM_HOA, 90],
+  khuonduc: [300, 240, khuonduc, LAM_HOA], duc: [90, 200, duc, LAM_HOA], quego: [60, 210, quego, LAM_HOA], binhsu: [150, 130, binhsu, LAM_HOA],
+  // trò lăn hương
+  mehuong: [260, 356, () => mehuong(false), LAM_HUONG, 90], 'mehuong-noi': [260, 356, () => mehuong(true), LAM_HUONG, 90],
+  'chau-do': [260, 148, chau(C.red), LAM_HUONG, 30], 'chau-vang': [260, 148, chau(C.yellow), LAM_HUONG, 30], 'chau-xanh': [260, 148, chau(C.green), LAM_HUONG, 30], 'chau-tim': [260, 148, chau(C.violet), LAM_HUONG, 30], 'chau-hong': [260, 148, chau('#d64e86'), LAM_HUONG, 30],
+  que: [150, 118, que, LAM_HUONG], hoi: [150, 118, hoi, LAM_HUONG], dinh: [150, 118, dinh, LAM_HUONG], thaoqua: [150, 118, thaoqua, LAM_HUONG], hoabuoi: [150, 118, hoabuoi, LAM_HUONG],
+  khaybot: [260, 140, khaybot, LAM_HUONG], vanlan: [460, 168, vanlan, LAM_HUONG], banlan: [190, 106, banlan, LAM_HUONG],
+  batmuc: [200, 146, batmuc, DO_NGHE], choimuc: [110, 240, choimuc, DO_NGHE], miengxoa: [170, 130, miengxoa, DO_NGHE],
+  chonggiay: [220, 170, chonggiay, DO_NGHE], buttre: [60, 232, buttre, DO_NGHE], khungtre: [400, 450, khungtre, DO_NGHE],
+  bactho: [260, 356, () => bactho(false), DO_NGHE, 90], 'bactho-noi': [260, 356, () => bactho(true), DO_NGHE, 90],
 };
 
 const PAD = 14;
@@ -487,6 +789,6 @@ const only = process.argv.slice(2);
 const want = (k) => !only.length || only.includes(k);
 const jobs = Object.entries(ICONS)
   .filter(([k]) => want(k))
-  .map(([k, v], i) => sharp(Buffer.from(iconSvg(v, 11 + i * 3)), { limitInputPixels: false }).webp({ quality: 88, alphaQuality: 92 }).toFile(path.join(OUT, `${k}.webp`)).then((o) => console.log(k, o.width, o.height, Math.round(o.size / 1024) + ' KB')));
+  .map(([k, v], i) => sharp(Buffer.from(iconSvg(v, v[4] ?? 11 + i * 3)), { limitInputPixels: false }).webp({ quality: 88, alphaQuality: 92 }).toFile(path.join(v[3] ?? OUT, `${k}.webp`)).then((o) => console.log(k, o.width, o.height, Math.round(o.size / 1024) + ' KB')));
 if (want('nen')) jobs.push(sharp(Buffer.from(ground()), { limitInputPixels: false }).webp({ quality: 80, alphaQuality: 90 }).toFile(path.join(OUT, 'nen.webp')).then((o) => console.log('nen', o.width, o.height, Math.round(o.size / 1024) + ' KB')));
 await Promise.all(jobs);

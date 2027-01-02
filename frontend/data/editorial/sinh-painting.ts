@@ -17,10 +17,10 @@ const L = (vi: string, en: string): Localized => ({ vi, en });
 const IMG = '/tranhlangsinh-img';
 
 const portrait: EditorialImage = {
-  src: `${IMG}/nghenhan-voice.png`,
-  alt: L('Chân dung nghệ nhân Kỳ Hữu Phước', 'Portrait of artisan Ky Huu Phuoc'),
-  width: 355,
-  height: 371,
+  src: `${IMG}/nghenhanvoice-lang-sinh.webp`,
+  alt: L('Bên bàn trà tại xưởng tranh của nghệ nhân Kỳ Hữu Phước', 'By the tea table at artisan Ky Huu Phuoc’s print workshop'),
+  width: 1200,
+  height: 1200,
   focus: '50% 18%',
 };
 

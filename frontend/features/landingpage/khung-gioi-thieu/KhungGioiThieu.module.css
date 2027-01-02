@@ -46,21 +46,23 @@
 }
 .chu strong {
   display: block;
-  font-family: var(--font-be-vietnam-pro), Arial, sans-serif !important;
-  font-size: 6.7cqw;
-  font-weight: 700;
-  line-height: 1.24;
-  letter-spacing: -0.015em;
+  font-family: var(--font-co), 'Yu Mincho', 'Hiragino Mincho ProN', serif !important;
+  font-size: 8.7cqw;
+  font-weight: 400;
+  line-height: 1.15;
+  word-spacing: 0.08em;
   text-wrap: balance;
 }
+/* chữ Nhật to hơn nét cọ cùng cỡ */
+.vo[data-ngon='ja'] .chu strong { font-size: 6.7cqw; line-height: 1.24; }
 .nut {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
   margin-top: 3cqw;
-  font-family: var(--font-be-vietnam-pro), Arial, sans-serif !important;
-  font-size: max(13px, 3.4cqw);
-  font-weight: 500;
+  font-family: var(--font-tay), 'Yu Gothic', 'Hiragino Sans', sans-serif !important;
+  font-size: max(16px, 4.1cqw);
+  font-weight: 400;
   line-height: 1.5;
   white-space: nowrap;
 }
@@ -105,8 +107,9 @@
 .tam[data-kieu='ngang'] .chu {
   top: 8cqw;
   left: 8cqw;
-  width: 80cqw;
+  width: 87cqw;
 }
+.tam[data-kieu='ngang'] .chu strong { font-size: 7.8cqw; }
 .tam[data-kieu='ngang'] .may {
   top: 42cqw;
   left: 8cqw;
@@ -135,8 +138,9 @@
   width: 46cqw;
   height: 96cqw;
 }
+.tam[data-kieu='giua'] .nut { margin-top: 1.5cqw; }
 .tam[data-kieu='giua'] .chu {
-  top: 8cqw;
+  top: 6.5cqw;
   left: 10cqw;
   width: 80cqw;
   text-align: center;

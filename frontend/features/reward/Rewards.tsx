@@ -153,7 +153,7 @@ export default function Rewards() {
                 <div className="absolute bottom-0 inset-x-0 h-[400px] bg-gradient-to-t from-black via-black/80 to-transparent" />
             </div>
 
-            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-28 sm:pt-32 pb-24">
+            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-36 sm:pt-40 lg:pt-32 pb-24">
                 {/* HERO SECTION */}
                 <div className="relative rounded-3xl overflow-hidden border border-amber-500/30 bg-gradient-to-br from-[#1F082B] via-[#2D0F38] to-[#12050B] p-6 sm:p-10 lg:p-12 mb-10 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
                     <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: `repeating-linear-gradient(45deg, #E9D5FF 0, #E9D5FF 1px, transparent 0, transparent 40%)`, backgroundSize: '16px 16px' }} />

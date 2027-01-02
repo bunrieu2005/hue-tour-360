@@ -14,6 +14,7 @@ import ViSaoChonHueCraft from './vi-sao-chon-huecraft/ViSaoChonHueCraft';
 import FooterHueCraft from './footer/FooterHueCraft';
 import DuongNganCach from './DuongNganCach';
 import MoBanDo from './mo-ban-do/MoBanDo';
+import LamThu from './lam-thu/LamThu';
 import LangNgheLuot from './lang-nghe-luot/LangNgheLuot';
 
 const VillageVRTour = dynamic(
@@ -151,9 +152,17 @@ export default function LanguageSelection() {
 
     const copy = t[currentLang];
 
+    // Nét cọ nhỏ hơn chữ Nhật cùng cỡ nên tiếng Việt và tiếng Anh được phóng lên
+    const coTren = currentLang === 'ja'
+        ? 'text-[clamp(2rem,6.6vw,4rem)] lg:text-[clamp(2.8rem,4.6vw,4rem)]'
+        : 'text-[min(9.2vw,clamp(2.3rem,7.4vw,4.5rem))] lg:text-[clamp(3.1rem,5.1vw,4.5rem)]';
+    const coGiua = currentLang === 'ja'
+        ? 'text-[min(14.6vw,clamp(3.2rem,10vw,6.1rem))] lg:text-[clamp(4.4rem,7vw,6.1rem)]'
+        : 'text-[min(15vw,clamp(3.8rem,12vw,7.3rem))] lg:text-[clamp(5.2rem,8.4vw,7.3rem)]';
+
     return (
         <div
-            className="relative min-h-screen bg-[#0E0602] text-white selection:bg-amber-500 selection:text-stone-950 overflow-x-hidden"
+            className="relative min-h-screen bg-[#0E0602] text-white selection:bg-amber-500 selection:text-stone-950 overflow-x-clip"
             style={{
                 fontFamily: "'Cormorant Garamond', serif",
             }}
@@ -178,7 +187,7 @@ export default function LanguageSelection() {
             <main
                 role="main"
                 aria-label="Nội dung trang chủ giới thiệu di sản Huế"
-                className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-28 sm:pt-32 pb-24"
+                className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-36 sm:pt-40 lg:pt-32 pb-24"
             >
 
                 {/* ==========================================
@@ -202,7 +211,7 @@ export default function LanguageSelection() {
                         transition={{
                             duration: 0.8,
                         }}
-                        className="font-lienxo-hero lg:col-span-7 flex flex-col items-start"
+                        className="lg:col-span-7 flex flex-col items-start"
                     >
 
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold tracking-wide mb-6 backdrop-blur-sm shadow-lg">
@@ -212,34 +221,28 @@ export default function LanguageSelection() {
                                 className="w-2 h-2 rounded-full bg-amber-400 animate-ping"
                             />
 
-                            <span>
+                            <span className="font-tay text-base leading-tight">
                                 {copy.hero_badge}
                             </span>
 
                         </div>
 
-                        <h1 className="mb-6 flex w-full flex-col items-start font-hero-heading font-bold leading-[1.05] text-white">
-                            <span className="whitespace-nowrap text-[clamp(2rem,6.6vw,4rem)] lg:text-[clamp(2.8rem,4.6vw,4rem)]">
+                        <h1 className="mb-6 flex w-full flex-col items-start font-co leading-[1.15] text-white">
+                            <span className={`whitespace-nowrap ${coTren}`}>
                                 {copy.hero_title_top}
                             </span>
                             <span
-                                className={`${currentLang === 'ja' ? 'font-hero-heading' : 'font-hero-script'} font-normal normal-case whitespace-nowrap bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-[clamp(3.2rem,10vw,6.1rem)] lg:text-[clamp(4.4rem,7vw,6.1rem)] leading-[1.1] text-transparent`}
-                                style={{
-                                    fontFamily:
-                                        currentLang === 'ja'
-                                            ? 'var(--font-heading)'
-                                            : 'var(--font-script)',
-                                }}
+                                className={`whitespace-nowrap bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text ${coGiua} leading-[1.2] text-transparent`}
                             >
                                 {copy.hero_title_script}
                             </span>
-                            <span className="whitespace-nowrap text-[clamp(2rem,6.6vw,4rem)] lg:text-[clamp(2.8rem,4.6vw,4rem)]">
+                            <span className={`whitespace-nowrap ${coTren}`}>
                                 {copy.hero_title_bottom}
                             </span>
                         </h1>
 
                         <p
-                            className="font-hero-body max-w-2xl text-base leading-[1.65] text-stone-300 sm:text-lg"
+                            className="font-tay max-w-2xl text-lg leading-[1.5] text-stone-200 sm:text-xl"
                         >
                             {copy.hero_subtitle}
                         </p>
@@ -281,7 +284,7 @@ export default function LanguageSelection() {
                             <span className="h-px flex-1 bg-gradient-to-r from-transparent via-amber-500/40 to-amber-400/80" />
                         </span>
 
-                        <h2 className="font-geist-serif shrink text-center text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+                        <h2 className="font-co shrink text-balance text-center text-4xl leading-[1.2] text-[#f6cf73] sm:text-5xl md:text-6xl">
                             {copy.section_villages_title}
                         </h2>
 
@@ -299,6 +302,11 @@ export default function LanguageSelection() {
 
                     <MoBanDo language={currentLang} />
                 </section>
+
+                {/* Giới thiệu làm thử: ba người thợ của ba làng đã có trò chơi */}
+                <div className="mt-24">
+                    <LamThu language={currentLang} completedVillages={completedVillages} />
+                </div>
                 </NenSection>
 
                 {/* ==========================================

@@ -25,19 +25,20 @@
 }
 .chu strong {
   display: block;
-  font-family: var(--font-playfair-display), Georgia, serif !important;
-  font-size: clamp(26px, 2.7vw, 36px);
-  font-weight: 800;
-  line-height: 1.2;
+  font-family: var(--font-co), 'Yu Mincho', 'Hiragino Mincho ProN', serif !important;
+  font-size: clamp(34px, 3.5vw, 47px);
+  font-weight: 400;
+  line-height: 1.15;
+  word-spacing: 0.1em;
   color: #6e1f16;
   text-wrap: balance;
 }
 .chu span {
   display: block;
   margin-top: 12px;
-  font-family: var(--font-lora), Georgia, serif !important;
-  font-size: 17px;
-  line-height: 1.6;
+  font-family: var(--font-tay), 'Yu Gothic', 'Hiragino Sans', sans-serif !important;
+  font-size: 20px;
+  line-height: 1.45;
 }
 .anh {
   width: calc(100% - 14px);

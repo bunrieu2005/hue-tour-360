@@ -147,7 +147,7 @@ export default function KhungGioiThieu({ language }: { language: Language }) {
   };
 
   return (
-    <section ref={khungRef} className={s.vo} aria-label={NHAN[lang].khung} data-chay={trongManHinh || undefined}>
+    <section ref={khungRef} className={s.vo} aria-label={NHAN[lang].khung} data-chay={trongManHinh || undefined} data-ngon={lang}>
       <div
         className={s.khung}
         onTouchStart={(e) => {

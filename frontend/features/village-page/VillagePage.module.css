@@ -19,7 +19,7 @@
 }
 
 @media (max-width: 639px) {
-  .page { --pill: 92px; }
+  .page { --pill: 116px; }
 }
 
 /* chỉ áp cho nội dung trang (<main>), KHÔNG đụng navbar/footer để giữ font của chúng */

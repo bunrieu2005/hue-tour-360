@@ -1,310 +1,367 @@
 'use client';
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+/**
+ * LÀM TRANH GÀ LÀNG SÌNH – cảnh giấy dựng 2.5D
+ * Năm bước theo đúng cách làm trong sổ: quét mực → đặt giấy → xoa giấy → tô màu → điểm nhãn.
+ * Nét tranh ở lam-tranh/netGa.ts; đồ nghề vẽ bằng scripts/ve-ban-do.mjs (public/game/lam-tranh).
+ * Chú Phước đứng trong cảnh, chào lần đầu rồi chỉ từng bước (lời thoại ở lam-tranh/loiThoai.ts).
+ * Bước nào cũng có nút bấm thay cho thao tác kéo, dùng được bằng bàn phím.
+ */
 
-export interface PaintingActivityProps {
-    currentStep?: number;
-    onStepChange?: (step: number) => void;
-    onComplete: () => void;
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import Image from 'next/image';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { KHUNG, MAT, NET_PHU, VIEN_KHUNG, VUNG, type MauId } from './lam-tranh/netGa';
+import KhungTro, { useLoiChao, type TroProps } from './khung/KhungTro';
+import ChenMau, { type Mau } from './khung/ChenMau';
+import { LOI } from './lam-tranh/loiThoai';
+import s from './lam-tranh/LamTranh.module.css';
+
+const MAU: Mau<MauId>[] = [
+  { id: 'do', hex: '#c0392b', ten: { vi: 'Đỏ', en: 'Red' }, tu: { vi: 'rễ cây vang', en: 'sappan root' } },
+  { id: 'vang', hex: '#e9b23a', ten: { vi: 'Vàng', en: 'Yellow' }, tu: { vi: 'hoa hòe', en: 'pagoda-tree flowers' } },
+  { id: 'xanh', hex: '#5d8a4c', ten: { vi: 'Xanh', en: 'Green' }, tu: { vi: 'dành dành, lá mối', en: 'gardenia, moi leaves' } },
+  { id: 'tim', hex: '#7d5196', ten: { vi: 'Tím', en: 'Purple' }, tu: { vi: 'hạt mồng tơi', en: 'Malabar spinach seeds' } },
+  { id: 'cam', hex: '#dd7a2b', ten: { vi: 'Cam', en: 'Orange' }, tu: { vi: 'gạch non', en: 'soft brick' } },
+];
+const hexOf = (id?: MauId) => MAU.find((m) => m.id === id)?.hex;
+
+const COPY = {
+  vi: {
+    region: 'Tự làm một bức tranh gà làng Sình',
+    steps: ['Quét mực', 'Đặt giấy', 'Xoa giấy', 'Tô màu', 'Điểm nhãn'],
+    help: ['Quét giúp tôi', 'Đặt giấy', 'Xoa giúp tôi', 'Tô nốt giúp tôi', 'Điểm nhãn'],
+    toEye: 'Xong phần màu',
+    count: (n: number, all: number) => `Đã tô ${n}/${all} phần`,
+    palette: 'Chén màu',
+    empty: 'chưa tô',
+    again: 'Làm tờ khác',
+    seal: ['Làng', 'Sình'],
+    print: 'Bức tranh gà của bạn',
+  },
+  en: {
+    region: 'Make your own Sinh rooster print',
+    steps: ['Ink', 'Lay paper', 'Rub', 'Colour', 'Dot the eye'],
+    help: ['Ink it for me', 'Lay the paper', 'Rub it for me', 'Finish colouring', 'Dot the eye'],
+    toEye: 'Colours done',
+    count: (n: number, all: number) => `${n} of ${all} parts coloured`,
+    palette: 'Colour bowls',
+    empty: 'not coloured',
+    again: 'Make another',
+    seal: ['Sinh', 'Village'],
+    print: 'Your rooster print',
+  },
+};
+
+/* ---------------- vết chổi: nhớ đường đã đi và những ô đã phủ ---------------- */
+const COT = 6;
+const HANG = 7;
+const DU = 0.82;
+
+function useVetChoi(active: boolean, onFull: () => void) {
+  const [d, setD] = useState('');
+  const [full, setFull] = useState(false);
+  const cells = useRef(new Set<number>());
+  const last = useRef<[number, number] | null>(null);
+  const ended = useRef(false);
+
+  const finish = () => {
+    if (ended.current) return;
+    ended.current = true;
+    setFull(true);
+    onFull();
+  };
+  const at = (e: PointerEvent<HTMLElement>): [number, number] => [
+    Math.round((e.nativeEvent.offsetX / e.currentTarget.clientWidth) * 1000) / 10,
+    Math.round((e.nativeEvent.offsetY / e.currentTarget.clientHeight) * 1200) / 10,
+  ];
+  const mark = ([x, y]: [number, number]) => {
+    for (let c = 0; c < COT; c++) for (let h = 0; h < HANG; h++) {
+      const dx = ((c + 0.5) / COT) * 100 - x;
+      const dy = ((h + 0.5) / HANG) * 120 - y;
+      if (dx * dx + dy * dy < 15 * 15) cells.current.add(h * COT + c);
+    }
+  };
+  const go = (p: [number, number]) => {
+    const from = last.current;
+    const k = from ? Math.max(1, Math.ceil(Math.hypot(p[0] - from[0], p[1] - from[1]) / 8)) : 1;
+    for (let i = 1; i <= k; i++) mark(from ? [from[0] + ((p[0] - from[0]) * i) / k, from[1] + ((p[1] - from[1]) * i) / k] : p);
+    last.current = p;
+    setD((old) => `${old}${from ? 'L' : 'M'}${p[0]} ${p[1]}${from ? '' : `l.1 0`}`);
+    if (cells.current.size >= COT * HANG * DU) finish();
+  };
+  return {
+    d,
+    full,
+    finish,
+    handlers: active && !full
+      ? {
+          onPointerDown: (e: PointerEvent<HTMLElement>) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            last.current = null;
+            go(at(e));
+          },
+          onPointerMove: (e: PointerEvent<HTMLElement>) => {
+            if (last.current) go(at(e));
+          },
+          onPointerUp: () => { last.current = null; },
+          onPointerCancel: () => { last.current = null; },
+        }
+      : {},
+  };
 }
 
-export default function PaintingActivity({ currentStep = 0, onStepChange, onComplete }: PaintingActivityProps) {
-    const [woodblockState, setWoodblockState] = useState<'raw' | 'inked' | 'covered'>('raw');
-    const [paperState, setPaperState] = useState<'stack' | 'placed' | 'printed'>('stack');
-    const [activeTool, setActiveTool] = useState<'none' | 'ink-brush' | 'color-brush' | 'paper'>('none');
-
-    const [gameStage, setGameStage] = useState(0);
-    const [rubCount, setRubCount] = useState(0);
-    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-
-    useEffect(() => {
-        const handleMouseMove = (e: MouseEvent) => {
-            setMousePos({ x: e.clientX, y: e.clientY });
-        };
-        window.addEventListener("mousemove", handleMouseMove);
-        return () => window.removeEventListener("mousemove", handleMouseMove);
-    }, []);
-
-    const handleSelectTool = (tool: 'ink-brush' | 'color-brush' | 'paper') => {
-        if (tool === 'ink-brush' && gameStage === 0) setActiveTool(tool);
-        if (tool === 'paper' && gameStage === 1) setActiveTool(tool);
-        if (tool === 'color-brush' && gameStage === 3) setActiveTool(tool);
-    };
-
-    const handleWoodblockClick = () => {
-        if (activeTool === 'ink-brush' && woodblockState === 'raw') {
-            setWoodblockState('inked');
-            setActiveTool('none');
-            setGameStage(1);
-            if (onStepChange) onStepChange(2);
-        }
-        else if (activeTool === 'paper' && woodblockState === 'inked') {
-            setWoodblockState('covered');
-            setPaperState('placed');
-            setActiveTool('none');
-            setGameStage(2);
-            if (onStepChange) onStepChange(3);
-        }
-    };
-
-    const handleRubbing = () => {
-        if (gameStage === 2 && paperState === 'placed') {
-            const newCount = rubCount + 1;
-            setRubCount(newCount);
-            if (newCount >= 3) {
-                setPaperState('printed');
-                setGameStage(3);
-                if (onStepChange) onStepChange(4);
-            }
-        }
-    };
-
-    const handlePaintingClick = () => {
-        if (activeTool === 'color-brush' && paperState === 'printed') {
-            setActiveTool('none');
-            setGameStage(4);
-            if (onStepChange) onStepChange(5);
-            setTimeout(() => {
-                onComplete();
-            }, 1000);
-        }
-    };
-
-    const getCursorImage = () => {
-        if (activeTool === 'ink-brush') return "/game/game-langsinh/co-ve-de-nhung-muc-dichuyen.png";
-        if (activeTool === 'color-brush') return "/game/game-langsinh/co-ve-de-to-mau-dichuyen.png";
-        if (activeTool === 'paper') return "/game/game-langsinh/buctranh-trang.png";
-        return null;
-    };
-
-    const getInstructionText = () => {
-        if (gameStage === 0) return "Bước 1: Chọn bát mực lấy cọ, sau đó nhấn lên mộc bản để quét mực đen";
-        if (gameStage === 1) return "Bước 2: Chọn lấy giấy bản trắng, sau đó nhấn đặt giấy lên mộc bản";
-        if (gameStage === 2) return `Bước 3: Nhấn hoặc vuốt mạnh để giấy thấm mực (Lần ${rubCount} trên 3)`;
-        if (gameStage === 3) return "Bước 4: Chọn ống bút màu để tô các chi tiết cho bức tranh";
-        return "Tuyệt vời! Bạn đã hoàn thành in và tô màu tranh Làng Sình!";
-    };
-
-    return (
-        <section 
-            role="region" 
-            aria-label="Trò chơi tương tác thực hành in tranh dân gian Làng Sình"
-            className={`relative w-full h-full min-h-[700px] bg-[#d7c4b1] flex flex-col items-center p-8 select-none rounded-xl overflow-hidden ${activeTool !== 'none' ? 'cursor-none' : 'cursor-default'}`}
-            style={{
-                backgroundImage: 'radial-gradient(#a38c75 1.5px, transparent 1.5px)',
-                backgroundSize: '30px 30px'
-            }}
-        >
-            {/* Con trỏ ảo theo chuột */}
-            {activeTool !== 'none' && (
-                <div 
-                    aria-hidden="true"
-                    className="fixed pointer-events-none z-50 transition-transform duration-75"
-                    style={{
-                        left: mousePos.x,
-                        top: mousePos.y,
-                        transform: 'translate(-20%, -80%)'
-                    }}
-                >
-                    <img src={getCursorImage()!} alt="" className="w-40 h-40 object-contain drop-shadow-2xl" />
-                </div>
+/* ---------------------------------- tờ tranh ---------------------------------- */
+function ToTranh({ colors, eye, lang, onPaint, onEye }: {
+  colors: Partial<Record<string, MauId>>;
+  eye: boolean;
+  lang: 'vi' | 'en';
+  onPaint?: (id: string) => void;
+  onEye?: () => void;
+}) {
+  const t = COPY[lang];
+  return (
+    <svg
+      viewBox={`${KHUNG.x} ${KHUNG.y} ${KHUNG.w} ${KHUNG.h}`}
+      className={s.print}
+      role={onPaint || onEye ? 'group' : 'img'}
+      aria-label={t.print}
+    >
+      {VUNG.map((v) => {
+        const hex = hexOf(colors[v.id]);
+        const mau = MAU.find((m) => m.id === colors[v.id])?.ten[lang] ?? t.empty;
+        return (
+          <g
+            key={v.id}
+            data-vung={v.id}
+            className={onPaint ? s.part : undefined}
+            {...(onPaint
+              ? {
+                  role: 'button',
+                  tabIndex: 0,
+                  'aria-label': `${v.ten[lang]}: ${mau}`,
+                  onClick: () => onPaint(v.id),
+                  onKeyDown: (e: React.KeyboardEvent) => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return;
+                    e.preventDefault();
+                    onPaint(v.id);
+                  },
+                }
+              : {})}
+          >
+            {v.net ? (
+              <>
+                <path d={v.d} className={s.hit} />
+                <path d={v.d} className={s.line} strokeWidth={8.5} />
+                <path d={v.d} className={s.fillLine} style={{ stroke: hex ?? '#fdf6e3' }} />
+              </>
+            ) : (
+              <path d={v.d} className={s.shape} style={{ fill: hex ?? '#fdf6e3' }} />
             )}
+          </g>
+        );
+      })}
+      <g className={s.noHit}>
+        {NET_PHU.map((d) => <path key={d} d={d} className={s.line} strokeWidth={2.8} />)}
+        <path d={VIEN_KHUNG} className={s.line} strokeWidth={4.5} />
+        {/* trước khi điểm nhãn chỉ có vành mắt trống */}
+        <circle cx={MAT.x} cy={MAT.y} r={6.5} fill="#fdf6e3" stroke="#2a1b12" strokeWidth={2.4} />
+        {eye && <motion.circle cx={MAT.x} cy={MAT.y} r={3.8} fill="#1d120b" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 16 }} />}
+      </g>
+      {onEye && (
+        <g
+          role="button"
+          tabIndex={0}
+          aria-label={t.help[4]}
+          className={s.eye}
+          onClick={onEye}
+          onKeyDown={(e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            onEye();
+          }}
+        >
+          <circle cx={MAT.x} cy={MAT.y} r={22} fill="transparent" />
+          <circle cx={MAT.x} cy={MAT.y} r={13} className={s.ring} />
+        </g>
+      )}
+    </svg>
+  );
+}
 
-            {/* Bảng hướng dẫn & vùng thông báo trực tiếp cho NVDA */}
-            <div className="absolute top-6 left-0 right-0 text-center z-10">
-                <div 
-                    aria-live="assertive" 
-                    className="inline-block bg-black/80 text-amber-200 px-8 py-4 rounded-full text-base md:text-lg font-bold backdrop-blur-md shadow-2xl tracking-wide border border-amber-500/40"
+const DoNghe = ({ ten, w, h, className }: { ten: string; w: number; h: number; className?: string }) => (
+  <Image src={`/game/lam-tranh/${ten}.webp`} alt="" width={w} height={h} draggable={false} className={className} />
+);
+
+const DA_CHAO = 'huecraft:lam-tranh-da-chao';
+const NHAN_VAT: [string, string] = ['/game/lam-tranh/bactho.webp', '/game/lam-tranh/bactho-noi.webp'];
+
+export default function PaintingActivity(props: TroProps) {
+  // "Làm tờ khác": đổi key để mọi thứ trở về đầu
+  const [round, setRound] = useState(0);
+  const [intro, setIntro] = useLoiChao(DA_CHAO);
+  return <MotLuot key={round} {...props} intro={intro} onIntro={setIntro} onAgain={() => setRound((n) => n + 1)} />;
+}
+
+function MotLuot({ lang, onDone, onItinerary, onClose, intro, onIntro, onAgain }: TroProps & { intro: number; onIntro: (n: number) => void; onAgain: () => void }) {
+  const t = COPY[lang];
+  const calm = useReducedMotion();
+  /** 0..4 = năm bước, 5 = xong */
+  const [step, setStep] = useState(0);
+  const [colors, setColors] = useState<Partial<Record<string, MauId>>>({});
+  const [brush, setBrush] = useState<MauId>('do');
+  const [tip, setTip] = useState<{ x: number; y: number } | null>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const later = (next: number, ms: number) => {
+    setTip(null);
+    timer.current = setTimeout(() => setStep(next), ms);
+  };
+  const ink = useVetChoi(step === 0, () => later(1, 650));
+  const rub = useVetChoi(step === 2, () => later(3, 750));
+
+  const painted = VUNG.filter((v) => colors[v.id]).length;
+  const allPainted = painted === VUNG.length;
+  const paint = (id: string) => setColors((c) => ({ ...c, [id]: brush }));
+  const paintRest = () => setColors((c) => Object.fromEntries(VUNG.map((v) => [v.id, c[v.id] ?? v.mau])));
+
+  const finish = () => {
+    setStep(5);
+    onDone();
+  };
+
+  const onHelp = [
+    ink.finish,
+    () => setStep(2),
+    rub.finish,
+    () => (allPainted ? setStep(4) : paintRest()),
+    finish,
+  ][step];
+
+  // Chổi / miếng xoa đi theo tay, tính theo khung cảnh không bị nghiêng
+  const follow = (e: PointerEvent<HTMLDivElement>) => {
+    if (step !== 0 && step !== 2) return;
+    const r = sceneRef.current!.getBoundingClientRect();
+    setTip({ x: e.clientX - r.left, y: e.clientY - r.top });
+  };
+
+  const talking = intro >= 0;
+  const onTable = step < 3;
+  const spring = calm ? { duration: 0 } : { type: 'spring' as const, stiffness: 120, damping: 18 };
+
+  return (
+    <KhungTro
+      lang={lang}
+      region={t.region}
+      steps={t.steps}
+      step={step}
+      loi={LOI[lang]}
+      hinh={NHAN_VAT}
+      dong={`${ink.d}${rub.d}${painted}`}
+      intro={intro}
+      onIntro={onIntro}
+      onItinerary={onItinerary}
+      onClose={onClose}
+      again={t.again}
+      onAgain={onAgain}
+      mau={step === 3}
+      sceneRef={sceneRef}
+      sceneProps={{ onPointerMove: follow, onPointerDown: follow, onPointerLeave: () => setTip(null) }}
+      actions={
+        <>
+          <button type="button" className={step === 1 || step === 4 || (step === 3 && allPainted) ? s.main : s.second} onClick={onHelp}>
+            {step === 3 && allPainted ? t.toEye : t.help[step]}
+          </button>
+          {step === 3 && <span className={s.count}>{t.count(painted, VUNG.length)}</span>}
+        </>
+      }
+    >
+        {/* mặt chiếu nằm nghiêng */}
+        <div className={s.space}>
+          <div className={s.mat} aria-hidden="true" />
+          <motion.div className={s.block} animate={{ opacity: onTable ? 1 : 0, y: onTable ? 0 : 60 }} transition={{ duration: calm ? 0 : 0.35 }}>
+            <DoNghe ten="mocban" w={461} h={576} className={s.blockImg} />
+            <svg viewBox="0 0 100 125" preserveAspectRatio="none" className={s.blockImg} aria-hidden="true">
+              <mask id="lt-muc" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="125">
+                {ink.full ? <rect width="100" height="125" fill="#fff" /> : <path d={ink.d} stroke="#fff" strokeWidth="27" strokeLinecap="round" strokeLinejoin="round" fill="none" />}
+              </mask>
+              <image href="/game/lam-tranh/mocban-muc.webp" width="100" height="125" preserveAspectRatio="none" mask="url(#lt-muc)" />
+            </svg>
+            {step === 0 && !talking && <div className={s.pad} data-pad {...ink.handlers} />}
+
+            <AnimatePresence>
+              {step === 2 && (
+                <motion.div
+                  key="giay"
+                  className={s.sheet}
+                  initial={calm ? false : { opacity: 0, x: -180, y: -60, rotate: -14 }}
+                  animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={spring}
                 >
-                    {getInstructionText()}
-                </div>
+                  {/* mặt sau tờ giấy: nét mực thấm mờ, ngược chiều */}
+                  <svg viewBox={`${KHUNG.x} ${KHUNG.y} ${KHUNG.w} ${KHUNG.h}`} preserveAspectRatio="none" className={s.through} aria-hidden="true">
+                    <mask id="lt-xoa" maskUnits="userSpaceOnUse" x={KHUNG.x} y={KHUNG.y} width={KHUNG.w} height={KHUNG.h}>
+                      <g transform={`translate(${KHUNG.x} ${KHUNG.y}) scale(${KHUNG.w / 100} ${KHUNG.h / 120})`}>
+                        {rub.full ? <rect width="100" height="120" fill="#fff" /> : <path d={rub.d} stroke="#fff" strokeWidth="27" strokeLinecap="round" strokeLinejoin="round" fill="none" />}
+                      </g>
+                    </mask>
+                    <g mask="url(#lt-xoa)">
+                      <g transform={`translate(${KHUNG.x * 2 + KHUNG.w} 0) scale(-1 1)`}>
+                        {[...VUNG.map((v) => v.d), ...NET_PHU, VIEN_KHUNG].map((d) => <path key={d} d={d} className={s.line} strokeWidth={3.6} />)}
+                      </g>
+                    </g>
+                  </svg>
+                  <div className={s.pad} data-pad {...rub.handlers} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+            {step === 1 && <button type="button" className={s.drop} aria-label={t.help[1]} onClick={() => setStep(2)} />}
+          </motion.div>
+        </div>
+
+        {/* đồ nghề dựng đứng hai bên */}
+        {onTable && (
+          <>
+            <div aria-hidden="true" className={s.bowl} data-dim={step !== 0 || undefined}>
+              <DoNghe ten="batmuc" w={365} h={278} />
             </div>
+            <button type="button" tabIndex={step === 1 ? 0 : -1} disabled={step !== 1} aria-label={t.help[1]} className={s.stack} data-now={step === 1 || undefined} data-dim={step === 2 || undefined} onClick={() => setStep(2)}>
+              <DoNghe ten="chonggiay" w={397} h={317} />
+            </button>
+          </>
+        )}
+        {!talking && (step === 0 || step === 2) && !(step === 0 ? ink.full : rub.full) && (
+          <div aria-hidden="true" className={step === 0 ? s.brushTool : s.rubTool} data-held={tip ? '' : undefined} style={tip ? { left: tip.x, top: tip.y } : undefined}>
+            {step === 0 ? <DoNghe ten="choimuc" w={221} h={429} /> : <DoNghe ten="miengxoa" w={317} h={253} />}
+          </div>
+        )}
 
-            <div className="flex-1 w-full flex items-center justify-center gap-16 md:gap-24 mt-16">
+        {/* tờ tranh nhấc lên, treo trên khung tre */}
+        {!onTable && (
+          <div className={s.hang}>
+            <motion.div className={s.frame} initial={calm ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+              <DoNghe ten="khungtre" w={685} h={765} />
+            </motion.div>
+            <motion.div
+              className={s.hung}
+              initial={calm ? false : { rotateX: 38, rotateY: -180, y: 130, scale: 0.86 }}
+              animate={{ rotateX: 0, rotateY: 0, y: 0, scale: 1 }}
+              transition={calm ? { duration: 0 } : { duration: 0.9, ease: [0.22, 0.8, 0.24, 1] }}
+            >
+              <ToTranh colors={colors} eye={step === 5} lang={lang} onPaint={step === 3 ? paint : undefined} onEye={step === 4 ? finish : undefined} />
+            </motion.div>
+            {step === 5 && (
+              <motion.div aria-hidden="true" className={s.seal} initial={calm ? false : { opacity: 0, scale: 2.4, rotate: 14 }} animate={{ opacity: 1, scale: 1, rotate: -12 }} transition={{ delay: calm ? 0 : 0.45, type: 'spring', stiffness: 300, damping: 18 }}>
+                {t.seal[0]}<br />{t.seal[1]}
+              </motion.div>
+            )}
+          </div>
+        )}
 
-                {/* DANH SÁCH DỤNG CỤ LÀM TRANH */}
-                <div role="toolbar" aria-label="Bàn dụng cụ làm tranh Làng Sình" className="flex flex-col gap-10 items-center z-20">
-                    
-                    {/* Bát mực */}
-                    <motion.button
-                        type="button"
-                        whileHover={gameStage === 0 ? { scale: 1.05 } : {}}
-                        whileTap={gameStage === 0 ? { scale: 0.95 } : {}}
-                        onClick={() => handleSelectTool('ink-brush')}
-                        onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                handleSelectTool('ink-brush');
-                            }
-                        }}
-                        disabled={gameStage !== 0}
-                        aria-label={`Dụng cụ bát mực và cọ quét mực đen. ${gameStage === 0 ? 'Nhấn để cầm cọ' : 'Chưa cần dùng'}`}
-                        aria-pressed={activeTool === 'ink-brush'}
-                        className={`relative w-36 h-36 flex items-center justify-center transition-all bg-transparent border-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500 rounded-2xl ${
-                            gameStage === 0 ? 'cursor-pointer drop-shadow-2xl' : 'opacity-40 grayscale cursor-not-allowed'
-                        }`}
-                    >
-                        <img src="/game/game-langsinh/muc-nhung-moc-ban.png" alt="Bát mực đen truyền thống" className="w-full h-full object-contain" />
-                        {activeTool === 'ink-brush' && (
-                            <div aria-hidden="true" className="absolute -top-3 -right-3 bg-amber-500 text-stone-950 text-xs font-black px-2.5 py-1 rounded-md shadow-lg">
-                                Đang cầm
-                            </div>
-                        )}
-                    </motion.button>
-
-                    {/* Giấy bản */}
-                    <motion.button
-                        type="button"
-                        whileHover={gameStage === 1 ? { scale: 1.05 } : {}}
-                        whileTap={gameStage === 1 ? { scale: 0.95 } : {}}
-                        onClick={() => handleSelectTool('paper')}
-                        onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                handleSelectTool('paper');
-                            }
-                        }}
-                        disabled={gameStage !== 1}
-                        aria-label={`Xấp giấy điệp trắng. ${gameStage === 1 ? 'Nhấn để cầm giấy đặt lên mộc bản' : 'Chưa cần dùng'}`}
-                        aria-pressed={activeTool === 'paper'}
-                        className={`relative w-32 h-44 flex items-center justify-center transition-all bg-transparent border-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500 rounded-2xl ${
-                            gameStage === 1 ? 'cursor-pointer drop-shadow-2xl' : 'opacity-40 cursor-not-allowed'
-                        }`}
-                    >
-                        <img src="/game/game-langsinh/buctranh-trang.png" alt="Tờ giấy điệp trắng" className="w-full h-full object-contain" />
-                        {activeTool === 'paper' && (
-                            <div aria-hidden="true" className="absolute -top-3 -right-3 bg-amber-500 text-stone-950 text-xs font-black px-2.5 py-1 rounded-md shadow-lg">
-                                Đang cầm
-                            </div>
-                        )}
-                    </motion.button>
-
-                    {/* Ống cọ màu */}
-                    <motion.button
-                        type="button"
-                        whileHover={gameStage === 3 ? { scale: 1.05 } : {}}
-                        whileTap={gameStage === 3 ? { scale: 0.95 } : {}}
-                        onClick={() => handleSelectTool('color-brush')}
-                        onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                handleSelectTool('color-brush');
-                            }
-                        }}
-                        disabled={gameStage !== 3}
-                        aria-label={`Hộp cọ vẽ màu tự nhiên. ${gameStage === 3 ? 'Nhấn để lấy cọ tô màu' : 'Chưa cần dùng'}`}
-                        aria-pressed={activeTool === 'color-brush'}
-                        className={`relative w-32 h-44 flex items-center justify-center transition-all bg-transparent border-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500 rounded-2xl ${
-                            gameStage === 3 ? 'cursor-pointer drop-shadow-2xl' : 'opacity-40 grayscale cursor-not-allowed'
-                        }`}
-                    >
-                        <img src="/game/game-langsinh/hop-dung-co-ve.png" alt="Ống đựng cọ màu" className="w-full h-full object-contain" />
-                        {activeTool === 'color-brush' && (
-                            <div aria-hidden="true" className="absolute -top-3 -right-3 bg-amber-500 text-stone-950 text-xs font-black px-2.5 py-1 rounded-md shadow-lg">
-                                Đang cầm
-                            </div>
-                        )}
-                    </motion.button>
-                </div>
-
-                {/* KHU VỰC THAO TÁC: BÀN IN & TRANH */}
-                <div className="relative flex items-center justify-center w-[500px] h-[600px] z-10">
-                    <AnimatePresence mode="wait">
-                        {/* GIAI ĐOẠN 1 & 2: MỘC BẢN VÀ ÉP GIẤY */}
-                        {gameStage < 3 && (
-                            <motion.div
-                                key="woodblock"
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                tabIndex={0}
-                                role="button"
-                                aria-label={
-                                    gameStage === 2 
-                                        ? `Giấy đang phủ trên mộc bản. Nhấn chuột hoặc phím Enter để vuốt giấy, tiến độ ${rubCount} trên 3 lần`
-                                        : woodblockState === 'raw' 
-                                        ? "Mộc bản khắc gỗ Làng Sình chưa quét mực. Nhấn để quét mực nếu đang cầm cọ"
-                                        : "Mộc bản đã phủ lớp mực đen bóng. Nhấn để đặt giấy lên nếu đang cầm giấy"
-                                }
-                                onClick={gameStage === 2 ? handleRubbing : handleWoodblockClick}
-                                onKeyDown={(e) => {
-                                    if (e.key === 'Enter' || e.key === ' ') {
-                                        e.preventDefault();
-                                        if (gameStage === 2) handleRubbing();
-                                        else handleWoodblockClick();
-                                    }
-                                }}
-                                whileTap={gameStage === 2 ? { scale: 0.96 } : {}}
-                                className={`w-[400px] h-[550px] relative transition-all duration-300 flex items-center justify-center focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500 ${
-                                    (activeTool === 'ink-brush' || activeTool === 'paper' || gameStage === 2) 
-                                        ? 'cursor-pointer ring-8 ring-amber-400/50 rounded-2xl bg-black/5' 
-                                        : ''
-                                }`}
-                            >
-                                <img
-                                    src={woodblockState === 'raw' ? "/game/game-langsinh/moc-ban-chua-to-mau.png" : "/game/game-langsinh/moc-ban-da-nhung-muc.png"}
-                                    alt={woodblockState === 'raw' ? "Mộc bản khắc gỗ thô" : "Mộc bản đã quét mực"}
-                                    className="absolute inset-0 w-full h-full object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.6)] p-6"
-                                />
-
-                                {gameStage === 2 && (
-                                    <motion.div
-                                        initial={{ opacity: 0, scale: 1.1 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        className="absolute inset-0 z-10 p-2"
-                                    >
-                                        <img
-                                            src="/game/game-langsinh/buctranh-trang.png"
-                                            alt="Giấy điệp đang phủ trên mộc bản"
-                                            className="w-full h-full object-contain drop-shadow-2xl"
-                                        />
-
-                                        <img
-                                            src="/game/game-langsinh/buc-tranh-khi-da-nhung.png"
-                                            alt={`Nét in hiện ra sau lần vuốt thứ ${rubCount}`}
-                                            className="absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-300"
-                                            style={{ opacity: rubCount * 0.33 }}
-                                        />
-                                    </motion.div>
-                                )}
-                            </motion.div>
-                        )}
-
-                        {/* GIAI ĐOẠN 3: BỨC TRANH ĐÃ ĐƯỢC IN VÀ TÔ MÀU */}
-                        {gameStage >= 3 && (
-                            <motion.div
-                                key="painting"
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                tabIndex={0}
-                                role="button"
-                                aria-label={
-                                    gameStage === 4 
-                                        ? "Bức tranh Làng Sình đã được tô màu hoàn thiện rực rỡ" 
-                                        : "Bản in nét đen của tranh Làng Sình. Nhấn để tô màu tự nhiên nếu đang cầm cọ màu"
-                                }
-                                onClick={handlePaintingClick}
-                                onKeyDown={(e) => {
-                                    if (e.key === 'Enter' || e.key === ' ') {
-                                        e.preventDefault();
-                                        handlePaintingClick();
-                                    }
-                                }}
-                                className={`w-[450px] transition-all duration-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500 ${
-                                    activeTool === 'color-brush' ? 'cursor-pointer ring-8 ring-amber-400/50 rounded-md' : ''
-                                }`}
-                            >
-                                <img
-                                    src={gameStage === 4 ? "/game/game-langsinh/buc-tranh-khi-da-to-mau.png" : "/game/game-langsinh/buc-tranh-khi-da-nhung.png"}
-                                    alt={gameStage === 4 ? "Bức tranh Làng Sình hoàn thiện với đầy đủ sắc màu" : "Bản in nét đen chưa tô màu"}
-                                    className="w-full h-full object-contain shadow-[0_25px_50px_rgba(0,0,0,0.5)] bg-[#f5efe6]"
-                                />
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-                </div>
-            </div>
-        </section>
-    );
+        {step === 3 && <ChenMau label={t.palette} lang={lang} items={MAU} value={brush} onChange={setBrush} />}
+    </KhungTro>
+  );
 }
