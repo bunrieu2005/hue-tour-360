@@ -5,7 +5,8 @@ import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
 import { useLanguage, Language } from '@/context/LanguageContext';
 import { useProgress } from '@/context/ProgressContext';
-import { Globe, LogIn, X, ArrowLeft } from 'lucide-react';
+import { KHOA_VOUCHER } from '@/data/tinhNang';
+import { Globe, Lock, LogIn, X, ArrowLeft } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import AuthForm, { type AuthPayload } from '@/components/auth/AuthForm';
 import { useThuGon } from './useThuGon';
@@ -382,7 +383,8 @@ export default function Navbar({
                   : 'Vé Của Tôi'}
             </span>
 
-            {unlockedCount > 0 && (
+            {KHOA_VOUCHER && <Lock aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-amber-400/80" />}
+            {!KHOA_VOUCHER && unlockedCount > 0 && (
               <span className="px-1.5 py-0.2 rounded-md text-[10px] font-bold bg-emerald-500 text-white animate-pulse">
                 {unlockedCount}
               </span>
